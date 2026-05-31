@@ -5,7 +5,9 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "clean-cache": "rm -rf node_modules/.cache"
+    "clean-cache": "rm -rf node_modules/.cache",
+    "lint": "eslint --ext .js,public/src/js .",
+    "format": "prettier --write ."
   },
   "engines": {
     "node": ">=18.0.0"
@@ -18,12 +20,5 @@
     "eslint-config-prettier": "^8.8.0",
     "eslint-plugin-prettier": "^4.2.1",
     "prettier": "^2.8.8"
-  },
-  "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js",
-    "clean-cache": "rm -rf node_modules/.cache",
-    "lint": "eslint --ext .js,public/src/js .",
-    "format": "prettier --write ."
   }
 }
