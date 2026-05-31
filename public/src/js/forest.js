@@ -351,7 +351,6 @@ export function renderForest(sessions) {
       ${past
         .map((w) => {
           const op = (0.35 + (1 - w.ago / 9) * 0.53).toFixed(2);
-          const lbl = w.ago === 1 ? 'sem. ant.' : `-${w.ago}s`;
           const tip = w.ago === 1 ? 'Semana pasada' : `Hace ${w.ago} semanas`;
           return `
           <div class="forest-hist-tree" style="opacity:${op}" title="${tip}: ${w.count} 🍅">

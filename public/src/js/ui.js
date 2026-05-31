@@ -663,7 +663,6 @@ export function renderStats({
   weekData,
   heatmapData,
   historyItems,
-  dailyGoal,
   onDeleteHistory,
 }) {
   $('stat-total').textContent = total;
@@ -1319,7 +1318,6 @@ export function updateStreakBadge(streak) {
 export function showWeeklyReview({
   dateRange,
   thisTotal,
-  lastTotal,
   pctChange,
   hours,
   streak,

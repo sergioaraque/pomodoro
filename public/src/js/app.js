@@ -28,7 +28,7 @@ import {
   openWeeklyReview,
 } from './stats-handler.js';
 import { exportForestImage } from './forest.js';
-import { ACHIEVEMENTS, loadAchievements, checkNewAchievements } from './achievements.js';
+import { loadAchievements, checkNewAchievements } from './achievements.js';
 import { updateFavicon, resetFavicon } from './favicon.js';
 import { startTypingSounds, stopTypingSounds } from './typing-sounds.js';
 import { loadYt, hideYt } from './youtube-player.js';

@@ -340,7 +340,7 @@ function sandSnakeSVG() {
 
 function spawnDesert(L) {
   // Cactus
-  [3, 12, 25, 70, 82, 91].forEach((x, i) => {
+  [3, 12, 25, 70, 82, 91].forEach((x) => {
     const h = 60 + Math.random() * 60;
     L.appendChild(
       el(
@@ -401,7 +401,7 @@ function spawnDesert(L) {
 // ══════════════════════════════════════════════════════════════════════
 //  CITY — coches, lluvia, edificios, farolas
 // ══════════════════════════════════════════════════════════════════════
-function buildingSVG(w, h, windows) {
+function buildingSVG(w, h, _windows) {
   let wins = '';
   const cols = Math.floor(w / 14);
   const rows = Math.floor(h / 18);
@@ -1267,11 +1267,7 @@ function lavaBoulderSVG(sz) {
     <ellipse cx="30" cy="22" rx="5"  ry="3"  fill="#ff6600" opacity=".6"/>
   </svg>`;
 }
-function ashParticleSVG() {
-  return `<svg width="6" height="6" viewBox="0 0 6 6" fill="none">
-    <circle cx="3" cy="3" r="2.5" fill="rgba(180,160,140,.6)"/>
-  </svg>`;
-}
+/* ashParticleSVG removed (unused) */
 function lavaFlowSVG(w) {
   return `<svg width="${w}" height="60" viewBox="0 0 ${w} 60" fill="none">
     <defs><linearGradient id="lv" x1="0" y1="0" x2="0" y2="1">
@@ -1377,7 +1373,7 @@ function spawnRain(L) {
   for (let i = 0; i < 14; i++) {
     const c = LEAF_COLORS[i % LEAF_COLORS.length];
     const sz = 14 + Math.random() * 16;
-    const rev = i % 3 === 0;
+    i % 3 === 0;
     L.appendChild(
       el(
         'butterfly-el',
@@ -2165,7 +2161,7 @@ function marsMoonSVG(r, opacity) {
 
 function spawnMars(L) {
   // Dunas
-  [0, 35, 60].forEach((x, i) => {
+  [0, 35, 60].forEach((x) => {
     const w = 400 + Math.random() * 300,
       h = 80 + Math.random() * 60;
     L.appendChild(el('seaweed-el', `left:${x}%;animation-duration:0s`, duneSVG(w, h)));

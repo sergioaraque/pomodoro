@@ -534,11 +534,10 @@ window.updateLabelColor = (key, color) => {
 
 window.addLabel = () => {
   const inp = document.getElementById('lm-add-name');
-  const swatch = document.getElementById('lm-add-swatch');
+  document.getElementById('lm-add-swatch');
   if (!inp) return;
   const name = inp.value.trim();
   if (!name) return;
-  const color = swatch ? getComputedStyle(swatch).backgroundColor : '#a0a0f0';
   const colorHex = document.querySelector('#lm-add-swatch input[type=color]')?.value || '#a0a0f0';
   const key =
     name

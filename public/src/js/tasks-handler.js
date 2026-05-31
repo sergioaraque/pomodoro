@@ -248,7 +248,7 @@ window.setSortMode = (mode) => {
   renderTasks();
 };
 
-window.loadTaskHistory = async (taskId, btn) => {
+window.loadTaskHistory = async (taskId, _btn) => {
   if (!state.user) return;
   const container = document.getElementById('task-hist-' + taskId);
   if (!container) return;

@@ -170,7 +170,7 @@ export function playSessionEnd(currentTheme = 'ocean') {
 /** Preview de un estilo (para el selector en ajustes) */
 export function previewSound(style, currentTheme = 'ocean') {
   try {
-    const c = ctx();
+    void ctx();
     const prev = cfg.soundStyle;
     cfg.soundStyle = style;
     playSessionEnd(currentTheme);
