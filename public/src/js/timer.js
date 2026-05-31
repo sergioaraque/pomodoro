@@ -10,42 +10,44 @@ import { cfg } from './config.js';
 
 // ─── ESTADO INTERNO ───────────────────────────────────────────────────
 const state = {
-  mode:            'focus',
-  secondsLeft:     25 * 60,
-  totalSeconds:    25 * 60,
-  running:         false,
-  sessionsDone:    0,
-  currentTaskId:   null,
+  mode: 'focus',
+  secondsLeft: 25 * 60,
+  totalSeconds: 25 * 60,
+  running: false,
+  sessionsDone: 0,
+  currentTaskId: null,
   currentTaskName: null,
 };
 
-let _interval      = null;
-let _targetEndTime = null;  // Date.now() cuando debe acabar la sesión actual
-let _onEndCallback = null;  // async (mode, durationMin, taskId, taskName) => void
-let _onTickCallback= null;  // (state) => void
+let _interval = null;
+let _targetEndTime = null; // Date.now() cuando debe acabar la sesión actual
+let _onEndCallback = null; // async (mode, durationMin, taskId, taskName) => void
+let _onTickCallback = null; // (state) => void
 
 // ─── API PÚBLICA ──────────────────────────────────────────────────────
 
 export function initTimer({ onEnd, onTick }) {
-  _onEndCallback  = onEnd;
+  _onEndCallback = onEnd;
   _onTickCallback = onTick;
 }
 
-export function getState() { return { ...state }; }
+export function getState() {
+  return { ...state };
+}
 
 export function setTask(id, name) {
-  state.currentTaskId   = id;
+  state.currentTaskId = id;
   state.currentTaskName = name;
 }
 
 export function clearTask() {
-  state.currentTaskId   = null;
+  state.currentTaskId = null;
   state.currentTaskName = null;
 }
 
 export function toggleTimer() {
   if (state.running) _pause();
-  else               _start();
+  else _start();
   return state.running;
 }
 
@@ -113,9 +115,9 @@ function _advanceMode(finished) {
 
 function _handleSessionEnd() {
   const finishedMode = state.mode;
-  const durationMin  = _durationForMode(finishedMode);
-  const taskId       = state.currentTaskId;
-  const taskName     = state.currentTaskName;
+  const durationMin = _durationForMode(finishedMode);
+  const taskId = state.currentTaskId;
+  const taskName = state.currentTaskName;
 
   _advanceMode(finishedMode);
 
@@ -125,10 +127,10 @@ function _handleSessionEnd() {
 }
 
 function _applyMode(mode) {
-  state.mode         = mode;
-  state.secondsLeft  = _durationForMode(mode) * 60;
+  state.mode = mode;
+  state.secondsLeft = _durationForMode(mode) * 60;
   state.totalSeconds = state.secondsLeft;
-  _targetEndTime     = null;
+  _targetEndTime = null;
   _onTickCallback?.(getState());
 }
 

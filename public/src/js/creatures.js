@@ -15,7 +15,7 @@
 function el(cls, css, html) {
   const d = document.createElement('div');
   d.className = cls;
-  if (css)  d.style.cssText = css;
+  if (css) d.style.cssText = css;
   if (html) d.innerHTML = html;
   return d;
 }
@@ -23,54 +23,180 @@ function el(cls, css, html) {
 // ══════════════════════════════════════════════════════════════════════
 //  OCEAN
 // ══════════════════════════════════════════════════════════════════════
-const FISH_C  = ['#4ecdc4','#45b7d1','#96ceb4','#ffeaa7','#dda0dd','#ff9a9e','#a8edea','#f093fb','#4facfe','#43e97b','#fa709a','#fee140'];
-const JELLY_C = ['rgba(155,89,182,.7)','rgba(52,152,219,.6)','rgba(230,176,170,.65)','rgba(93,173,226,.6)'];
+const FISH_C = [
+  '#4ecdc4',
+  '#45b7d1',
+  '#96ceb4',
+  '#ffeaa7',
+  '#dda0dd',
+  '#ff9a9e',
+  '#a8edea',
+  '#f093fb',
+  '#4facfe',
+  '#43e97b',
+  '#fa709a',
+  '#fee140',
+];
+const JELLY_C = [
+  'rgba(155,89,182,.7)',
+  'rgba(52,152,219,.6)',
+  'rgba(230,176,170,.65)',
+  'rgba(93,173,226,.6)',
+];
 
 function fishSVG(c, w, v) {
-  if (v === 0) return `<svg width="${w}" height="${w*.5}" viewBox="0 0 60 30" fill="none"><path d="M50 15 C40 5,15 8,8 15 C15 22,40 25,50 15Z" fill="${c}" opacity=".9"/><path d="M50 15 L60 8 L60 22Z" fill="${c}" opacity=".65"/><circle cx="12" cy="13" r="2" fill="rgba(0,0,0,.4)"/><circle cx="11.5" cy="12.5" r=".7" fill="rgba(255,255,255,.7)"/></svg>`;
-  if (v === 1) return `<svg width="${w}" height="${w*.45}" viewBox="0 0 75 30" fill="none"><path d="M60 15 C50 4,20 8,10 15 C20 22,50 26,60 15Z" fill="${c}" opacity=".85"/><path d="M60 15 L75 7 L72 15 L75 23Z" fill="${c}" opacity=".6"/><circle cx="15" cy="13" r="2.5" fill="rgba(0,0,0,.5)"/><circle cx="14.5" cy="12.5" r=".8" fill="rgba(255,255,255,.8)"/></svg>`;
-  return `<svg width="${w}" height="${w*.5}" viewBox="0 0 45 28" fill="none"><ellipse cx="20" cy="14" rx="18" ry="9" fill="${c}" opacity=".88"/><path d="M38 14 L45 8 L45 20Z" fill="${c}" opacity=".6"/><circle cx="8" cy="12" r="1.8" fill="rgba(0,0,0,.4)"/></svg>`;
+  if (v === 0)
+    return `<svg width="${w}" height="${
+      w * 0.5
+    }" viewBox="0 0 60 30" fill="none"><path d="M50 15 C40 5,15 8,8 15 C15 22,40 25,50 15Z" fill="${c}" opacity=".9"/><path d="M50 15 L60 8 L60 22Z" fill="${c}" opacity=".65"/><circle cx="12" cy="13" r="2" fill="rgba(0,0,0,.4)"/><circle cx="11.5" cy="12.5" r=".7" fill="rgba(255,255,255,.7)"/></svg>`;
+  if (v === 1)
+    return `<svg width="${w}" height="${
+      w * 0.45
+    }" viewBox="0 0 75 30" fill="none"><path d="M60 15 C50 4,20 8,10 15 C20 22,50 26,60 15Z" fill="${c}" opacity=".85"/><path d="M60 15 L75 7 L72 15 L75 23Z" fill="${c}" opacity=".6"/><circle cx="15" cy="13" r="2.5" fill="rgba(0,0,0,.5)"/><circle cx="14.5" cy="12.5" r=".8" fill="rgba(255,255,255,.8)"/></svg>`;
+  return `<svg width="${w}" height="${
+    w * 0.5
+  }" viewBox="0 0 45 28" fill="none"><ellipse cx="20" cy="14" rx="18" ry="9" fill="${c}" opacity=".88"/><path d="M38 14 L45 8 L45 20Z" fill="${c}" opacity=".6"/><circle cx="8" cy="12" r="1.8" fill="rgba(0,0,0,.4)"/></svg>`;
 }
 function jellySVG(c) {
   return `<svg width="34" height="52" viewBox="0 0 34 52" fill="none"><ellipse cx="17" cy="15" rx="15" ry="13" fill="${c}" opacity=".5"/><ellipse cx="17" cy="13" rx="11" ry="8" fill="${c}" opacity=".25"/><path d="M9 24 Q7 36 5 46" stroke="${c}" stroke-width="1.2" stroke-linecap="round" opacity=".5"/><path d="M13 25 Q12 38 10 50" stroke="${c}" stroke-width="1" stroke-linecap="round" opacity=".4"/><path d="M17 26 Q17 40 17 52" stroke="${c}" stroke-width="1.2" stroke-linecap="round" opacity=".5"/><path d="M21 25 Q22 38 24 50" stroke="${c}" stroke-width="1" stroke-linecap="round" opacity=".4"/><path d="M25 24 Q27 36 29 46" stroke="${c}" stroke-width="1.2" stroke-linecap="round" opacity=".5"/></svg>`;
 }
 function sweedSVG(h, c) {
-  return `<svg width="16" height="${h}" viewBox="0 0 16 ${h}" fill="none"><path d="M8 ${h} C8 ${h*.8},3 ${h*.7},5 ${h*.55} C7 ${h*.4},12 ${h*.35},10 ${h*.2} C8 ${h*.1},4 ${h*.05},8 0" stroke="${c}" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>`;
+  return `<svg width="16" height="${h}" viewBox="0 0 16 ${h}" fill="none"><path d="M8 ${h} C8 ${
+    h * 0.8
+  },3 ${h * 0.7},5 ${h * 0.55} C7 ${h * 0.4},12 ${h * 0.35},10 ${h * 0.2} C8 ${h * 0.1},4 ${
+    h * 0.05
+  },8 0" stroke="${c}" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>`;
 }
 
 function spawnOcean(L) {
-  [{y:14,spd:22,sz:36,v:0,rev:false,c:FISH_C[0]},{y:28,spd:34,sz:28,v:2,rev:true,c:FISH_C[2],d:-8},{y:48,spd:28,sz:44,v:1,rev:false,c:FISH_C[4],d:-15},{y:62,spd:40,sz:24,v:0,rev:true,c:FISH_C[5],d:-5},{y:40,spd:52,sz:20,v:2,rev:false,c:FISH_C[7],d:-22},{y:72,spd:38,sz:32,v:1,rev:true,c:FISH_C[1],d:-11},{y:20,spd:60,sz:16,v:0,rev:false,c:FISH_C[9],d:-30},{y:55,spd:45,sz:26,v:2,rev:true,c:FISH_C[10],d:-18}]
-    .forEach(f => { L.appendChild(el('fish-el'+(f.rev?' rev':''), `top:${f.y}%;animation-duration:${f.spd}s;animation-delay:${f.d||0}s`, fishSVG(f.c,f.sz,f.v))); });
-  JELLY_C.forEach((c,i) => {
-    const p=[{x:5,y:8},{x:80,y:14},{x:65,y:4},{x:18,y:20}][i];
-    L.appendChild(el('jelly-el', `left:${p.x}%;top:${p.y}%;animation-duration:${5+i*1.5}s;animation-delay:${-i*2}s`, jellySVG(c)));
+  [
+    { y: 14, spd: 22, sz: 36, v: 0, rev: false, c: FISH_C[0] },
+    { y: 28, spd: 34, sz: 28, v: 2, rev: true, c: FISH_C[2], d: -8 },
+    { y: 48, spd: 28, sz: 44, v: 1, rev: false, c: FISH_C[4], d: -15 },
+    { y: 62, spd: 40, sz: 24, v: 0, rev: true, c: FISH_C[5], d: -5 },
+    { y: 40, spd: 52, sz: 20, v: 2, rev: false, c: FISH_C[7], d: -22 },
+    { y: 72, spd: 38, sz: 32, v: 1, rev: true, c: FISH_C[1], d: -11 },
+    { y: 20, spd: 60, sz: 16, v: 0, rev: false, c: FISH_C[9], d: -30 },
+    { y: 55, spd: 45, sz: 26, v: 2, rev: true, c: FISH_C[10], d: -18 },
+  ].forEach((f) => {
+    L.appendChild(
+      el(
+        'fish-el' + (f.rev ? ' rev' : ''),
+        `top:${f.y}%;animation-duration:${f.spd}s;animation-delay:${f.d || 0}s`,
+        fishSVG(f.c, f.sz, f.v)
+      )
+    );
   });
-  [{x:3,h:80,c:'#1a7a4a',dur:4},{x:8,h:60,c:'#1d8a52',dur:5,d:-1},{x:88,h:90,c:'#156b3f',dur:3.5},{x:93,h:70,c:'#0f5c35',dur:4.5,d:-2},{x:50,h:65,c:'#248c52',dur:6,d:-3},{x:75,h:55,c:'#1a7a4a',dur:4,d:-1.5}]
-    .forEach(s => L.appendChild(el('seaweed-el', `left:${s.x}%;animation-duration:${s.dur}s;animation-delay:${s.d||0}s`, sweedSVG(s.h,s.c))));
-  for (let i=0;i<18;i++) {
-    const sz=4+Math.random()*12;
-    L.appendChild(el('bubble-el', `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;animation-duration:${6+Math.random()*14}s;animation-delay:-${Math.random()*20}s`));
+  JELLY_C.forEach((c, i) => {
+    const p = [
+      { x: 5, y: 8 },
+      { x: 80, y: 14 },
+      { x: 65, y: 4 },
+      { x: 18, y: 20 },
+    ][i];
+    L.appendChild(
+      el(
+        'jelly-el',
+        `left:${p.x}%;top:${p.y}%;animation-duration:${5 + i * 1.5}s;animation-delay:${-i * 2}s`,
+        jellySVG(c)
+      )
+    );
+  });
+  [
+    { x: 3, h: 80, c: '#1a7a4a', dur: 4 },
+    { x: 8, h: 60, c: '#1d8a52', dur: 5, d: -1 },
+    { x: 88, h: 90, c: '#156b3f', dur: 3.5 },
+    { x: 93, h: 70, c: '#0f5c35', dur: 4.5, d: -2 },
+    { x: 50, h: 65, c: '#248c52', dur: 6, d: -3 },
+    { x: 75, h: 55, c: '#1a7a4a', dur: 4, d: -1.5 },
+  ].forEach((s) =>
+    L.appendChild(
+      el(
+        'seaweed-el',
+        `left:${s.x}%;animation-duration:${s.dur}s;animation-delay:${s.d || 0}s`,
+        sweedSVG(s.h, s.c)
+      )
+    )
+  );
+  for (let i = 0; i < 18; i++) {
+    const sz = 4 + Math.random() * 12;
+    L.appendChild(
+      el(
+        'bubble-el',
+        `width:${sz}px;height:${sz}px;left:${Math.random() * 100}%;animation-duration:${
+          6 + Math.random() * 14
+        }s;animation-delay:-${Math.random() * 20}s`
+      )
+    );
   }
 }
 
 // ══════════════════════════════════════════════════════════════════════
 //  MEADOW
 // ══════════════════════════════════════════════════════════════════════
-const BF_C = [['#ff89a8','#c048a0'],['#ffd54f','#ff8c00'],['#80d8ff','#0288d1'],['#ccff90','#4caf50'],['#ea80fc','#7b1fa2'],['#ff6e40','#bf360c']];
-function butterflySVG(c1,c2) {
+const BF_C = [
+  ['#ff89a8', '#c048a0'],
+  ['#ffd54f', '#ff8c00'],
+  ['#80d8ff', '#0288d1'],
+  ['#ccff90', '#4caf50'],
+  ['#ea80fc', '#7b1fa2'],
+  ['#ff6e40', '#bf360c'],
+];
+function butterflySVG(c1, c2) {
   return `<svg width="44" height="36" viewBox="0 0 44 36" fill="none"><g class="bfly-wing"><ellipse cx="10" cy="14" rx="10" ry="13" fill="${c1}" opacity=".85"/><ellipse cx="10" cy="26" rx="7" ry="8" fill="${c2}" opacity=".75"/><ellipse cx="34" cy="14" rx="10" ry="13" fill="${c1}" opacity=".85" transform="scale(-1,1) translate(-44,0)"/><ellipse cx="34" cy="26" rx="7" ry="8" fill="${c2}" opacity=".75" transform="scale(-1,1) translate(-44,0)"/></g><rect x="21" y="6" width="2" height="24" rx="1" fill="#3a2010" opacity=".7"/></svg>`;
 }
 function beeSVG() {
   return `<svg width="28" height="18" viewBox="0 0 28 18" fill="none"><ellipse cx="14" cy="11" rx="9" ry="6" fill="#f5c842"/><rect x="7" y="8" width="3" height="6" rx="1" fill="#2a1a00" opacity=".7"/><rect x="12" y="8" width="3" height="6" rx="1" fill="#2a1a00" opacity=".7"/><rect x="17" y="8" width="3" height="6" rx="1" fill="#2a1a00" opacity=".7"/><ellipse cx="20" cy="11" rx="5" ry="4" fill="#ff9800" opacity=".8"/><circle cx="22" cy="10" r="1.5" fill="#111" opacity=".6"/><path d="M10 8 Q8 3 6 5 M18 8 Q20 3 22 5" stroke="rgba(200,230,255,.7)" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>`;
 }
-function flowerSVG(c,sz) {
-  return `<svg width="${sz}" height="${sz*1.6}" viewBox="0 0 30 48" fill="none"><path d="M15 48 Q13 38 15 28" stroke="#4a9e1a" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="15" cy="22" r="5" fill="#ffd700"/><ellipse cx="8" cy="20" rx="5" ry="3" fill="${c}" opacity=".9" transform="rotate(-30 8 20)"/><ellipse cx="22" cy="20" rx="5" ry="3" fill="${c}" opacity=".9" transform="rotate(30 22 20)"/><ellipse cx="12" cy="14" rx="5" ry="3" fill="${c}" opacity=".9" transform="rotate(-60 12 14)"/><ellipse cx="18" cy="14" rx="5" ry="3" fill="${c}" opacity=".9" transform="rotate(60 18 14)"/></svg>`;
+function flowerSVG(c, sz) {
+  return `<svg width="${sz}" height="${
+    sz * 1.6
+  }" viewBox="0 0 30 48" fill="none"><path d="M15 48 Q13 38 15 28" stroke="#4a9e1a" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="15" cy="22" r="5" fill="#ffd700"/><ellipse cx="8" cy="20" rx="5" ry="3" fill="${c}" opacity=".9" transform="rotate(-30 8 20)"/><ellipse cx="22" cy="20" rx="5" ry="3" fill="${c}" opacity=".9" transform="rotate(30 22 20)"/><ellipse cx="12" cy="14" rx="5" ry="3" fill="${c}" opacity=".9" transform="rotate(-60 12 14)"/><ellipse cx="18" cy="14" rx="5" ry="3" fill="${c}" opacity=".9" transform="rotate(60 18 14)"/></svg>`;
 }
 function spawnMeadow(L) {
-  BF_C.concat(BF_C.slice(0,3)).forEach((c,i) => L.appendChild(el('butterfly-el', `left:${5+i*12}%;top:${15+Math.sin(i)*20}%;animation-duration:${6+i*1.3}s;animation-delay:${-i*1.5}s`, butterflySVG(c[0],c[1]))));
-  for(let i=0;i<5;i++) L.appendChild(el('bee-el', `left:${10+i*18}%;top:${30+Math.cos(i)*15}%;animation-duration:${4+i}s;animation-delay:${-i*2}s`, beeSVG()));
-  const fC=['#ff6b9d','#ff9e40','#a78bfa','#f472b6','#34d399','#60a5fa','#fbbf24','#f87171'], fS=[22,18,26,20,24,16,22,18];
-  [2,8,14,22,30,40,52,62,72,80,88,95].forEach((x,i) => L.appendChild(el('flower-el', `left:${x}%;animation-duration:${3+Math.random()*3}s;animation-delay:${-Math.random()*3}s`, flowerSVG(fC[i%fC.length],fS[i%fS.length]))));
+  BF_C.concat(BF_C.slice(0, 3)).forEach((c, i) =>
+    L.appendChild(
+      el(
+        'butterfly-el',
+        `left:${5 + i * 12}%;top:${15 + Math.sin(i) * 20}%;animation-duration:${
+          6 + i * 1.3
+        }s;animation-delay:${-i * 1.5}s`,
+        butterflySVG(c[0], c[1])
+      )
+    )
+  );
+  for (let i = 0; i < 5; i++)
+    L.appendChild(
+      el(
+        'bee-el',
+        `left:${10 + i * 18}%;top:${30 + Math.cos(i) * 15}%;animation-duration:${
+          4 + i
+        }s;animation-delay:${-i * 2}s`,
+        beeSVG()
+      )
+    );
+  const fC = [
+      '#ff6b9d',
+      '#ff9e40',
+      '#a78bfa',
+      '#f472b6',
+      '#34d399',
+      '#60a5fa',
+      '#fbbf24',
+      '#f87171',
+    ],
+    fS = [22, 18, 26, 20, 24, 16, 22, 18];
+  [2, 8, 14, 22, 30, 40, 52, 62, 72, 80, 88, 95].forEach((x, i) =>
+    L.appendChild(
+      el(
+        'flower-el',
+        `left:${x}%;animation-duration:${3 + Math.random() * 3}s;animation-delay:${
+          -Math.random() * 3
+        }s`,
+        flowerSVG(fC[i % fC.length], fS[i % fS.length])
+      )
+    )
+  );
 }
 
 // ══════════════════════════════════════════════════════════════════════
@@ -79,34 +205,91 @@ function spawnMeadow(L) {
 function eagleSVG() {
   return `<svg width="80" height="40" viewBox="0 0 80 40" fill="none"><path d="M5 20 Q20 5 40 18 Q60 5 75 20" stroke="#c8d8e8" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M5 20 Q12 28 20 22" stroke="#c8d8e8" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".7"/><path d="M75 20 Q68 28 60 22" stroke="#c8d8e8" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".7"/><ellipse cx="40" cy="18" rx="8" ry="5" fill="#a8b8c8" opacity=".9"/><path d="M40 18 L44 16 L46 19 L40 20Z" fill="#e8d080" opacity=".9"/></svg>`;
 }
-function snowSVG(sz,op) {
+function snowSVG(sz, op) {
   return `<svg width="${sz}" height="${sz}" viewBox="0 0 20 20" fill="none"><line x1="10" y1="1" x2="10" y2="19" stroke="rgba(200,220,255,${op})" stroke-width="1.2" stroke-linecap="round"/><line x1="1" y1="10" x2="19" y2="10" stroke="rgba(200,220,255,${op})" stroke-width="1.2" stroke-linecap="round"/><line x1="3" y1="3" x2="17" y2="17" stroke="rgba(200,220,255,${op})" stroke-width="1.2" stroke-linecap="round"/><line x1="17" y1="3" x2="3" y2="17" stroke="rgba(200,220,255,${op})" stroke-width="1.2" stroke-linecap="round"/></svg>`;
 }
-function pineSVG(h,sn) {
-  const w=h*.55;
-  return `<svg width="${w}" height="${h}" viewBox="0 0 55 100" fill="none"><rect x="24" y="82" width="7" height="18" rx="2" fill="#4a3020" opacity=".85"/><polygon points="27.5,2 6,42 49,42" fill="#1a4a2a" opacity=".9"/><polygon points="27.5,18 5,58 50,58" fill="#1d5530" opacity=".85"/><polygon points="27.5,34 4,76 51,76" fill="#20603a" opacity=".8"/><polygon points="27.5,2 6,42 49,42" fill="rgba(220,235,255,${sn*.7})" opacity=".6" clip-path="inset(0 0 60% 0)"/></svg>`;
+function pineSVG(h, sn) {
+  const w = h * 0.55;
+  return `<svg width="${w}" height="${h}" viewBox="0 0 55 100" fill="none"><rect x="24" y="82" width="7" height="18" rx="2" fill="#4a3020" opacity=".85"/><polygon points="27.5,2 6,42 49,42" fill="#1a4a2a" opacity=".9"/><polygon points="27.5,18 5,58 50,58" fill="#1d5530" opacity=".85"/><polygon points="27.5,34 4,76 51,76" fill="#20603a" opacity=".8"/><polygon points="27.5,2 6,42 49,42" fill="rgba(220,235,255,${
+    sn * 0.7
+  })" opacity=".6" clip-path="inset(0 0 60% 0)"/></svg>`;
 }
 function spawnMountain(L) {
-  for(let i=0;i<3;i++) L.appendChild(el('eagle-el', `animation-duration:${28+i*12}s;animation-delay:${-i*9}s;top:${8+i*5}%`, eagleSVG()));
-  for(let i=0;i<35;i++) { const sz=8+Math.random()*14; L.appendChild(el('snow-el', `left:${Math.random()*100}%;animation-duration:${8+Math.random()*12}s;animation-delay:${-Math.random()*20}s`, snowSVG(sz,.6+Math.random()*.4))); }
-  [2,10,18,26,70,78,86,93].forEach(x => { const h=70+Math.random()*50; L.appendChild(el('pine-el', `left:${x}%;animation-duration:${5+Math.random()*4}s;animation-delay:${-Math.random()*4}s`, pineSVG(h,.4+Math.random()*.5))); });
+  for (let i = 0; i < 3; i++)
+    L.appendChild(
+      el(
+        'eagle-el',
+        `animation-duration:${28 + i * 12}s;animation-delay:${-i * 9}s;top:${8 + i * 5}%`,
+        eagleSVG()
+      )
+    );
+  for (let i = 0; i < 35; i++) {
+    const sz = 8 + Math.random() * 14;
+    L.appendChild(
+      el(
+        'snow-el',
+        `left:${Math.random() * 100}%;animation-duration:${
+          8 + Math.random() * 12
+        }s;animation-delay:${-Math.random() * 20}s`,
+        snowSVG(sz, 0.6 + Math.random() * 0.4)
+      )
+    );
+  }
+  [2, 10, 18, 26, 70, 78, 86, 93].forEach((x) => {
+    const h = 70 + Math.random() * 50;
+    L.appendChild(
+      el(
+        'pine-el',
+        `left:${x}%;animation-duration:${5 + Math.random() * 4}s;animation-delay:${
+          -Math.random() * 4
+        }s`,
+        pineSVG(h, 0.4 + Math.random() * 0.5)
+      )
+    );
+  });
 }
 
 // ══════════════════════════════════════════════════════════════════════
 //  FOREST
 // ══════════════════════════════════════════════════════════════════════
-const FF_C  = ['#aaff55','#88ff33','#ccff44','#ffff44','#aaffaa'];
-const TR_C  = ['#0a2a10','#081e0c','#0d3015','#0a2412','#061808'];
+const FF_C = ['#aaff55', '#88ff33', '#ccff44', '#ffff44', '#aaffaa'];
+const TR_C = ['#0a2a10', '#081e0c', '#0d3015', '#0a2412', '#061808'];
 function owlSVG() {
   return `<svg width="38" height="48" viewBox="0 0 38 48" fill="none"><ellipse cx="19" cy="30" rx="13" ry="16" fill="#3a2a10" opacity=".9"/><ellipse cx="19" cy="18" rx="11" ry="12" fill="#4a3518" opacity=".9"/><polygon points="14,8 19,2 24,8" fill="#3a2a10" opacity=".85"/><circle cx="14" cy="18" r="5" fill="#f0e8d0" opacity=".9"/><circle cx="24" cy="18" r="5" fill="#f0e8d0" opacity=".9"/><circle cx="14" cy="18" r="3" fill="#1a1a0a"/><circle cx="24" cy="18" r="3" fill="#1a1a0a"/><circle cx="15" cy="17" r="1" fill="rgba(255,255,255,.8)"/><circle cx="25" cy="17" r="1" fill="rgba(255,255,255,.8)"/><path d="M17 24 Q19 26 21 24" stroke="#a08050" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>`;
 }
-function ftreeSVG(h,lc) {
-  const w=h*.7;
+function ftreeSVG(h, lc) {
+  const w = h * 0.7;
   return `<svg width="${w}" height="${h}" viewBox="0 0 70 100" fill="none"><rect x="30" y="70" width="10" height="30" rx="3" fill="#1a0e06" opacity=".9"/><ellipse cx="35" cy="45" rx="28" ry="38" fill="${lc}" opacity=".85"/><ellipse cx="35" cy="38" rx="22" ry="30" fill="${lc}" opacity=".5"/></svg>`;
 }
 function spawnForest(L) {
-  [1,7,13,20,27,68,75,82,89,95].forEach((x,i) => { const h=80+Math.random()*70; L.appendChild(el('ftree-el', `left:${x}%;animation-duration:${6+Math.random()*5}s;animation-delay:${-Math.random()*5}s`, ftreeSVG(h,TR_C[i%TR_C.length]))); });
-  for(let i=0;i<28;i++) { const sz=4+Math.random()*5, x=Math.random()*90+5, y=Math.random()*70+10, c=FF_C[Math.floor(Math.random()*FF_C.length)]; L.appendChild(el('firefly-el', `left:${x}%;top:${y}%;width:${sz}px;height:${sz}px;background:${c};box-shadow:0 0 ${sz*3}px ${c};animation-duration:${3+Math.random()*5}s;animation-delay:${-Math.random()*8}s`)); }
+  [1, 7, 13, 20, 27, 68, 75, 82, 89, 95].forEach((x, i) => {
+    const h = 80 + Math.random() * 70;
+    L.appendChild(
+      el(
+        'ftree-el',
+        `left:${x}%;animation-duration:${6 + Math.random() * 5}s;animation-delay:${
+          -Math.random() * 5
+        }s`,
+        ftreeSVG(h, TR_C[i % TR_C.length])
+      )
+    );
+  });
+  for (let i = 0; i < 28; i++) {
+    const sz = 4 + Math.random() * 5,
+      x = Math.random() * 90 + 5,
+      y = Math.random() * 70 + 10,
+      c = FF_C[Math.floor(Math.random() * FF_C.length)];
+    L.appendChild(
+      el(
+        'firefly-el',
+        `left:${x}%;top:${y}%;width:${sz}px;height:${sz}px;background:${c};box-shadow:0 0 ${
+          sz * 3
+        }px ${c};animation-duration:${3 + Math.random() * 5}s;animation-delay:${
+          -Math.random() * 8
+        }s`
+      )
+    );
+  }
   L.appendChild(el('owl-el', 'right:12%;top:18%;animation-duration:4s', owlSVG()));
 }
 
@@ -159,23 +342,58 @@ function spawnDesert(L) {
   // Cactus
   [3, 12, 25, 70, 82, 91].forEach((x, i) => {
     const h = 60 + Math.random() * 60;
-    L.appendChild(el('seaweed-el', `left:${x}%;animation-duration:${6+Math.random()*4}s;animation-delay:${-Math.random()*4}s`, cactusSVG(h)));
+    L.appendChild(
+      el(
+        'seaweed-el',
+        `left:${x}%;animation-duration:${6 + Math.random() * 4}s;animation-delay:${
+          -Math.random() * 4
+        }s`,
+        cactusSVG(h)
+      )
+    );
   });
   // Escorpiones
   for (let i = 0; i < 3; i++) {
-    L.appendChild(el('bee-el', `left:${15+i*28}%;bottom:2%;top:auto;animation-duration:${8+i*3}s;animation-delay:${-i*4}s`, scorpionSVG()));
+    L.appendChild(
+      el(
+        'bee-el',
+        `left:${15 + i * 28}%;bottom:2%;top:auto;animation-duration:${8 + i * 3}s;animation-delay:${
+          -i * 4
+        }s`,
+        scorpionSVG()
+      )
+    );
   }
   // Serpiente de arena
-  L.appendChild(el('fish-el', `top:82%;animation-duration:28s;animation-delay:-5s`, sandSnakeSVG()));
-  L.appendChild(el('fish-el rev', `top:76%;animation-duration:35s;animation-delay:-14s`, sandSnakeSVG()));
+  L.appendChild(
+    el('fish-el', `top:82%;animation-duration:28s;animation-delay:-5s`, sandSnakeSVG())
+  );
+  L.appendChild(
+    el('fish-el rev', `top:76%;animation-duration:35s;animation-delay:-14s`, sandSnakeSVG())
+  );
   // Remolinos de polvo
   for (let i = 0; i < 4; i++) {
-    L.appendChild(el('dust-devil-el', `left:${10+i*22}%;animation-duration:${12+Math.random()*8}s;animation-delay:${-Math.random()*10}s`, dustDevilSVG()));
+    L.appendChild(
+      el(
+        'dust-devil-el',
+        `left:${10 + i * 22}%;animation-duration:${12 + Math.random() * 8}s;animation-delay:${
+          -Math.random() * 10
+        }s`,
+        dustDevilSVG()
+      )
+    );
   }
   // Partículas de arena
   for (let i = 0; i < 25; i++) {
     const sz = 2 + Math.random() * 4;
-    const d = el('bubble-el', `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;background:rgba(210,180,100,.4);border:none;animation-duration:${4+Math.random()*8}s;animation-delay:-${Math.random()*12}s`);
+    const d = el(
+      'bubble-el',
+      `width:${sz}px;height:${sz}px;left:${
+        Math.random() * 100
+      }%;background:rgba(210,180,100,.4);border:none;animation-duration:${
+        4 + Math.random() * 8
+      }s;animation-delay:-${Math.random() * 12}s`
+    );
     L.appendChild(d);
   }
 }
@@ -190,8 +408,11 @@ function buildingSVG(w, h, windows) {
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
       const lit = Math.random() > 0.45;
-      const wx = 6 + c * 14, wy = 10 + r * 18;
-      wins += `<rect x="${wx}" y="${wy}" width="7" height="10" rx="1" fill="${lit ? '#ffd96e' : 'rgba(0,0,0,.4)'}" opacity="${lit ? '.9' : '.5'}"/>`;
+      const wx = 6 + c * 14,
+        wy = 10 + r * 18;
+      wins += `<rect x="${wx}" y="${wy}" width="7" height="10" rx="1" fill="${
+        lit ? '#ffd96e' : 'rgba(0,0,0,.4)'
+      }" opacity="${lit ? '.9' : '.5'}"/>`;
     }
   }
   return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none">
@@ -225,30 +446,61 @@ function lampPostSVG() {
   </svg>`;
 }
 
-const CAR_COLORS = ['#c0392b','#2980b9','#f39c12','#27ae60','#8e44ad','#e8e8e8','#2c3e50'];
+const CAR_COLORS = ['#c0392b', '#2980b9', '#f39c12', '#27ae60', '#8e44ad', '#e8e8e8', '#2c3e50'];
 function spawnCity(L) {
   // Edificios en fondo
   const buildData = [
-    {x:0,  w:80, h:240},{x:75, w:60, h:180},{x:130,w:90, h:280},{x:215,w:70, h:200},
-    {x:280,w:55, h:160},{x:330,w:80, h:220},{x:405,w:65, h:300},{x:465,w:75, h:190},
-    {x:535,w:55, h:250},{x:585,w:70, h:170},{x:650,w:80, h:210},{x:725,w:60, h:260},
-    {x:780,w:75, h:190},{x:850,w:65, h:240},{x:910,w:80, h:180},
+    { x: 0, w: 80, h: 240 },
+    { x: 75, w: 60, h: 180 },
+    { x: 130, w: 90, h: 280 },
+    { x: 215, w: 70, h: 200 },
+    { x: 280, w: 55, h: 160 },
+    { x: 330, w: 80, h: 220 },
+    { x: 405, w: 65, h: 300 },
+    { x: 465, w: 75, h: 190 },
+    { x: 535, w: 55, h: 250 },
+    { x: 585, w: 70, h: 170 },
+    { x: 650, w: 80, h: 210 },
+    { x: 725, w: 60, h: 260 },
+    { x: 780, w: 75, h: 190 },
+    { x: 850, w: 65, h: 240 },
+    { x: 910, w: 80, h: 180 },
   ];
-  buildData.forEach(b => {
-    L.appendChild(el('ftree-el', `left:${(b.x/1000)*100}%;bottom:6%;animation-duration:0s`, buildingSVG(b.w, b.h)));
+  buildData.forEach((b) => {
+    L.appendChild(
+      el(
+        'ftree-el',
+        `left:${(b.x / 1000) * 100}%;bottom:6%;animation-duration:0s`,
+        buildingSVG(b.w, b.h)
+      )
+    );
   });
   // Farolas
-  [5, 18, 35, 52, 68, 82].forEach(x => {
+  [5, 18, 35, 52, 68, 82].forEach((x) => {
     L.appendChild(el('seaweed-el', `left:${x}%;animation-duration:0s`, lampPostSVG()));
   });
   // Coches — en la parte baja
   CAR_COLORS.forEach((c, i) => {
     const rev = i % 2 === 0;
-    L.appendChild(el('fish-el' + (rev ? ' rev' : ''), `top:${82 + (i%3)*3}%;animation-duration:${6+i*2}s;animation-delay:${-i*3}s`, carSVG(c)));
+    L.appendChild(
+      el(
+        'fish-el' + (rev ? ' rev' : ''),
+        `top:${82 + (i % 3) * 3}%;animation-duration:${6 + i * 2}s;animation-delay:${-i * 3}s`,
+        carSVG(c)
+      )
+    );
   });
   // Lluvia
   for (let i = 0; i < 60; i++) {
-    L.appendChild(el('snow-el', `left:${Math.random()*100}%;animation-duration:${0.5+Math.random()*.8}s;animation-delay:-${Math.random()*2}s`, rainDropSVG()));
+    L.appendChild(
+      el(
+        'snow-el',
+        `left:${Math.random() * 100}%;animation-duration:${
+          0.5 + Math.random() * 0.8
+        }s;animation-delay:-${Math.random() * 2}s`,
+        rainDropSVG()
+      )
+    );
   }
 }
 
@@ -257,10 +509,16 @@ function spawnCity(L) {
 // ══════════════════════════════════════════════════════════════════════
 function icebergSVG(w, h) {
   return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none">
-    <polygon points="${w*.2},0 ${w*.8},0 ${w},${h} 0,${h}" fill="#c8e8f8" opacity=".7"/>
-    <polygon points="${w*.3},0 ${w*.7},0 ${w*.75},${h*.4} ${w*.25},${h*.4}" fill="#e8f6ff" opacity=".5"/>
-    <line x1="${w*.35}" y1="0" x2="${w*.3}"  y2="${h*.35}" stroke="rgba(200,230,250,.4)" stroke-width="1"/>
-    <line x1="${w*.6}"  y1="0" x2="${w*.65}" y2="${h*.35}" stroke="rgba(200,230,250,.4)" stroke-width="1"/>
+    <polygon points="${w * 0.2},0 ${w * 0.8},0 ${w},${h} 0,${h}" fill="#c8e8f8" opacity=".7"/>
+    <polygon points="${w * 0.3},0 ${w * 0.7},0 ${w * 0.75},${h * 0.4} ${w * 0.25},${
+    h * 0.4
+  }" fill="#e8f6ff" opacity=".5"/>
+    <line x1="${w * 0.35}" y1="0" x2="${w * 0.3}"  y2="${
+    h * 0.35
+  }" stroke="rgba(200,230,250,.4)" stroke-width="1"/>
+    <line x1="${w * 0.6}"  y1="0" x2="${w * 0.65}" y2="${
+    h * 0.35
+  }" stroke="rgba(200,230,250,.4)" stroke-width="1"/>
   </svg>`;
 }
 function polarBearSVG() {
@@ -311,26 +569,57 @@ function bigSnowSVG(sz) {
 function spawnArctic(L) {
   // Auroras boreales
   const auroraColors = [
-    ['#00ff88','#00ccff'],
-    ['#aa00ff','#00ffcc'],
-    ['#00ddff','#88ff00'],
+    ['#00ff88', '#00ccff'],
+    ['#aa00ff', '#00ffcc'],
+    ['#00ddff', '#88ff00'],
   ];
   auroraColors.forEach((c, i) => {
     const wrap = document.createElement('div');
-    wrap.style.cssText = `position:absolute;top:${5+i*8}%;left:0;right:0;height:120px;animation:auroraWave ${6+i*2}s ease-in-out infinite alternate;opacity:.7;animation-delay:${-i*2}s`;
+    wrap.style.cssText = `position:absolute;top:${
+      5 + i * 8
+    }%;left:0;right:0;height:120px;animation:auroraWave ${
+      6 + i * 2
+    }s ease-in-out infinite alternate;opacity:.7;animation-delay:${-i * 2}s`;
     wrap.innerHTML = auroraLineSVG(c[0], c[1], i * 20);
     L.appendChild(wrap);
   });
   // Icebergs
-  [{x:2,w:90,h:110},{x:20,w:60,h:80},{x:65,w:100,h:130},{x:82,w:70,h:90}].forEach(b => {
-    L.appendChild(el('ftree-el', `left:${b.x}%;animation-duration:${8+Math.random()*4}s;animation-delay:${-Math.random()*4}s`, icebergSVG(b.w, b.h)));
+  [
+    { x: 2, w: 90, h: 110 },
+    { x: 20, w: 60, h: 80 },
+    { x: 65, w: 100, h: 130 },
+    { x: 82, w: 70, h: 90 },
+  ].forEach((b) => {
+    L.appendChild(
+      el(
+        'ftree-el',
+        `left:${b.x}%;animation-duration:${8 + Math.random() * 4}s;animation-delay:${
+          -Math.random() * 4
+        }s`,
+        icebergSVG(b.w, b.h)
+      )
+    );
   });
   // Oso polar
-  L.appendChild(el('bee-el', `left:42%;bottom:8%;top:auto;animation-duration:10s;animation-delay:-2s`, polarBearSVG()));
+  L.appendChild(
+    el(
+      'bee-el',
+      `left:42%;bottom:8%;top:auto;animation-duration:10s;animation-delay:-2s`,
+      polarBearSVG()
+    )
+  );
   // Copos grandes
   for (let i = 0; i < 20; i++) {
     const sz = 16 + Math.random() * 20;
-    L.appendChild(el('snow-el', `left:${Math.random()*100}%;animation-duration:${10+Math.random()*15}s;animation-delay:-${Math.random()*20}s`, bigSnowSVG(sz)));
+    L.appendChild(
+      el(
+        'snow-el',
+        `left:${Math.random() * 100}%;animation-duration:${
+          10 + Math.random() * 15
+        }s;animation-delay:-${Math.random() * 20}s`,
+        bigSnowSVG(sz)
+      )
+    );
   }
 }
 
@@ -339,7 +628,7 @@ function spawnArctic(L) {
 // ══════════════════════════════════════════════════════════════════════
 export function drawStars() {
   const canvas = document.getElementById('stars-canvas');
-  canvas.width  = window.innerWidth;
+  canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
   const ctx = canvas.getContext('2d');
   ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -365,10 +654,18 @@ function sakuraPetalSVG(c) {
   </svg>`;
 }
 function sakuraBranchSVG() {
-  const dots = [[5,22,7,'#f48fb1'],[58,50,6,'#fce4ec'],[72,78,6,'#f48fb1'],
-    [38,35,5,'#fce4ec'],[22,78,5,'#fce4ec'],[14,60,4,'#f48fb1'],
-    [44,42,4,'#f8bbd0'],[65,68,4,'#f48fb1']]
-    .map(([cx,cy,r,c]) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${c}" opacity=".9"/>`).join('');
+  const dots = [
+    [5, 22, 7, '#f48fb1'],
+    [58, 50, 6, '#fce4ec'],
+    [72, 78, 6, '#f48fb1'],
+    [38, 35, 5, '#fce4ec'],
+    [22, 78, 5, '#fce4ec'],
+    [14, 60, 4, '#f48fb1'],
+    [44, 42, 4, '#f8bbd0'],
+    [65, 68, 4, '#f48fb1'],
+  ]
+    .map(([cx, cy, r, c]) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${c}" opacity=".9"/>`)
+    .join('');
   return `<svg width="90" height="130" viewBox="0 0 90 130" fill="none">
     <path d="M45 130 Q38 100 22 78 Q8 55 5 22" stroke="#6d4c41" stroke-width="4.5" stroke-linecap="round" fill="none"/>
     <path d="M22 78 Q38 56 58 50" stroke="#6d4c41" stroke-width="3"   stroke-linecap="round" fill="none"/>
@@ -378,21 +675,56 @@ function sakuraBranchSVG() {
   </svg>`;
 }
 function spawnSakura(L) {
-  const pC = ['#f48fb1','#fce4ec','#f8bbd0','#f06292','#fce4ec','#e91e8c'];
+  const pC = ['#f48fb1', '#fce4ec', '#f8bbd0', '#f06292', '#fce4ec', '#e91e8c'];
   for (let i = 0; i < 32; i++) {
     const c = pC[i % pC.length];
-    L.appendChild(el('snow-el', `left:${Math.random()*100}%;animation-duration:${5+Math.random()*9}s;animation-delay:-${Math.random()*14}s`, sakuraPetalSVG(c)));
+    L.appendChild(
+      el(
+        'snow-el',
+        `left:${Math.random() * 100}%;animation-duration:${
+          5 + Math.random() * 9
+        }s;animation-delay:-${Math.random() * 14}s`,
+        sakuraPetalSVG(c)
+      )
+    );
   }
-  const pp = [['#f48fb1','#e91e8c'],['#fce4ec','#f06292'],['#f8bbd0','#e91e8c'],
-              ['#f48fb1','#ad1457'],['#fce4ec','#f06292'],['#e91e8c','#880e4f']];
+  const pp = [
+    ['#f48fb1', '#e91e8c'],
+    ['#fce4ec', '#f06292'],
+    ['#f8bbd0', '#e91e8c'],
+    ['#f48fb1', '#ad1457'],
+    ['#fce4ec', '#f06292'],
+    ['#e91e8c', '#880e4f'],
+  ];
   pp.concat(pp.slice(0, 3)).forEach((c, i) => {
-    L.appendChild(el('butterfly-el', `left:${4+i*12}%;top:${18+Math.sin(i)*22}%;animation-duration:${6+i*1.1}s;animation-delay:-${i*1.4}s`, butterflySVG(c[0], c[1])));
+    L.appendChild(
+      el(
+        'butterfly-el',
+        `left:${4 + i * 12}%;top:${18 + Math.sin(i) * 22}%;animation-duration:${
+          6 + i * 1.1
+        }s;animation-delay:-${i * 1.4}s`,
+        butterflySVG(c[0], c[1])
+      )
+    );
   });
-  L.appendChild(el('seaweed-el', 'left:0%;animation-duration:5s;animation-delay:-1s', sakuraBranchSVG()));
-  L.appendChild(el('seaweed-el', 'right:1%;animation-duration:6s;animation-delay:-2.5s', sakuraBranchSVG()));
+  L.appendChild(
+    el('seaweed-el', 'left:0%;animation-duration:5s;animation-delay:-1s', sakuraBranchSVG())
+  );
+  L.appendChild(
+    el('seaweed-el', 'right:1%;animation-duration:6s;animation-delay:-2.5s', sakuraBranchSVG())
+  );
   for (let i = 0; i < 6; i++) {
     const sz = 28 + Math.random() * 42;
-    L.appendChild(el('bubble-el', `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;background:rgba(252,228,236,.05);border-color:rgba(248,187,208,.07);animation-duration:${11+Math.random()*13}s;animation-delay:-${Math.random()*14}s`));
+    L.appendChild(
+      el(
+        'bubble-el',
+        `width:${sz}px;height:${sz}px;left:${
+          Math.random() * 100
+        }%;background:rgba(252,228,236,.05);border-color:rgba(248,187,208,.07);animation-duration:${
+          11 + Math.random() * 13
+        }s;animation-delay:-${Math.random() * 14}s`
+      )
+    );
   }
 }
 
@@ -401,33 +733,75 @@ function spawnSakura(L) {
 // ══════════════════════════════════════════════════════════════════════
 function sunsetBirdSVG(sc) {
   const s = sc || 1;
-  return `<svg width="${40*s}" height="${18*s}" viewBox="0 0 40 18" fill="none">
-    <path d="M2 12 Q10 4 20 9 Q30 4 38 12" stroke="rgba(15,8,4,.78)" stroke-width="${2.2*s}" stroke-linecap="round" fill="none"/>
+  return `<svg width="${40 * s}" height="${18 * s}" viewBox="0 0 40 18" fill="none">
+    <path d="M2 12 Q10 4 20 9 Q30 4 38 12" stroke="rgba(15,8,4,.78)" stroke-width="${
+      2.2 * s
+    }" stroke-linecap="round" fill="none"/>
   </svg>`;
 }
 function warmCloudSVG(w) {
-  return `<svg width="${w}" height="${Math.round(w*.45)}" viewBox="0 0 200 90" fill="none">
+  return `<svg width="${w}" height="${Math.round(w * 0.45)}" viewBox="0 0 200 90" fill="none">
     <ellipse cx="100" cy="60" rx="90" ry="28" fill="rgba(255,150,70,.09)"/>
     <ellipse cx="70"  cy="48" rx="55" ry="28" fill="rgba(255,120,50,.07)"/>
     <ellipse cx="130" cy="44" rx="44" ry="24" fill="rgba(255,140,60,.07)"/>
   </svg>`;
 }
 function spawnSunset(L) {
-  [{y:7,s:22,r:false,sc:1},{y:12,s:28,r:false,sc:.9},{y:16,s:18,r:true,sc:1.1},
-   {y:5,s:35,r:false,sc:.8},{y:20,s:24,r:true,sc:1},{y:9,s:30,r:false,sc:.85},
-   {y:14,s:26,r:true,sc:.95},{y:3,s:40,r:false,sc:.7},{y:18,s:20,r:false,sc:1.05}]
-    .forEach((b, i) => L.appendChild(el('fish-el'+(b.r?' rev':''), `top:${b.y}%;animation-duration:${b.s}s;animation-delay:-${i*3}s`, sunsetBirdSVG(b.sc))));
+  [
+    { y: 7, s: 22, r: false, sc: 1 },
+    { y: 12, s: 28, r: false, sc: 0.9 },
+    { y: 16, s: 18, r: true, sc: 1.1 },
+    { y: 5, s: 35, r: false, sc: 0.8 },
+    { y: 20, s: 24, r: true, sc: 1 },
+    { y: 9, s: 30, r: false, sc: 0.85 },
+    { y: 14, s: 26, r: true, sc: 0.95 },
+    { y: 3, s: 40, r: false, sc: 0.7 },
+    { y: 18, s: 20, r: false, sc: 1.05 },
+  ].forEach((b, i) =>
+    L.appendChild(
+      el(
+        'fish-el' + (b.r ? ' rev' : ''),
+        `top:${b.y}%;animation-duration:${b.s}s;animation-delay:-${i * 3}s`,
+        sunsetBirdSVG(b.sc)
+      )
+    )
+  );
   for (let i = 0; i < 5; i++) {
     const w = 160 + Math.random() * 140;
-    L.appendChild(el('fish-el', `top:${5+i*8}%;animation-duration:${55+Math.random()*40}s;animation-delay:-${i*12}s`, warmCloudSVG(w)));
+    L.appendChild(
+      el(
+        'fish-el',
+        `top:${5 + i * 8}%;animation-duration:${55 + Math.random() * 40}s;animation-delay:-${
+          i * 12
+        }s`,
+        warmCloudSVG(w)
+      )
+    );
   }
-  const dustC = ['rgba(255,100,40,.3)','rgba(255,140,60,.28)','rgba(255,80,30,.26)','rgba(230,90,40,.3)','rgba(255,160,60,.22)'];
+  const dustC = [
+    'rgba(255,100,40,.3)',
+    'rgba(255,140,60,.28)',
+    'rgba(255,80,30,.26)',
+    'rgba(230,90,40,.3)',
+    'rgba(255,160,60,.22)',
+  ];
   for (let i = 0; i < 26; i++) {
-    const sz = 3 + Math.random() * 9, c = dustC[i % dustC.length];
-    L.appendChild(el('bubble-el', `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;background:${c};border-color:${c};animation-duration:${5+Math.random()*12}s;animation-delay:-${Math.random()*14}s`));
+    const sz = 3 + Math.random() * 9,
+      c = dustC[i % dustC.length];
+    L.appendChild(
+      el(
+        'bubble-el',
+        `width:${sz}px;height:${sz}px;left:${
+          Math.random() * 100
+        }%;background:${c};border-color:${c};animation-duration:${
+          5 + Math.random() * 12
+        }s;animation-delay:-${Math.random() * 14}s`
+      )
+    );
   }
   const hor = document.createElement('div');
-  hor.style.cssText = 'position:absolute;bottom:0;left:0;right:0;height:40%;background:linear-gradient(0deg,rgba(180,40,5,.13),rgba(255,90,20,.05),transparent);pointer-events:none';
+  hor.style.cssText =
+    'position:absolute;bottom:0;left:0;right:0;height:40%;background:linear-gradient(0deg,rgba(180,40,5,.13),rgba(255,90,20,.05),transparent);pointer-events:none';
   L.appendChild(hor);
 }
 
@@ -435,7 +809,7 @@ function spawnSunset(L) {
 //  LOFI — lluvia fina, notas musicales, vapor de té
 // ══════════════════════════════════════════════════════════════════════
 function musicNoteSVG(i) {
-  const n = ['♩','♪','♫','♬'][i % 4];
+  const n = ['♩', '♪', '♫', '♬'][i % 4];
   return `<svg width="18" height="20" viewBox="0 0 18 20"><text y="17" font-size="17" fill="rgba(179,157,219,.58)" font-family="serif">${n}</text></svg>`;
 }
 function lofiSteamSVG() {
@@ -446,18 +820,52 @@ function lofiSteamSVG() {
 function spawnLofi(L) {
   for (let i = 0; i < 75; i++) {
     const h = 9 + Math.random() * 7;
-    L.appendChild(el('snow-el', `left:${Math.random()*100}%;animation-duration:${1.1+Math.random()*0.7}s;animation-delay:-${Math.random()*2}s`,
-      `<svg width="2" height="${h}" viewBox="0 0 2 ${h}" fill="none"><line x1="1" y1="0" x2="1" y2="${h}" stroke="rgba(179,157,219,.36)" stroke-width="1.4" stroke-linecap="round"/></svg>`));
+    L.appendChild(
+      el(
+        'snow-el',
+        `left:${Math.random() * 100}%;animation-duration:${
+          1.1 + Math.random() * 0.7
+        }s;animation-delay:-${Math.random() * 2}s`,
+        `<svg width="2" height="${h}" viewBox="0 0 2 ${h}" fill="none"><line x1="1" y1="0" x2="1" y2="${h}" stroke="rgba(179,157,219,.36)" stroke-width="1.4" stroke-linecap="round"/></svg>`
+      )
+    );
   }
   for (let i = 0; i < 12; i++) {
-    L.appendChild(el('firefly-el', `left:${5+Math.random()*88}%;top:${10+Math.random()*75}%;animation-duration:${3.5+Math.random()*4}s;animation-delay:-${Math.random()*6}s`, musicNoteSVG(i)));
+    L.appendChild(
+      el(
+        'firefly-el',
+        `left:${5 + Math.random() * 88}%;top:${10 + Math.random() * 75}%;animation-duration:${
+          3.5 + Math.random() * 4
+        }s;animation-delay:-${Math.random() * 6}s`,
+        musicNoteSVG(i)
+      )
+    );
   }
   for (let i = 0; i < 7; i++) {
-    L.appendChild(el('bubble-el', `left:${28+i*6}%;width:12px;height:44px;border-radius:0;background:none;border:none;animation-duration:${2.5+Math.random()*2}s;animation-delay:-${Math.random()*3}s`, lofiSteamSVG()));
+    L.appendChild(
+      el(
+        'bubble-el',
+        `left:${
+          28 + i * 6
+        }%;width:12px;height:44px;border-radius:0;background:none;border:none;animation-duration:${
+          2.5 + Math.random() * 2
+        }s;animation-delay:-${Math.random() * 3}s`,
+        lofiSteamSVG()
+      )
+    );
   }
   for (let i = 0; i < 10; i++) {
     const sz = 18 + Math.random() * 30;
-    L.appendChild(el('bubble-el', `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;background:rgba(156,120,200,.05);border-color:rgba(179,157,219,.06);animation-duration:${12+Math.random()*10}s;animation-delay:-${Math.random()*12}s`));
+    L.appendChild(
+      el(
+        'bubble-el',
+        `width:${sz}px;height:${sz}px;left:${
+          Math.random() * 100
+        }%;background:rgba(156,120,200,.05);border-color:rgba(179,157,219,.06);animation-duration:${
+          12 + Math.random() * 10
+        }s;animation-delay:-${Math.random() * 12}s`
+      )
+    );
   }
 }
 
@@ -465,10 +873,12 @@ function spawnLofi(L) {
 //  HIGHWAY — coches, destellos de luz, lluvia sobre el asfalto
 // ══════════════════════════════════════════════════════════════════════
 function highwayCarSVG(rev) {
-  const hl = rev ? `<ellipse cx="4"  cy="13" rx="3" ry="2" fill="#ffe082" opacity=".9"/>`
-                 : `<ellipse cx="60" cy="13" rx="3" ry="2" fill="#ffe082" opacity=".9"/>`;
-  const tl = rev ? `<ellipse cx="60" cy="13" rx="2" ry="1.5" fill="#ff5252" opacity=".75"/>`
-                 : `<ellipse cx="4"  cy="13" rx="2" ry="1.5" fill="#ff5252" opacity=".75"/>`;
+  const hl = rev
+    ? `<ellipse cx="4"  cy="13" rx="3" ry="2" fill="#ffe082" opacity=".9"/>`
+    : `<ellipse cx="60" cy="13" rx="3" ry="2" fill="#ffe082" opacity=".9"/>`;
+  const tl = rev
+    ? `<ellipse cx="60" cy="13" rx="2" ry="1.5" fill="#ff5252" opacity=".75"/>`
+    : `<ellipse cx="4"  cy="13" rx="2" ry="1.5" fill="#ff5252" opacity=".75"/>`;
   return `<svg width="64" height="24" viewBox="0 0 64 24" fill="none">
     <rect x="3"  y="10" width="58" height="10" rx="3" fill="#1a1a2a" opacity=".88"/>
     <rect x="11" y="5"  width="36" height="9"  rx="3" fill="#161622" opacity=".8"/>
@@ -485,29 +895,67 @@ function lightStreakSVG(c, w) {
   </svg>`;
 }
 function spawnHighway(L) {
-  [52,58,64,70,74].forEach((y, i) => {
-    L.appendChild(el('fish-el',       `top:${y}%;animation-duration:${9+i*2}s;animation-delay:-${Math.random()*12}s`, highwayCarSVG(false)));
+  [52, 58, 64, 70, 74].forEach((y, i) => {
+    L.appendChild(
+      el(
+        'fish-el',
+        `top:${y}%;animation-duration:${9 + i * 2}s;animation-delay:-${Math.random() * 12}s`,
+        highwayCarSVG(false)
+      )
+    );
   });
-  [55,61,68].forEach((y, i) => {
-    L.appendChild(el('fish-el rev',   `top:${y}%;animation-duration:${10+i*3}s;animation-delay:-${Math.random()*10}s`, highwayCarSVG(true)));
+  [55, 61, 68].forEach((y, i) => {
+    L.appendChild(
+      el(
+        'fish-el rev',
+        `top:${y}%;animation-duration:${10 + i * 3}s;animation-delay:-${Math.random() * 10}s`,
+        highwayCarSVG(true)
+      )
+    );
   });
-  const wC = ['rgba(255,200,60,.55)','rgba(255,160,40,.5)','rgba(255,220,80,.45)'];
-  const cC = ['rgba(200,220,255,.45)','rgba(150,180,255,.4)','rgba(180,200,255,.4)'];
+  const wC = ['rgba(255,200,60,.55)', 'rgba(255,160,40,.5)', 'rgba(255,220,80,.45)'];
+  const cC = ['rgba(200,220,255,.45)', 'rgba(150,180,255,.4)', 'rgba(180,200,255,.4)'];
   for (let i = 0; i < 10; i++) {
-    const c = wC[i % wC.length], w = 60 + Math.random() * 100;
-    L.appendChild(el('fish-el',     `top:${52+(i%5)*5}%;animation-duration:${1.5+Math.random()*2}s;animation-delay:-${Math.random()*2.5}s`, lightStreakSVG(c, w)));
+    const c = wC[i % wC.length],
+      w = 60 + Math.random() * 100;
+    L.appendChild(
+      el(
+        'fish-el',
+        `top:${52 + (i % 5) * 5}%;animation-duration:${1.5 + Math.random() * 2}s;animation-delay:-${
+          Math.random() * 2.5
+        }s`,
+        lightStreakSVG(c, w)
+      )
+    );
   }
   for (let i = 0; i < 8; i++) {
-    const c = cC[i % cC.length], w = 60 + Math.random() * 80;
-    L.appendChild(el('fish-el rev', `top:${54+(i%5)*5}%;animation-duration:${1.5+Math.random()*2}s;animation-delay:-${Math.random()*2.5}s`, lightStreakSVG(c, w)));
+    const c = cC[i % cC.length],
+      w = 60 + Math.random() * 80;
+    L.appendChild(
+      el(
+        'fish-el rev',
+        `top:${54 + (i % 5) * 5}%;animation-duration:${1.5 + Math.random() * 2}s;animation-delay:-${
+          Math.random() * 2.5
+        }s`,
+        lightStreakSVG(c, w)
+      )
+    );
   }
   for (let i = 0; i < 45; i++) {
     const h = 8 + Math.random() * 6;
-    L.appendChild(el('snow-el', `left:${Math.random()*100}%;animation-duration:${0.7+Math.random()*0.5}s;animation-delay:-${Math.random()*1.5}s`,
-      `<svg width="1" height="${h}" viewBox="0 0 1 ${h}"><line x1=".5" y1="0" x2=".5" y2="${h}" stroke="rgba(200,210,230,.2)" stroke-width="1"/></svg>`));
+    L.appendChild(
+      el(
+        'snow-el',
+        `left:${Math.random() * 100}%;animation-duration:${
+          0.7 + Math.random() * 0.5
+        }s;animation-delay:-${Math.random() * 1.5}s`,
+        `<svg width="1" height="${h}" viewBox="0 0 1 ${h}"><line x1=".5" y1="0" x2=".5" y2="${h}" stroke="rgba(200,210,230,.2)" stroke-width="1"/></svg>`
+      )
+    );
   }
   const road = document.createElement('div');
-  road.style.cssText = 'position:absolute;bottom:0;left:0;right:0;height:50%;background:linear-gradient(0deg,rgba(5,5,8,.6),rgba(8,8,14,.18),transparent);pointer-events:none';
+  road.style.cssText =
+    'position:absolute;bottom:0;left:0;right:0;height:50%;background:linear-gradient(0deg,rgba(5,5,8,.6),rgba(8,8,14,.18),transparent);pointer-events:none';
   L.appendChild(road);
 }
 
@@ -518,30 +966,78 @@ export function spawnCreatures(theme) {
   const L = document.getElementById('creatures-layer');
   L.innerHTML = '';
   switch (theme) {
-    case 'ocean':    spawnOcean(L);    break;
-    case 'meadow':   spawnMeadow(L);   break;
-    case 'mountain': spawnMountain(L); break;
-    case 'forest':   spawnForest(L);   break;
-    case 'desert':   spawnDesert(L);   break;
-    case 'city':     spawnCity(L);     break;
-    case 'arctic':   spawnArctic(L);   break;
-    case 'space':    spawnSpace(L);    break;
-    case 'deep':     spawnDeep(L);     break;
-    case 'volcano':  spawnVolcano(L);  break;
-    case 'rain':     spawnRain(L);     break;
-    case 'japan':    spawnJapan(L);    break;
-    case 'swamp':    spawnSwamp(L);    break;
-    case 'cave':     spawnCave(L);     break;
-    case 'underarctic': spawnUnderArctic(L); break;
-    case 'savanna':  spawnSavanna(L);  break;
-    case 'alps':     spawnAlps(L);     break;
-    case 'festival': spawnFestival(L); break;
-    case 'jungle':   spawnJungle(L);   break;
-    case 'mars':     spawnMars(L);     break;
-    case 'sakura':   spawnSakura(L);   break;
-    case 'sunset':   spawnSunset(L);   break;
-    case 'lofi':     spawnLofi(L);     break;
-    case 'highway':  spawnHighway(L);  break;
+    case 'ocean':
+      spawnOcean(L);
+      break;
+    case 'meadow':
+      spawnMeadow(L);
+      break;
+    case 'mountain':
+      spawnMountain(L);
+      break;
+    case 'forest':
+      spawnForest(L);
+      break;
+    case 'desert':
+      spawnDesert(L);
+      break;
+    case 'city':
+      spawnCity(L);
+      break;
+    case 'arctic':
+      spawnArctic(L);
+      break;
+    case 'space':
+      spawnSpace(L);
+      break;
+    case 'deep':
+      spawnDeep(L);
+      break;
+    case 'volcano':
+      spawnVolcano(L);
+      break;
+    case 'rain':
+      spawnRain(L);
+      break;
+    case 'japan':
+      spawnJapan(L);
+      break;
+    case 'swamp':
+      spawnSwamp(L);
+      break;
+    case 'cave':
+      spawnCave(L);
+      break;
+    case 'underarctic':
+      spawnUnderArctic(L);
+      break;
+    case 'savanna':
+      spawnSavanna(L);
+      break;
+    case 'alps':
+      spawnAlps(L);
+      break;
+    case 'festival':
+      spawnFestival(L);
+      break;
+    case 'jungle':
+      spawnJungle(L);
+      break;
+    case 'mars':
+      spawnMars(L);
+      break;
+    case 'sakura':
+      spawnSakura(L);
+      break;
+    case 'sunset':
+      spawnSunset(L);
+      break;
+    case 'lofi':
+      spawnLofi(L);
+      break;
+    case 'highway':
+      spawnHighway(L);
+      break;
   }
 }
 
@@ -549,11 +1045,19 @@ export function spawnCreatures(theme) {
 //  SPACE — planetas, estrellas fugaces, satélites, nebulosa
 // ══════════════════════════════════════════════════════════════════════
 function planetSVG(r, color, ringColor, hasRing) {
-  const rings = hasRing ? `<ellipse cx="${r}" cy="${r}" rx="${r*1.7}" ry="${r*0.35}" fill="none" stroke="${ringColor}" stroke-width="${r*0.22}" opacity=".65" transform="rotate(-15 ${r} ${r})"/>` : '';
-  return `<svg width="${r*2}" height="${r*2}" viewBox="0 0 ${r*2} ${r*2}" fill="none">
+  const rings = hasRing
+    ? `<ellipse cx="${r}" cy="${r}" rx="${r * 1.7}" ry="${
+        r * 0.35
+      }" fill="none" stroke="${ringColor}" stroke-width="${
+        r * 0.22
+      }" opacity=".65" transform="rotate(-15 ${r} ${r})"/>`
+    : '';
+  return `<svg width="${r * 2}" height="${r * 2}" viewBox="0 0 ${r * 2} ${r * 2}" fill="none">
     ${rings}
-    <circle cx="${r}" cy="${r}" r="${r*0.92}" fill="${color}" opacity=".9"/>
-    <ellipse cx="${r*0.7}" cy="${r*0.65}" rx="${r*0.45}" ry="${r*0.28}" fill="rgba(255,255,255,.12)" transform="rotate(-20 ${r*0.7} ${r*0.65})"/>
+    <circle cx="${r}" cy="${r}" r="${r * 0.92}" fill="${color}" opacity=".9"/>
+    <ellipse cx="${r * 0.7}" cy="${r * 0.65}" rx="${r * 0.45}" ry="${
+    r * 0.28
+  }" fill="rgba(255,255,255,.12)" transform="rotate(-20 ${r * 0.7} ${r * 0.65})"/>
   </svg>`;
 }
 function satelliteSVG() {
@@ -583,17 +1087,17 @@ function nebulaSVG(w, h, c1, c2) {
         <stop offset="100%" stop-color="${c2}" stop-opacity="0"/>
       </radialGradient>
     </defs>
-    <ellipse cx="${w/2}" cy="${h/2}" rx="${w/2}" ry="${h/2}" fill="url(#nb)"/>
+    <ellipse cx="${w / 2}" cy="${h / 2}" rx="${w / 2}" ry="${h / 2}" fill="url(#nb)"/>
   </svg>`;
 }
 
 function spawnSpace(L) {
   // Nebulas background
   [
-    {x:5,  y:10, w:300, h:200, c1:'#8844ff', c2:'#4488ff'},
-    {x:55, y:5,  w:250, h:180, c1:'#ff4488', c2:'#ff8844'},
-    {x:20, y:55, w:200, h:150, c1:'#44ffcc', c2:'#4488ff'},
-  ].forEach(n => {
+    { x: 5, y: 10, w: 300, h: 200, c1: '#8844ff', c2: '#4488ff' },
+    { x: 55, y: 5, w: 250, h: 180, c1: '#ff4488', c2: '#ff8844' },
+    { x: 20, y: 55, w: 200, h: 150, c1: '#44ffcc', c2: '#4488ff' },
+  ].forEach((n) => {
     const d = document.createElement('div');
     d.style.cssText = `position:absolute;left:${n.x}%;top:${n.y}%;pointer-events:none`;
     d.innerHTML = nebulaSVG(n.w, n.h, n.c1, n.c2);
@@ -601,25 +1105,52 @@ function spawnSpace(L) {
   });
   // Planets
   [
-    {x:72, y:12, r:45, color:'#3355cc', ring:'#6688ee', hasRing:true,  dur:0},
-    {x:8,  y:20, r:28, color:'#cc4422', ring:'',         hasRing:false, dur:0},
-    {x:85, y:55, r:18, color:'#44aa88', ring:'',         hasRing:false, dur:0},
-    {x:40, y:8,  r:14, color:'#886622', ring:'',         hasRing:false, dur:0},
-  ].forEach(p => {
-    L.appendChild(el('owl-el', `left:${p.x}%;top:${p.y}%;animation-duration:${6+p.dur}s`, planetSVG(p.r, p.color, p.ring, p.hasRing)));
+    { x: 72, y: 12, r: 45, color: '#3355cc', ring: '#6688ee', hasRing: true, dur: 0 },
+    { x: 8, y: 20, r: 28, color: '#cc4422', ring: '', hasRing: false, dur: 0 },
+    { x: 85, y: 55, r: 18, color: '#44aa88', ring: '', hasRing: false, dur: 0 },
+    { x: 40, y: 8, r: 14, color: '#886622', ring: '', hasRing: false, dur: 0 },
+  ].forEach((p) => {
+    L.appendChild(
+      el(
+        'owl-el',
+        `left:${p.x}%;top:${p.y}%;animation-duration:${6 + p.dur}s`,
+        planetSVG(p.r, p.color, p.ring, p.hasRing)
+      )
+    );
   });
   // Satellites
   for (let i = 0; i < 2; i++) {
-    L.appendChild(el('fish-el'+(i%2?' rev':''), `top:${25+i*20}%;animation-duration:${20+i*8}s;animation-delay:${-i*10}s`, satelliteSVG()));
+    L.appendChild(
+      el(
+        'fish-el' + (i % 2 ? ' rev' : ''),
+        `top:${25 + i * 20}%;animation-duration:${20 + i * 8}s;animation-delay:${-i * 10}s`,
+        satelliteSVG()
+      )
+    );
   }
   // Shooting stars
   for (let i = 0; i < 4; i++) {
-    L.appendChild(el('fish-el', `top:${8+i*12}%;animation-duration:${3+i*1.5}s;animation-delay:-${i*4}s;opacity:.8`, shootingStarSVG()));
+    L.appendChild(
+      el(
+        'fish-el',
+        `top:${8 + i * 12}%;animation-duration:${3 + i * 1.5}s;animation-delay:-${
+          i * 4
+        }s;opacity:.8`,
+        shootingStarSVG()
+      )
+    );
   }
   // Dust particles (tiny stars)
   for (let i = 0; i < 35; i++) {
     const sz = 2 + Math.random() * 4;
-    const d = el('firefly-el', `left:${Math.random()*100}%;top:${Math.random()*80}%;width:${sz}px;height:${sz}px;background:rgba(200,220,255,${0.4+Math.random()*0.5});animation-duration:${4+Math.random()*8}s;animation-delay:-${Math.random()*8}s`);
+    const d = el(
+      'firefly-el',
+      `left:${Math.random() * 100}%;top:${
+        Math.random() * 80
+      }%;width:${sz}px;height:${sz}px;background:rgba(200,220,255,${
+        0.4 + Math.random() * 0.5
+      });animation-duration:${4 + Math.random() * 8}s;animation-delay:-${Math.random() * 8}s`
+    );
     L.appendChild(d);
   }
 }
@@ -628,7 +1159,7 @@ function spawnSpace(L) {
 //  DEEP OCEAN — fondo abisal, peces bioluminiscentes, anguilas
 // ══════════════════════════════════════════════════════════════════════
 function deepFishSVG(color, glowColor, sz) {
-  return `<svg width="${sz}" height="${sz*0.5}" viewBox="0 0 60 30" fill="none">
+  return `<svg width="${sz}" height="${sz * 0.5}" viewBox="0 0 60 30" fill="none">
     <path d="M48 15 C38 5,14 7,8 15 C14 23,38 25,48 15Z" fill="${color}" opacity=".85"/>
     <path d="M48 15 L58 9 L58 21Z" fill="${color}" opacity=".6"/>
     <circle cx="12" cy="13" r="3" fill="${glowColor}" opacity=".9"/>
@@ -669,32 +1200,59 @@ function coralSVG(h, c) {
 
 function spawnDeep(L) {
   // Corals at the bottom
-  const coralColors = ['#ff4488','#ff6622','#aa44ff','#22aaff','#ff2244'];
-  [3,10,18,28,38,55,65,75,85,92].forEach((x,i) => {
+  const coralColors = ['#ff4488', '#ff6622', '#aa44ff', '#22aaff', '#ff2244'];
+  [3, 10, 18, 28, 38, 55, 65, 75, 85, 92].forEach((x, i) => {
     const h = 50 + Math.random() * 60;
-    L.appendChild(el('seaweed-el', `left:${x}%;animation-duration:${5+Math.random()*4}s;animation-delay:-${Math.random()*4}s`, coralSVG(h, coralColors[i%coralColors.length])));
+    L.appendChild(
+      el(
+        'seaweed-el',
+        `left:${x}%;animation-duration:${5 + Math.random() * 4}s;animation-delay:-${
+          Math.random() * 4
+        }s`,
+        coralSVG(h, coralColors[i % coralColors.length])
+      )
+    );
   });
   // Bioluminescent fish
   const bioColors = [
-    ['#001122','#00ffaa'],
-    ['#000a1a','#44ddff'],
-    ['#0a0022','#cc44ff'],
-    ['#001a0a','#44ff88'],
-    ['#1a0010','#ff44aa'],
+    ['#001122', '#00ffaa'],
+    ['#000a1a', '#44ddff'],
+    ['#0a0022', '#cc44ff'],
+    ['#001a0a', '#44ff88'],
+    ['#1a0010', '#ff44aa'],
   ];
   bioColors.forEach(([body, glow], i) => {
     const sz = 30 + Math.random() * 30;
     const rev = i % 2 === 1;
-    L.appendChild(el('fish-el'+(rev?' rev':''), `top:${20+i*12}%;animation-duration:${18+i*5}s;animation-delay:-${i*6}s`, deepFishSVG(body, glow, sz)));
+    L.appendChild(
+      el(
+        'fish-el' + (rev ? ' rev' : ''),
+        `top:${20 + i * 12}%;animation-duration:${18 + i * 5}s;animation-delay:-${i * 6}s`,
+        deepFishSVG(body, glow, sz)
+      )
+    );
   });
   // Angler fish
   L.appendChild(el('fish-el', `top:60%;animation-duration:30s;animation-delay:-8s`, anglerSVG()));
-  L.appendChild(el('fish-el rev', `top:45%;animation-duration:38s;animation-delay:-20s`, anglerSVG()));
+  L.appendChild(
+    el('fish-el rev', `top:45%;animation-duration:38s;animation-delay:-20s`, anglerSVG())
+  );
   // Bioluminescent particles
   for (let i = 0; i < 25; i++) {
     const sz = 3 + Math.random() * 5;
-    const c  = bioColors[Math.floor(Math.random()*bioColors.length)][1];
-    L.appendChild(el('firefly-el', `left:${Math.random()*100}%;top:${Math.random()*90+5}%;width:${sz}px;height:${sz}px;background:${c};box-shadow:0 0 ${sz*2}px ${c};animation-duration:${4+Math.random()*7}s;animation-delay:-${Math.random()*7}s`));
+    const c = bioColors[Math.floor(Math.random() * bioColors.length)][1];
+    L.appendChild(
+      el(
+        'firefly-el',
+        `left:${Math.random() * 100}%;top:${
+          Math.random() * 90 + 5
+        }%;width:${sz}px;height:${sz}px;background:${c};box-shadow:0 0 ${
+          sz * 2
+        }px ${c};animation-duration:${4 + Math.random() * 7}s;animation-delay:-${
+          Math.random() * 7
+        }s`
+      )
+    );
   }
 }
 
@@ -702,7 +1260,7 @@ function spawnDeep(L) {
 //  VOLCANO — lava, rocas volando, cráter, ceniza
 // ══════════════════════════════════════════════════════════════════════
 function lavaBoulderSVG(sz) {
-  return `<svg width="${sz}" height="${sz*.8}" viewBox="0 0 50 40" fill="none">
+  return `<svg width="${sz}" height="${sz * 0.8}" viewBox="0 0 50 40" fill="none">
     <ellipse cx="25" cy="22" rx="22" ry="16" fill="#3a0800" opacity=".9"/>
     <ellipse cx="25" cy="20" rx="18" ry="12" fill="#8a1500" opacity=".8"/>
     <ellipse cx="20" cy="17" rx="8"  ry="5"  fill="#ff4400" opacity=".7"/>
@@ -720,28 +1278,46 @@ function lavaFlowSVG(w) {
       <stop offset="0%" stop-color="#ff4400" stop-opacity=".9"/>
       <stop offset="100%" stop-color="#8a1500" stop-opacity=".7"/>
     </linearGradient></defs>
-    <path d="M0 0 Q${w*.3} 20 ${w*.5} 10 Q${w*.7} 0 ${w} 15 L${w} 60 L0 60Z" fill="url(#lv)"/>
-    <path d="M0 8 Q${w*.25} 28 ${w*.45} 18 Q${w*.65} 8 ${w} 22 L${w} 60 L0 60Z" fill="#ff6600" opacity=".4"/>
+    <path d="M0 0 Q${w * 0.3} 20 ${w * 0.5} 10 Q${
+    w * 0.7
+  } 0 ${w} 15 L${w} 60 L0 60Z" fill="url(#lv)"/>
+    <path d="M0 8 Q${w * 0.25} 28 ${w * 0.45} 18 Q${
+    w * 0.65
+  } 8 ${w} 22 L${w} 60 L0 60Z" fill="#ff6600" opacity=".4"/>
   </svg>`;
 }
 function volcanoPlumeParticle(i) {
   const sz = 8 + Math.random() * 18;
-  const x  = 35 + (Math.random() - 0.5) * 30;
+  const x = 35 + (Math.random() - 0.5) * 30;
   const dur = 3 + Math.random() * 5;
   const del = -Math.random() * 6;
-  return `left:${x}%;animation-duration:${dur}s;animation-delay:${del}s;width:${sz}px;height:${sz}px;background:rgba(${100+i*10},${80+i*5},${60+i*3},.5);border-radius:50%`;
+  return `left:${x}%;animation-duration:${dur}s;animation-delay:${del}s;width:${sz}px;height:${sz}px;background:rgba(${
+    100 + i * 10
+  },${80 + i * 5},${60 + i * 3},.5);border-radius:50%`;
 }
 
 function spawnVolcano(L) {
   // Lava flows at bottom
   [0, 30, 58, 75].forEach((x, i) => {
     const w = 180 + Math.random() * 120;
-    L.appendChild(el('seaweed-el', `left:${x}%;animation-duration:${4+i}s;animation-delay:${-i}s`, lavaFlowSVG(w)));
+    L.appendChild(
+      el(
+        'seaweed-el',
+        `left:${x}%;animation-duration:${4 + i}s;animation-delay:${-i}s`,
+        lavaFlowSVG(w)
+      )
+    );
   });
   // Flying boulders
   for (let i = 0; i < 5; i++) {
     const sz = 20 + Math.random() * 30;
-    L.appendChild(el('snow-el', `left:${10+i*18}%;animation-duration:${3+i*1.2}s;animation-delay:-${i*2}s`, lavaBoulderSVG(sz)));
+    L.appendChild(
+      el(
+        'snow-el',
+        `left:${10 + i * 18}%;animation-duration:${3 + i * 1.2}s;animation-delay:-${i * 2}s`,
+        lavaBoulderSVG(sz)
+      )
+    );
   }
   // Ash column (rising particles)
   for (let i = 0; i < 30; i++) {
@@ -750,8 +1326,19 @@ function spawnVolcano(L) {
   // Ember sparks
   for (let i = 0; i < 20; i++) {
     const sz = 3 + Math.random() * 5;
-    const c  = i % 3 === 0 ? '#ff4400' : i % 3 === 1 ? '#ff8800' : '#ffcc00';
-    L.appendChild(el('firefly-el', `left:${Math.random()*100}%;top:${30+Math.random()*60}%;width:${sz}px;height:${sz}px;background:${c};box-shadow:0 0 ${sz*2}px ${c};animation-duration:${2+Math.random()*4}s;animation-delay:-${Math.random()*4}s`));
+    const c = i % 3 === 0 ? '#ff4400' : i % 3 === 1 ? '#ff8800' : '#ffcc00';
+    L.appendChild(
+      el(
+        'firefly-el',
+        `left:${Math.random() * 100}%;top:${
+          30 + Math.random() * 60
+        }%;width:${sz}px;height:${sz}px;background:${c};box-shadow:0 0 ${
+          sz * 2
+        }px ${c};animation-duration:${2 + Math.random() * 4}s;animation-delay:-${
+          Math.random() * 4
+        }s`
+      )
+    );
   }
 }
 
@@ -759,7 +1346,7 @@ function spawnVolcano(L) {
 //  RAIN — lluvia, charcos, hojas de otoño, niebla
 // ══════════════════════════════════════════════════════════════════════
 function leafSVG(c, sz) {
-  return `<svg width="${sz}" height="${sz*1.4}" viewBox="0 0 30 42" fill="none">
+  return `<svg width="${sz}" height="${sz * 1.4}" viewBox="0 0 30 42" fill="none">
     <path d="M15 40 Q4 28 5 16 Q6 4 15 2 Q24 4 25 16 Q26 28 15 40Z" fill="${c}" opacity=".85"/>
     <path d="M15 40 Q15 20 15 2" stroke="rgba(0,0,0,.2)" stroke-width="1" fill="none"/>
     <path d="M15 25 Q8 22 5 16 M15 18 Q22 15 25 16" stroke="rgba(0,0,0,.15)" stroke-width=".8" fill="none"/>
@@ -771,28 +1358,54 @@ function rainRippleSVG() {
     <ellipse cx="15" cy="7" rx="8"  ry="3" fill="none" stroke="rgba(150,200,230,.25)" stroke-width="1"/>
   </svg>`;
 }
-const LEAF_COLORS = ['#c0392b','#e67e22','#f39c12','#8b4513','#a04020','#d4500a'];
+const LEAF_COLORS = ['#c0392b', '#e67e22', '#f39c12', '#8b4513', '#a04020', '#d4500a'];
 
 function spawnRain(L) {
   // Rain streaks
   for (let i = 0; i < 80; i++) {
-    L.appendChild(el('snow-el', `left:${Math.random()*100}%;animation-duration:${0.4+Math.random()*.6}s;animation-delay:-${Math.random()*2}s`, '<svg width="2" height="16"><line x1="1" y1="0" x2="1" y2="16" stroke="rgba(160,210,240,.5)" stroke-width="1.5" stroke-linecap="round"/></svg>'));
+    L.appendChild(
+      el(
+        'snow-el',
+        `left:${Math.random() * 100}%;animation-duration:${
+          0.4 + Math.random() * 0.6
+        }s;animation-delay:-${Math.random() * 2}s`,
+        '<svg width="2" height="16"><line x1="1" y1="0" x2="1" y2="16" stroke="rgba(160,210,240,.5)" stroke-width="1.5" stroke-linecap="round"/></svg>'
+      )
+    );
   }
   // Falling leaves
   for (let i = 0; i < 14; i++) {
     const c = LEAF_COLORS[i % LEAF_COLORS.length];
     const sz = 14 + Math.random() * 16;
     const rev = i % 3 === 0;
-    L.appendChild(el('butterfly-el', `left:${Math.random()*90}%;top:${Math.random()*60}%;animation-duration:${8+Math.random()*10}s;animation-delay:-${Math.random()*10}s`, leafSVG(c, sz)));
+    L.appendChild(
+      el(
+        'butterfly-el',
+        `left:${Math.random() * 90}%;top:${Math.random() * 60}%;animation-duration:${
+          8 + Math.random() * 10
+        }s;animation-delay:-${Math.random() * 10}s`,
+        leafSVG(c, sz)
+      )
+    );
   }
   // Puddle ripples at bottom
   for (let i = 0; i < 6; i++) {
-    L.appendChild(el('jelly-el', `left:${5+i*16}%;bottom:3%;top:auto;animation-duration:${2+i*.4}s;animation-delay:-${i*.6}s`, rainRippleSVG()));
+    L.appendChild(
+      el(
+        'jelly-el',
+        `left:${5 + i * 16}%;bottom:3%;top:auto;animation-duration:${
+          2 + i * 0.4
+        }s;animation-delay:-${i * 0.6}s`,
+        rainRippleSVG()
+      )
+    );
   }
   // Fog layer (large blurry white ellipses low opacity)
   for (let i = 0; i < 4; i++) {
     const d = document.createElement('div');
-    d.style.cssText = `position:absolute;bottom:${i*8}%;left:${-10+i*25}%;width:50%;height:15%;background:radial-gradient(ellipse,rgba(200,220,240,.06),transparent);pointer-events:none`;
+    d.style.cssText = `position:absolute;bottom:${i * 8}%;left:${
+      -10 + i * 25
+    }%;width:50%;height:15%;background:radial-gradient(ellipse,rgba(200,220,240,.06),transparent);pointer-events:none`;
     L.appendChild(d);
   }
 }
@@ -801,7 +1414,7 @@ function spawnRain(L) {
 //  JAPAN — cerezos, grullas, tori, pétalos
 // ══════════════════════════════════════════════════════════════════════
 function cherrySVG(h) {
-  const w = h * .7;
+  const w = h * 0.7;
   return `<svg width="${w}" height="${h}" viewBox="0 0 70 100" fill="none">
     <rect x="32" y="70" width="6" height="30" rx="2" fill="#5a3020" opacity=".9"/>
     <path d="M35 70 Q10 50 5 25 Q8 5 25 3 Q35 2 35 15 Q35 2 45 3 Q62 5 65 25 Q60 50 35 70Z" fill="#e8b4c8" opacity=".85"/>
@@ -842,22 +1455,47 @@ function spawnJapan(L) {
   // Cherry trees
   [2, 20, 60, 80].forEach((x, i) => {
     const h = 110 + Math.random() * 60;
-    L.appendChild(el('ftree-el', `left:${x}%;animation-duration:${5+i}s;animation-delay:-${i}s`, cherrySVG(h)));
+    L.appendChild(
+      el('ftree-el', `left:${x}%;animation-duration:${5 + i}s;animation-delay:-${i}s`, cherrySVG(h))
+    );
   });
   // Torii gate
   L.appendChild(el('ftree-el', 'left:42%;animation-duration:0s', toriSVG()));
   // Cranes
   for (let i = 0; i < 3; i++) {
-    L.appendChild(el('eagle-el', `animation-duration:${22+i*8}s;animation-delay:-${i*7}s;top:${10+i*7}%`, craneSVG()));
+    L.appendChild(
+      el(
+        'eagle-el',
+        `animation-duration:${22 + i * 8}s;animation-delay:-${i * 7}s;top:${10 + i * 7}%`,
+        craneSVG()
+      )
+    );
   }
   // Cherry petals falling
   for (let i = 0; i < 25; i++) {
-    L.appendChild(el('snow-el', `left:${Math.random()*100}%;animation-duration:${5+Math.random()*8}s;animation-delay:-${Math.random()*12}s`, petalSVG()));
+    L.appendChild(
+      el(
+        'snow-el',
+        `left:${Math.random() * 100}%;animation-duration:${
+          5 + Math.random() * 8
+        }s;animation-delay:-${Math.random() * 12}s`,
+        petalSVG()
+      )
+    );
   }
   // Firefly-like paper lanterns (dots)
   for (let i = 0; i < 8; i++) {
     const sz = 8 + Math.random() * 6;
-    L.appendChild(el('firefly-el', `left:${10+i*10}%;top:${40+Math.random()*30}%;width:${sz}px;height:${sz}px;background:#ffcc44;box-shadow:0 0 ${sz*2}px #ffaa22;border-radius:3px;animation-duration:${4+i}s;animation-delay:-${i*1.5}s`));
+    L.appendChild(
+      el(
+        'firefly-el',
+        `left:${10 + i * 10}%;top:${
+          40 + Math.random() * 30
+        }%;width:${sz}px;height:${sz}px;background:#ffcc44;box-shadow:0 0 ${
+          sz * 2
+        }px #ffaa22;border-radius:3px;animation-duration:${4 + i}s;animation-delay:-${i * 1.5}s`
+      )
+    );
   }
 }
 
@@ -865,7 +1503,7 @@ function spawnJapan(L) {
 //  SWAMP — ciénaga, fuegos fatuos, ranas, nenúfares, niebla
 // ══════════════════════════════════════════════════════════════════════
 function lilypadSVG(sz) {
-  return `<svg width="${sz}" height="${sz*.55}" viewBox="0 0 80 44" fill="none">
+  return `<svg width="${sz}" height="${sz * 0.55}" viewBox="0 0 80 44" fill="none">
     <ellipse cx="40" cy="24" rx="38" ry="20" fill="#2d6e1a" opacity=".85"/>
     <path d="M40 4 L40 24" stroke="#1a4a0a" stroke-width="2" fill="none" opacity=".6"/>
     <ellipse cx="40" cy="24" rx="28" ry="14" fill="#3a8520" opacity=".4"/>
@@ -898,28 +1536,55 @@ function spawnSwamp(L) {
   // Sauce llorón
   [2, 75].forEach((x, i) => {
     const h = 120 + Math.random() * 60;
-    L.appendChild(el('seaweed-el', `left:${x}%;animation-duration:${6+i}s`, willowSVG(h)));
+    L.appendChild(el('seaweed-el', `left:${x}%;animation-duration:${6 + i}s`, willowSVG(h)));
   });
   // Nenúfares
-  [10,22,35,50,65,78].forEach((x, i) => {
+  [10, 22, 35, 50, 65, 78].forEach((x, i) => {
     const sz = 40 + Math.random() * 30;
-    L.appendChild(el('jelly-el', `left:${x}%;bottom:2%;top:auto;animation-duration:${4+i}s;animation-delay:-${i}s`, lilypadSVG(sz)));
+    L.appendChild(
+      el(
+        'jelly-el',
+        `left:${x}%;bottom:2%;top:auto;animation-duration:${4 + i}s;animation-delay:-${i}s`,
+        lilypadSVG(sz)
+      )
+    );
   });
   // Ranas
   for (let i = 0; i < 4; i++) {
-    L.appendChild(el('bee-el', `left:${12+i*22}%;bottom:5%;top:auto;animation-duration:${5+i*2}s;animation-delay:-${i*2}s`, frogSVG()));
+    L.appendChild(
+      el(
+        'bee-el',
+        `left:${12 + i * 22}%;bottom:5%;top:auto;animation-duration:${
+          5 + i * 2
+        }s;animation-delay:-${i * 2}s`,
+        frogSVG()
+      )
+    );
   }
   // Fuegos fatuos — verdes y azulados
-  const ffColors = ['#88ffaa','#aaffcc','#66ffee','#aaffee','#ccffaa'];
+  const ffColors = ['#88ffaa', '#aaffcc', '#66ffee', '#aaffee', '#ccffaa'];
   for (let i = 0; i < 18; i++) {
     const sz = 5 + Math.random() * 8;
-    const c  = ffColors[i % ffColors.length];
-    L.appendChild(el('firefly-el', `left:${Math.random()*90+5}%;top:${20+Math.random()*60}%;width:${sz}px;height:${sz}px;background:${c};box-shadow:0 0 ${sz*2.5}px ${c};animation-duration:${4+Math.random()*7}s;animation-delay:-${Math.random()*7}s`));
+    const c = ffColors[i % ffColors.length];
+    L.appendChild(
+      el(
+        'firefly-el',
+        `left:${Math.random() * 90 + 5}%;top:${
+          20 + Math.random() * 60
+        }%;width:${sz}px;height:${sz}px;background:${c};box-shadow:0 0 ${
+          sz * 2.5
+        }px ${c};animation-duration:${4 + Math.random() * 7}s;animation-delay:-${
+          Math.random() * 7
+        }s`
+      )
+    );
   }
   // Niebla
   for (let i = 0; i < 5; i++) {
     const d = document.createElement('div');
-    d.style.cssText = `position:absolute;bottom:${i*6}%;left:${-5+i*20}%;width:45%;height:12%;background:radial-gradient(ellipse,rgba(180,220,180,.07),transparent);pointer-events:none`;
+    d.style.cssText = `position:absolute;bottom:${i * 6}%;left:${
+      -5 + i * 20
+    }%;width:45%;height:12%;background:radial-gradient(ellipse,rgba(180,220,180,.07),transparent);pointer-events:none`;
     L.appendChild(d);
   }
 }
@@ -930,17 +1595,21 @@ function spawnSwamp(L) {
 function stalactiteSVG(h, glow) {
   const w = h * 0.35;
   return `<svg width="${w}" height="${h}" viewBox="0 0 14 ${h}" fill="none">
-    <path d="M7 0 Q2 ${h*.4} 1 ${h} Q7 ${h*.85} 13 ${h} Q12 ${h*.4} 7 0Z" fill="#2a3040" opacity=".9"/>
-    <path d="M7 0 Q5 ${h*.3} 5 ${h*.6}" stroke="rgba(150,180,220,.2)" stroke-width="1" fill="none"/>
+    <path d="M7 0 Q2 ${h * 0.4} 1 ${h} Q7 ${h * 0.85} 13 ${h} Q12 ${
+    h * 0.4
+  } 7 0Z" fill="#2a3040" opacity=".9"/>
+    <path d="M7 0 Q5 ${h * 0.3} 5 ${
+    h * 0.6
+  }" stroke="rgba(150,180,220,.2)" stroke-width="1" fill="none"/>
     ${glow ? `<ellipse cx="7" cy="${h}" rx="4" ry="2" fill="${glow}" opacity=".6"/>` : ''}
   </svg>`;
 }
 function crystalSVG(h, color) {
   const w = h * 0.45;
   return `<svg width="${w}" height="${h}" viewBox="0 0 18 ${h}" fill="none">
-    <polygon points="9,0 18,${h*.6} 14,${h} 4,${h} 0,${h*.6}" fill="${color}" opacity=".8"/>
-    <polygon points="9,0 18,${h*.6} 14,${h*.4}" fill="rgba(255,255,255,.2)" opacity=".5"/>
-    <polygon points="9,0 0,${h*.6} 4,${h*.4}" fill="rgba(255,255,255,.1)" opacity=".4"/>
+    <polygon points="9,0 18,${h * 0.6} 14,${h} 4,${h} 0,${h * 0.6}" fill="${color}" opacity=".8"/>
+    <polygon points="9,0 18,${h * 0.6} 14,${h * 0.4}" fill="rgba(255,255,255,.2)" opacity=".5"/>
+    <polygon points="9,0 0,${h * 0.6} 4,${h * 0.4}" fill="rgba(255,255,255,.1)" opacity=".4"/>
   </svg>`;
 }
 function batSVG() {
@@ -954,26 +1623,57 @@ function batSVG() {
 
 function spawnCave(L) {
   // Estalactitas
-  [3,8,14,20,28,36,44,52,60,68,75,82,90].forEach((x, i) => {
+  [3, 8, 14, 20, 28, 36, 44, 52, 60, 68, 75, 82, 90].forEach((x, i) => {
     const h = 40 + Math.random() * 80;
     const glowColors = [null, null, '#88aaff', null, '#aaffcc', null, '#ff88aa', null];
-    L.appendChild(el('seaweed-el', `left:${x}%;animation-duration:0s`, stalactiteSVG(h, glowColors[i % glowColors.length])));
+    L.appendChild(
+      el(
+        'seaweed-el',
+        `left:${x}%;animation-duration:0s`,
+        stalactiteSVG(h, glowColors[i % glowColors.length])
+      )
+    );
   });
   // Cristales en el suelo
-  const cColors = ['#88aaff','#aaccff','#ccaaff','#88ffcc','#ffaacc','#aaffee'];
-  [5,15,25,40,55,65,75,88].forEach((x, i) => {
+  const cColors = ['#88aaff', '#aaccff', '#ccaaff', '#88ffcc', '#ffaacc', '#aaffee'];
+  [5, 15, 25, 40, 55, 65, 75, 88].forEach((x, i) => {
     const h = 30 + Math.random() * 50;
-    L.appendChild(el('ftree-el', `left:${x}%;animation-duration:3s;animation-delay:-${i}s`, crystalSVG(h, cColors[i % cColors.length])));
+    L.appendChild(
+      el(
+        'ftree-el',
+        `left:${x}%;animation-duration:3s;animation-delay:-${i}s`,
+        crystalSVG(h, cColors[i % cColors.length])
+      )
+    );
   });
   // Murciélagos
   for (let i = 0; i < 5; i++) {
-    L.appendChild(el('butterfly-el', `left:${5+i*18}%;top:${5+Math.random()*20}%;animation-duration:${3+i*1.5}s;animation-delay:-${i*2}s`, batSVG()));
+    L.appendChild(
+      el(
+        'butterfly-el',
+        `left:${5 + i * 18}%;top:${5 + Math.random() * 20}%;animation-duration:${
+          3 + i * 1.5
+        }s;animation-delay:-${i * 2}s`,
+        batSVG()
+      )
+    );
   }
   // Puntos de bioluminiscencia
   for (let i = 0; i < 20; i++) {
     const sz = 3 + Math.random() * 5;
-    const c  = cColors[i % cColors.length];
-    L.appendChild(el('firefly-el', `left:${Math.random()*100}%;top:${Math.random()*90}%;width:${sz}px;height:${sz}px;background:${c};box-shadow:0 0 ${sz*3}px ${c};animation-duration:${3+Math.random()*6}s;animation-delay:-${Math.random()*6}s`));
+    const c = cColors[i % cColors.length];
+    L.appendChild(
+      el(
+        'firefly-el',
+        `left:${Math.random() * 100}%;top:${
+          Math.random() * 90
+        }%;width:${sz}px;height:${sz}px;background:${c};box-shadow:0 0 ${
+          sz * 3
+        }px ${c};animation-duration:${3 + Math.random() * 6}s;animation-delay:-${
+          Math.random() * 6
+        }s`
+      )
+    );
   }
 }
 
@@ -1003,34 +1703,79 @@ function sealSVG() {
 }
 function iceUnderSVG(w) {
   return `<svg width="${w}" height="50" viewBox="0 0 ${w} 50" fill="none">
-    <path d="M0 0 Q${w*.15} 20 ${w*.25} 8 Q${w*.35} 0 ${w*.45} 15 Q${w*.55} 28 ${w*.65} 10 Q${w*.75} 0 ${w*.85} 18 Q${w*.92} 28 ${w} 12 L${w} 50 L0 50Z" fill="rgba(180,220,255,.25)"/>
-    <path d="M0 0 Q${w*.2} 12 ${w*.3} 4 Q${w*.5} -2 ${w*.6} 8 Q${w*.75} 16 ${w} 6" stroke="rgba(200,235,255,.4)" stroke-width="2" fill="none"/>
+    <path d="M0 0 Q${w * 0.15} 20 ${w * 0.25} 8 Q${w * 0.35} 0 ${w * 0.45} 15 Q${w * 0.55} 28 ${
+    w * 0.65
+  } 10 Q${w * 0.75} 0 ${w * 0.85} 18 Q${
+    w * 0.92
+  } 28 ${w} 12 L${w} 50 L0 50Z" fill="rgba(180,220,255,.25)"/>
+    <path d="M0 0 Q${w * 0.2} 12 ${w * 0.3} 4 Q${w * 0.5} -2 ${w * 0.6} 8 Q${
+    w * 0.75
+  } 16 ${w} 6" stroke="rgba(200,235,255,.4)" stroke-width="2" fill="none"/>
   </svg>`;
 }
 
 function spawnUnderArctic(L) {
   // Hielo superior
-  L.appendChild(el('seaweed-el', `left:0;width:100%;animation-duration:0s`, iceUnderSVG(window.innerWidth || 1200)));
+  L.appendChild(
+    el(
+      'seaweed-el',
+      `left:0;width:100%;animation-duration:0s`,
+      iceUnderSVG(window.innerWidth || 1200)
+    )
+  );
   // Belugas
   for (let i = 0; i < 3; i++) {
     const rev = i % 2 === 1;
-    L.appendChild(el('fish-el'+(rev?' rev':''), `top:${15+i*18}%;animation-duration:${22+i*8}s;animation-delay:-${i*7}s`, belugaSVG()));
+    L.appendChild(
+      el(
+        'fish-el' + (rev ? ' rev' : ''),
+        `top:${15 + i * 18}%;animation-duration:${22 + i * 8}s;animation-delay:-${i * 7}s`,
+        belugaSVG()
+      )
+    );
   }
   // Focas
   for (let i = 0; i < 2; i++) {
-    L.appendChild(el('bee-el', `left:${20+i*50}%;top:${40+Math.random()*20}%;animation-duration:${8+i*3}s;animation-delay:-${i*4}s`, sealSVG()));
+    L.appendChild(
+      el(
+        'bee-el',
+        `left:${20 + i * 50}%;top:${40 + Math.random() * 20}%;animation-duration:${
+          8 + i * 3
+        }s;animation-delay:-${i * 4}s`,
+        sealSVG()
+      )
+    );
   }
   // Peces árticos pequeños
-  const FISH_C2 = ['#88ccff','#aaddff','#66bbee','#99ccdd'];
+  const FISH_C2 = ['#88ccff', '#aaddff', '#66bbee', '#99ccdd'];
   for (let i = 0; i < 8; i++) {
     const sz = 16 + Math.random() * 14;
-    const c  = FISH_C2[i % FISH_C2.length];
-    L.appendChild(el('fish-el'+(i%2?' rev':''), `top:${30+Math.random()*55}%;animation-duration:${12+Math.random()*10}s;animation-delay:-${Math.random()*12}s`, `<svg width="${sz}" height="${sz*.45}" viewBox="0 0 45 20" fill="none"><ellipse cx="18" cy="10" rx="16" ry="8" fill="${c}" opacity=".8"/><path d="M34 10 L44 5 L44 15Z" fill="${c}" opacity=".6"/><circle cx="6" cy="8" r="2" fill="rgba(0,0,0,.4)"/></svg>`));
+    const c = FISH_C2[i % FISH_C2.length];
+    L.appendChild(
+      el(
+        'fish-el' + (i % 2 ? ' rev' : ''),
+        `top:${30 + Math.random() * 55}%;animation-duration:${
+          12 + Math.random() * 10
+        }s;animation-delay:-${Math.random() * 12}s`,
+        `<svg width="${sz}" height="${
+          sz * 0.45
+        }" viewBox="0 0 45 20" fill="none"><ellipse cx="18" cy="10" rx="16" ry="8" fill="${c}" opacity=".8"/><path d="M34 10 L44 5 L44 15Z" fill="${c}" opacity=".6"/><circle cx="6" cy="8" r="2" fill="rgba(0,0,0,.4)"/></svg>`
+      )
+    );
   }
   // Burbujas
   for (let i = 0; i < 25; i++) {
     const sz = 4 + Math.random() * 9;
-    L.appendChild(el('bubble-el', `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;background:rgba(180,220,255,.25);border-color:rgba(200,235,255,.4);animation-duration:${8+Math.random()*12}s;animation-delay:-${Math.random()*15}s`));
+    L.appendChild(
+      el(
+        'bubble-el',
+        `width:${sz}px;height:${sz}px;left:${
+          Math.random() * 100
+        }%;background:rgba(180,220,255,.25);border-color:rgba(200,235,255,.4);animation-duration:${
+          8 + Math.random() * 12
+        }s;animation-delay:-${Math.random() * 15}s`
+      )
+    );
   }
 }
 
@@ -1070,24 +1815,50 @@ function spawnSavanna(L) {
   // Acacias
   [2, 30, 62, 84].forEach((x, i) => {
     const h = 80 + Math.random() * 50;
-    L.appendChild(el('ftree-el', `left:${x}%;animation-duration:${5+i}s;animation-delay:-${i}s`, acaciaSVG(h)));
+    L.appendChild(
+      el('ftree-el', `left:${x}%;animation-duration:${5 + i}s;animation-delay:-${i}s`, acaciaSVG(h))
+    );
   });
   // Jirafas en el horizonte
   for (let i = 0; i < 3; i++) {
-    L.appendChild(el('ftree-el', `left:${15+i*30}%;animation-duration:${8+i*3}s;animation-delay:-${i*2}s`, giraffeSVG()));
+    L.appendChild(
+      el(
+        'ftree-el',
+        `left:${15 + i * 30}%;animation-duration:${8 + i * 3}s;animation-delay:-${i * 2}s`,
+        giraffeSVG()
+      )
+    );
   }
   // Pájaros tejedor (pequeños triángulos)
   for (let i = 0; i < 8; i++) {
-    L.appendChild(el('snow-el', `left:${Math.random()*100}%;animation-duration:${6+Math.random()*8}s;animation-delay:-${Math.random()*8}s`, `<svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M6 0 L12 8 L0 8Z" fill="#2a1a0a" opacity=".7"/></svg>`));
+    L.appendChild(
+      el(
+        'snow-el',
+        `left:${Math.random() * 100}%;animation-duration:${
+          6 + Math.random() * 8
+        }s;animation-delay:-${Math.random() * 8}s`,
+        `<svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M6 0 L12 8 L0 8Z" fill="#2a1a0a" opacity=".7"/></svg>`
+      )
+    );
   }
   // Sol grande en el fondo (div estático)
   const sun = document.createElement('div');
-  sun.style.cssText = 'position:absolute;right:8%;top:8%;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,50,.35),rgba(255,150,0,.1),transparent);pointer-events:none';
+  sun.style.cssText =
+    'position:absolute;right:8%;top:8%;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,50,.35),rgba(255,150,0,.1),transparent);pointer-events:none';
   L.appendChild(sun);
   // Polvo en el suelo
   for (let i = 0; i < 15; i++) {
     const sz = 3 + Math.random() * 6;
-    L.appendChild(el('bubble-el', `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;background:rgba(210,160,80,.25);border:none;animation-duration:${5+Math.random()*8}s;animation-delay:-${Math.random()*8}s`));
+    L.appendChild(
+      el(
+        'bubble-el',
+        `width:${sz}px;height:${sz}px;left:${
+          Math.random() * 100
+        }%;background:rgba(210,160,80,.25);border:none;animation-duration:${
+          5 + Math.random() * 8
+        }s;animation-delay:-${Math.random() * 8}s`
+      )
+    );
   }
 }
 
@@ -1137,20 +1908,48 @@ function spawnAlps(L) {
   // Abetos alpinos
   [0, 8, 70, 80, 90].forEach((x, i) => {
     const h = 90 + Math.random() * 60;
-    L.appendChild(el('ftree-el', `left:${x}%;animation-duration:${4+i}s;animation-delay:-${i}s`, alpsTreeSVG(h)));
+    L.appendChild(
+      el(
+        'ftree-el',
+        `left:${x}%;animation-duration:${4 + i}s;animation-delay:-${i}s`,
+        alpsTreeSVG(h)
+      )
+    );
   });
   // Vacas con cencerro
   for (let i = 0; i < 3; i++) {
-    L.appendChild(el('bee-el', `left:${20+i*25}%;bottom:8%;top:auto;animation-duration:${8+i*3}s;animation-delay:-${i*3}s`, cowSVG()));
+    L.appendChild(
+      el(
+        'bee-el',
+        `left:${20 + i * 25}%;bottom:8%;top:auto;animation-duration:${
+          8 + i * 3
+        }s;animation-delay:-${i * 3}s`,
+        cowSVG()
+      )
+    );
   }
   // Edelweiss
-  [15,25,38,52,62,72].forEach((x, i) => {
-    L.appendChild(el('flower-el', `left:${x}%;animation-duration:${3+i*.5}s;animation-delay:-${i*.5}s`, edelweissSVG()));
+  [15, 25, 38, 52, 62, 72].forEach((x, i) => {
+    L.appendChild(
+      el(
+        'flower-el',
+        `left:${x}%;animation-duration:${3 + i * 0.5}s;animation-delay:-${i * 0.5}s`,
+        edelweissSVG()
+      )
+    );
   });
   // Copos de nieve suaves
   for (let i = 0; i < 15; i++) {
     const sz = 5 + Math.random() * 8;
-    L.appendChild(el('snow-el', `left:${Math.random()*100}%;animation-duration:${12+Math.random()*10}s;animation-delay:-${Math.random()*12}s`, `<svg width="${sz}" height="${sz}" viewBox="0 0 10 10"><circle cx="5" cy="5" r="3" fill="rgba(220,235,255,.5)"/></svg>`));
+    L.appendChild(
+      el(
+        'snow-el',
+        `left:${Math.random() * 100}%;animation-duration:${
+          12 + Math.random() * 10
+        }s;animation-delay:-${Math.random() * 12}s`,
+        `<svg width="${sz}" height="${sz}" viewBox="0 0 10 10"><circle cx="5" cy="5" r="3" fill="rgba(220,235,255,.5)"/></svg>`
+      )
+    );
   }
 }
 
@@ -1176,25 +1975,55 @@ function sparkSVG() {
 }
 
 function spawnFestival(L) {
-  const lanternColors = ['#ff4444','#ff8800','#ffcc00','#ff44aa','#44aaff','#44ff88'];
+  const lanternColors = ['#ff4444', '#ff8800', '#ffcc00', '#ff44aa', '#44aaff', '#44ff88'];
   // Farolillos ascendiendo
   for (let i = 0; i < 18; i++) {
     const c = lanternColors[i % lanternColors.length];
-    L.appendChild(el('bubble-el', `left:${Math.random()*90+5}%;width:22px;height:32px;border-radius:4px;background:none;border:none;animation-duration:${8+Math.random()*12}s;animation-delay:-${Math.random()*15}s`, lanternSVG(c)));
+    L.appendChild(
+      el(
+        'bubble-el',
+        `left:${
+          Math.random() * 90 + 5
+        }%;width:22px;height:32px;border-radius:4px;background:none;border:none;animation-duration:${
+          8 + Math.random() * 12
+        }s;animation-delay:-${Math.random() * 15}s`,
+        lanternSVG(c)
+      )
+    );
   }
   // Fuegos artificiales (partículas en ráfagas)
   for (let i = 0; i < 30; i++) {
     const sz = 4 + Math.random() * 7;
-    const c  = lanternColors[i % lanternColors.length];
-    L.appendChild(el('firefly-el', `left:${Math.random()*100}%;top:${5+Math.random()*50}%;width:${sz}px;height:${sz}px;background:${c};box-shadow:0 0 ${sz*2}px ${c};animation-duration:${2+Math.random()*4}s;animation-delay:-${Math.random()*4}s`));
+    const c = lanternColors[i % lanternColors.length];
+    L.appendChild(
+      el(
+        'firefly-el',
+        `left:${Math.random() * 100}%;top:${
+          5 + Math.random() * 50
+        }%;width:${sz}px;height:${sz}px;background:${c};box-shadow:0 0 ${
+          sz * 2
+        }px ${c};animation-duration:${2 + Math.random() * 4}s;animation-delay:-${
+          Math.random() * 4
+        }s`
+      )
+    );
   }
   // Chispas cayendo
   for (let i = 0; i < 20; i++) {
-    L.appendChild(el('snow-el', `left:${Math.random()*100}%;animation-duration:${1.5+Math.random()*2}s;animation-delay:-${Math.random()*3}s`, sparkSVG()));
+    L.appendChild(
+      el(
+        'snow-el',
+        `left:${Math.random() * 100}%;animation-duration:${
+          1.5 + Math.random() * 2
+        }s;animation-delay:-${Math.random() * 3}s`,
+        sparkSVG()
+      )
+    );
   }
   // Multitud (siluetas en el fondo)
   const crowd = document.createElement('div');
-  crowd.style.cssText = 'position:absolute;bottom:0;left:0;right:0;height:15%;background:linear-gradient(0deg,rgba(10,5,20,.6),transparent);pointer-events:none';
+  crowd.style.cssText =
+    'position:absolute;bottom:0;left:0;right:0;height:15%;background:linear-gradient(0deg,rgba(10,5,20,.6),transparent);pointer-events:none';
   L.appendChild(crowd);
 }
 
@@ -1238,28 +2067,58 @@ function jungleLeafSVG(h, c) {
 }
 
 function spawnJungle(L) {
-  const leafColors = ['#0a3a0a','#0d4a0d','#0a420a','#123a12','#154815'];
+  const leafColors = ['#0a3a0a', '#0d4a0d', '#0a420a', '#123a12', '#154815'];
   // Hojas del dosel
-  [0,8,16,60,70,80,90].forEach((x, i) => {
+  [0, 8, 16, 60, 70, 80, 90].forEach((x, i) => {
     const h = 80 + Math.random() * 60;
-    L.appendChild(el('seaweed-el', `left:${x}%;animation-duration:${4+i*.8}s;animation-delay:-${i}s`, jungleLeafSVG(h, leafColors[i % leafColors.length])));
+    L.appendChild(
+      el(
+        'seaweed-el',
+        `left:${x}%;animation-duration:${4 + i * 0.8}s;animation-delay:-${i}s`,
+        jungleLeafSVG(h, leafColors[i % leafColors.length])
+      )
+    );
   });
   // Tucanes
   for (let i = 0; i < 2; i++) {
-    L.appendChild(el('owl-el', `left:${20+i*45}%;top:${10+Math.random()*20}%;animation-duration:${5+i*2}s`, toucanSVG()));
+    L.appendChild(
+      el(
+        'owl-el',
+        `left:${20 + i * 45}%;top:${10 + Math.random() * 20}%;animation-duration:${5 + i * 2}s`,
+        toucanSVG()
+      )
+    );
   }
   // Mariposas morpho
   for (let i = 0; i < 5; i++) {
-    L.appendChild(el('butterfly-el', `left:${8+i*18}%;top:${20+Math.random()*35}%;animation-duration:${5+i*1.5}s;animation-delay:-${i*2}s`, morphoSVG()));
+    L.appendChild(
+      el(
+        'butterfly-el',
+        `left:${8 + i * 18}%;top:${20 + Math.random() * 35}%;animation-duration:${
+          5 + i * 1.5
+        }s;animation-delay:-${i * 2}s`,
+        morphoSVG()
+      )
+    );
   }
   // Cascada lateral
   const waterfall = document.createElement('div');
-  waterfall.style.cssText = 'position:absolute;right:3%;top:10%;width:12px;height:80%;background:linear-gradient(180deg,rgba(180,220,255,.4),rgba(180,220,255,.15));border-radius:6px;pointer-events:none';
+  waterfall.style.cssText =
+    'position:absolute;right:3%;top:10%;width:12px;height:80%;background:linear-gradient(180deg,rgba(180,220,255,.4),rgba(180,220,255,.15));border-radius:6px;pointer-events:none';
   L.appendChild(waterfall);
   // Partículas de agua
   for (let i = 0; i < 15; i++) {
     const sz = 3 + Math.random() * 5;
-    L.appendChild(el('bubble-el', `width:${sz}px;height:${sz}px;right:${Math.random()*8}%;background:rgba(180,220,255,.4);border-color:rgba(200,235,255,.5);animation-duration:${3+Math.random()*5}s;animation-delay:-${Math.random()*5}s`));
+    L.appendChild(
+      el(
+        'bubble-el',
+        `width:${sz}px;height:${sz}px;right:${
+          Math.random() * 8
+        }%;background:rgba(180,220,255,.4);border-color:rgba(200,235,255,.5);animation-duration:${
+          3 + Math.random() * 5
+        }s;animation-delay:-${Math.random() * 5}s`
+      )
+    );
   }
 }
 
@@ -1268,8 +2127,12 @@ function spawnJungle(L) {
 // ══════════════════════════════════════════════════════════════════════
 function duneSVG(w, h) {
   return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none">
-    <path d="M0 ${h} Q${w*.25} ${h*.2} ${w*.5} ${h*.4} Q${w*.75} ${h*.6} ${w} ${h*.2} L${w} ${h}Z" fill="#8a2a10" opacity=".9"/>
-    <path d="M0 ${h} Q${w*.3} ${h*.4} ${w*.55} ${h*.55} Q${w*.75} ${h*.7} ${w} ${h*.35} L${w} ${h}Z" fill="#aa3818" opacity=".6"/>
+    <path d="M0 ${h} Q${w * 0.25} ${h * 0.2} ${w * 0.5} ${h * 0.4} Q${w * 0.75} ${h * 0.6} ${w} ${
+    h * 0.2
+  } L${w} ${h}Z" fill="#8a2a10" opacity=".9"/>
+    <path d="M0 ${h} Q${w * 0.3} ${h * 0.4} ${w * 0.55} ${h * 0.55} Q${w * 0.75} ${h * 0.7} ${w} ${
+    h * 0.35
+  } L${w} ${h}Z" fill="#aa3818" opacity=".6"/>
   </svg>`;
 }
 function roverSVG() {
@@ -1293,17 +2156,18 @@ function roverSVG() {
   </svg>`;
 }
 function marsMoonSVG(r, opacity) {
-  return `<svg width="${r*2}" height="${r*2}" viewBox="0 0 ${r*2} ${r*2}" fill="none">
-    <circle cx="${r}" cy="${r}" r="${r*.9}" fill="#c8b890" opacity="${opacity}"/>
-    <circle cx="${r*.7}" cy="${r*.7}" r="${r*.2}" fill="#b8a880" opacity=".5"/>
-    <circle cx="${r*1.3}" cy="${r*1.1}" r="${r*.15}" fill="#b8a880" opacity=".4"/>
+  return `<svg width="${r * 2}" height="${r * 2}" viewBox="0 0 ${r * 2} ${r * 2}" fill="none">
+    <circle cx="${r}" cy="${r}" r="${r * 0.9}" fill="#c8b890" opacity="${opacity}"/>
+    <circle cx="${r * 0.7}" cy="${r * 0.7}" r="${r * 0.2}" fill="#b8a880" opacity=".5"/>
+    <circle cx="${r * 1.3}" cy="${r * 1.1}" r="${r * 0.15}" fill="#b8a880" opacity=".4"/>
   </svg>`;
 }
 
 function spawnMars(L) {
   // Dunas
   [0, 35, 60].forEach((x, i) => {
-    const w = 400 + Math.random() * 300, h = 80 + Math.random() * 60;
+    const w = 400 + Math.random() * 300,
+      h = 80 + Math.random() * 60;
     L.appendChild(el('seaweed-el', `left:${x}%;animation-duration:0s`, duneSVG(w, h)));
   });
   // Dos lunas marcianas (Fobos y Deimos)
@@ -1314,11 +2178,28 @@ function spawnMars(L) {
   // Polvo marciano
   for (let i = 0; i < 25; i++) {
     const sz = 2 + Math.random() * 5;
-    L.appendChild(el('bubble-el', `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;background:rgba(180,80,40,.3);border:none;animation-duration:${6+Math.random()*10}s;animation-delay:-${Math.random()*10}s`));
+    L.appendChild(
+      el(
+        'bubble-el',
+        `width:${sz}px;height:${sz}px;left:${
+          Math.random() * 100
+        }%;background:rgba(180,80,40,.3);border:none;animation-duration:${
+          6 + Math.random() * 10
+        }s;animation-delay:-${Math.random() * 10}s`
+      )
+    );
   }
   // Partículas de polvo en el suelo
   for (let i = 0; i < 10; i++) {
     const sz = 3 + Math.random() * 4;
-    L.appendChild(el('snow-el', `left:${Math.random()*100}%;bottom:${Math.random()*20}%;animation-duration:${4+Math.random()*6}s;animation-delay:-${Math.random()*6}s`, `<svg width="${sz}" height="${sz}" viewBox="0 0 4 4"><circle cx="2" cy="2" r="1.5" fill="rgba(200,100,60,.4)"/></svg>`));
+    L.appendChild(
+      el(
+        'snow-el',
+        `left:${Math.random() * 100}%;bottom:${Math.random() * 20}%;animation-duration:${
+          4 + Math.random() * 6
+        }s;animation-delay:-${Math.random() * 6}s`,
+        `<svg width="${sz}" height="${sz}" viewBox="0 0 4 4"><circle cx="2" cy="2" r="1.5" fill="rgba(200,100,60,.4)"/></svg>`
+      )
+    );
   }
 }

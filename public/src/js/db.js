@@ -2,42 +2,44 @@
  * db.js — Capa de acceso a datos (Appwrite)
  */
 
-let _account    = null;
-let _databases  = null;
-let _ID         = null;
-let _Query      = null;
+let _account = null;
+let _databases = null;
+let _ID = null;
+let _Query = null;
 let _Permission = null;
-let _Role       = null;
-let _dbId       = null;
+let _Role = null;
+let _dbId = null;
 
-const _C_TASKS    = '69bc20c10031e420d2f1';
+const _C_TASKS = '69bc20c10031e420d2f1';
 const _C_SESSIONS = '69bc21a0002cf2154afa';
 const _C_SETTINGS = '69bc225f002e785f900a';
 
 export function initDb({ account, databases, ID, Query, Permission, Role, databaseId }) {
-  _account    = account;
-  _databases  = databases;
-  _ID         = ID;
-  _Query      = Query;
+  _account = account;
+  _databases = databases;
+  _ID = ID;
+  _Query = Query;
   _Permission = Permission;
-  _Role       = Role;
-  _dbId       = databaseId;
+  _Role = Role;
+  _dbId = databaseId;
 }
 
 // Normalize Appwrite exception → {message}
-function _err(e) { return { message: e?.message || 'Error desconocido' }; }
+function _err(e) {
+  return { message: e?.message || 'Error desconocido' };
+}
 
 // Normalize Appwrite document to plain task object
 function _task(doc) {
   return {
-    id:        doc.$id,
-    name:      doc.name,
-    done:      doc.done,
+    id: doc.$id,
+    name: doc.name,
+    done: doc.done,
     pomodoros: doc.pomodoros,
-    position:  doc.position,
-    notes:     doc.notes || '',
-    estimate:  doc.estimate || 0,
-    label:     doc.label || '',
+    position: doc.position,
+    notes: doc.notes || '',
+    estimate: doc.estimate || 0,
+    label: doc.label || '',
     recurring: doc.recurring ?? false,
   };
 }
@@ -45,12 +47,12 @@ function _task(doc) {
 // Normalize Appwrite document to plain session object
 function _session(doc) {
   return {
-    id:           doc.$id,
-    user_id:      doc.user_id,
-    task_id:      doc.task_id   || null,
-    task_name:    doc.task_name || null,
-    duration:     doc.duration,
-    mode:         doc.mode,
+    id: doc.$id,
+    user_id: doc.user_id,
+    task_id: doc.task_id || null,
+    task_name: doc.task_name || null,
+    duration: doc.duration,
+    mode: doc.mode,
     completed_at: doc.completed_at || doc.$createdAt,
   };
 }
@@ -59,23 +61,23 @@ function _session(doc) {
 function _settings(doc) {
   if (!doc) return null;
   return {
-    focus_min:     doc.focus_min,
-    short_min:     doc.short_min,
-    long_min:      doc.long_min,
-    sessions:      doc.sessions,
-    sound:         doc.sound,
-    theme:         doc.theme,
-    daily_goal:    doc.daily_goal,
-    ambient:       doc.ambient,
-    ambient_vol:   doc.ambient_vol,
-    deep_focus:    doc.deep_focus,
-    auto_break:    doc.auto_break,
-    sound_style:   doc.sound_style,
-    auto_theme:    doc.auto_theme,
-    preset_name:   doc.preset_name,
-    quick_notes:   doc.quick_notes,
+    focus_min: doc.focus_min,
+    short_min: doc.short_min,
+    long_min: doc.long_min,
+    sessions: doc.sessions,
+    sound: doc.sound,
+    theme: doc.theme,
+    daily_goal: doc.daily_goal,
+    ambient: doc.ambient,
+    ambient_vol: doc.ambient_vol,
+    deep_focus: doc.deep_focus,
+    auto_break: doc.auto_break,
+    sound_style: doc.sound_style,
+    auto_theme: doc.auto_theme,
+    preset_name: doc.preset_name,
+    quick_notes: doc.quick_notes,
     custom_accent: doc.custom_accent,
-    lang:          doc.lang,
+    lang: doc.lang,
   };
 }
 
@@ -161,14 +163,23 @@ export const auth = {
     } catch (_) {}
     window.addEventListener('storage', (e) => {
       if (e.key !== '__fn_auth__') return;
-      try { const d = JSON.parse(e.newValue || '{}'); cb(d.event, d.session ?? null); } catch (_) {}
+      try {
+        const d = JSON.parse(e.newValue || '{}');
+        cb(d.event, d.session ?? null);
+      } catch (_) {}
     });
   },
 
   broadcast: (event, session = null) => {
     const data = { event, session };
-    try { const ch = new BroadcastChannel('fn_auth'); ch.postMessage(data); ch.close(); } catch (_) {}
-    try { localStorage.setItem('__fn_auth__', JSON.stringify(data)); } catch (_) {}
+    try {
+      const ch = new BroadcastChannel('fn_auth');
+      ch.postMessage(data);
+      ch.close();
+    } catch (_) {}
+    try {
+      localStorage.setItem('__fn_auth__', JSON.stringify(data));
+    } catch (_) {}
   },
 };
 
@@ -191,9 +202,13 @@ export const settings = {
     } catch (e) {
       if (e?.code === 404) {
         try {
-          await _databases.createDocument(_dbId, _C_SETTINGS, userId,
+          await _databases.createDocument(
+            _dbId,
+            _C_SETTINGS,
+            userId,
             { user_id: userId, ...values },
-            _userPerms(userId));
+            _userPerms(userId)
+          );
           return { error: null };
         } catch (e2) {
           return { error: _err(e2) };
@@ -231,9 +246,23 @@ export const tasks = {
 
   create: async (userId, name, estimate = 0, label = '') => {
     try {
-      const doc = await _databases.createDocument(_dbId, _C_TASKS, _ID.unique(),
-        { user_id: userId, name, done: false, pomodoros: 0, position: 0, notes: '', estimate, label, recurring: false },
-        _userPerms(userId));
+      const doc = await _databases.createDocument(
+        _dbId,
+        _C_TASKS,
+        _ID.unique(),
+        {
+          user_id: userId,
+          name,
+          done: false,
+          pomodoros: 0,
+          position: 0,
+          notes: '',
+          estimate,
+          label,
+          recurring: false,
+        },
+        _userPerms(userId)
+      );
       return { data: _task(doc), error: null };
     } catch (e) {
       return { data: null, error: _err(e) };
@@ -263,16 +292,20 @@ export const tasks = {
 export const sessions = {
   create: async (userId, mode, durationMin, taskId, taskName) => {
     try {
-      const doc = await _databases.createDocument(_dbId, _C_SESSIONS, _ID.unique(),
+      const doc = await _databases.createDocument(
+        _dbId,
+        _C_SESSIONS,
+        _ID.unique(),
         {
-          user_id:      userId,
+          user_id: userId,
           mode,
-          duration:     durationMin,
-          task_id:      taskId   || null,
-          task_name:    taskName || null,
+          duration: durationMin,
+          task_id: taskId || null,
+          task_name: taskName || null,
           completed_at: new Date().toISOString(),
         },
-        _userPerms(userId));
+        _userPerms(userId)
+      );
       return { data: { id: doc.$id }, error: null };
     } catch (e) {
       return { error: _err(e) };
@@ -354,10 +387,10 @@ export const cache = {
       }
     }
     if ('indexedDB' in window) {
-      const databases = await indexedDB.databases?.() || [];
+      const databases = (await indexedDB.databases?.()) || [];
       for (const db of databases) {
         if (db.name?.includes('focusnature')) {
-          await new Promise(resolve => {
+          await new Promise((resolve) => {
             const req = indexedDB.deleteDatabase(db.name);
             req.onsuccess = req.onerror = resolve;
           });
@@ -369,7 +402,7 @@ export const cache = {
   hasData: async () => {
     if ('caches' in window) {
       const keys = await caches.keys();
-      return keys.some(k => k.includes('focusnature'));
+      return keys.some((k) => k.includes('focusnature'));
     }
     return false;
   },

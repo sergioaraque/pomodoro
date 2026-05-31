@@ -1,651 +1,1491 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FocusNature — Pomodoro</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&family=Playfair+Display:wght@400;600&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css">
-<link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#4ecdc4">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="FocusNature">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
-<meta name="version" content="5.0">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="apple-touch-icon" href="/icons/icon-192.png">
-<style>
-/* Auth visible immediately — no JS needed, no flash */
-#auth-screen { display:flex; }
-#app-main    { display:none; }
-#top-bar     { display:none; }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FocusNature — Pomodoro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&family=Playfair+Display:wght@400;600&family=Nunito:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#4ecdc4" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FocusNature" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta name="version" content="5.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <style>
+      /* Auth visible immediately — no JS needed, no flash */
+      #auth-screen {
+        display: flex;
+      }
+      #app-main {
+        display: none;
+      }
+      #top-bar {
+        display: none;
+      }
 
-/* Password strength */
-.pw-bar-wrap { height:3px; border-radius:2px; background:rgba(255,255,255,.08); margin-top:6px; overflow:hidden; }
-.pw-bar      { height:100%; width:0; border-radius:2px; transition:width .3s,background .3s; }
-.pw-hint     { font-size:11px; color:#8ab4cc; margin-top:4px; min-height:14px; }
+      /* Password strength */
+      .pw-bar-wrap {
+        height: 3px;
+        border-radius: 2px;
+        background: rgba(255, 255, 255, 0.08);
+        margin-top: 6px;
+        overflow: hidden;
+      }
+      .pw-bar {
+        height: 100%;
+        width: 0;
+        border-radius: 2px;
+        transition: width 0.3s, background 0.3s;
+      }
+      .pw-hint {
+        font-size: 11px;
+        color: #8ab4cc;
+        margin-top: 4px;
+        min-height: 14px;
+      }
 
-/* Text links */
-.text-link   { background:none; border:none; color:#8ab4cc; font-size:12px; cursor:pointer;
-               padding:0; font-family:inherit; text-decoration:underline; }
-.text-link:hover { color:#4ecdc4; }
-</style>
+      /* Text links */
+      .text-link {
+        background: none;
+        border: none;
+        color: #8ab4cc;
+        font-size: 12px;
+        cursor: pointer;
+        padding: 0;
+        font-family: inherit;
+        text-decoration: underline;
+      }
+      .text-link:hover {
+        color: #4ecdc4;
+      }
+    </style>
 
-<!-- Appwrite IIFE — exposes window.Appwrite -->
-<script src="https://cdn.jsdelivr.net/npm/appwrite@23/dist/iife/sdk.js"></script>
-<!-- Credentials injected by server.js -->
-<script>
-  window.__APPWRITE_ENDPOINT__    = '%%APPWRITE_ENDPOINT%%';
-  window.__APPWRITE_PROJECT_ID__  = '%%APPWRITE_PROJECT_ID%%';
-  window.__APPWRITE_DATABASE_ID__ = '%%APPWRITE_DATABASE_ID%%';
-</script>
-</head>
-<body>
+    <!-- Appwrite IIFE — exposes window.Appwrite -->
+    <script src="https://cdn.jsdelivr.net/npm/appwrite@23/dist/iife/sdk.js"></script>
+    <!-- Credentials injected by server.js -->
+    <script>
+      window.__APPWRITE_ENDPOINT__ = '%%APPWRITE_ENDPOINT%%';
+      window.__APPWRITE_PROJECT_ID__ = '%%APPWRITE_PROJECT_ID%%';
+      window.__APPWRITE_DATABASE_ID__ = '%%APPWRITE_DATABASE_ID%%';
+    </script>
+  </head>
+  <body>
+    <!-- BACKGROUNDS -->
+    <div class="bg-layer bg-ocean" id="bg-ocean"></div>
+    <div class="bg-layer bg-meadow" id="bg-meadow" style="opacity: 0"></div>
+    <div class="bg-layer bg-mountain" id="bg-mountain" style="opacity: 0"></div>
+    <div class="bg-layer bg-forest" id="bg-forest" style="opacity: 0"></div>
+    <div class="bg-layer bg-desert" id="bg-desert" style="opacity: 0"></div>
+    <div class="bg-layer bg-city" id="bg-city" style="opacity: 0"></div>
+    <div class="bg-layer bg-arctic" id="bg-arctic" style="opacity: 0"></div>
+    <div class="bg-layer bg-space" id="bg-space" style="opacity: 0"></div>
+    <div class="bg-layer bg-deep" id="bg-deep" style="opacity: 0"></div>
+    <div class="bg-layer bg-volcano" id="bg-volcano" style="opacity: 0"></div>
+    <div class="bg-layer bg-rain" id="bg-rain" style="opacity: 0"></div>
+    <div class="bg-layer bg-japan" id="bg-japan" style="opacity: 0"></div>
+    <div class="bg-layer bg-swamp" id="bg-swamp" style="opacity: 0"></div>
+    <div class="bg-layer bg-cave" id="bg-cave" style="opacity: 0"></div>
+    <div class="bg-layer bg-underarctic" id="bg-underarctic" style="opacity: 0"></div>
+    <div class="bg-layer bg-savanna" id="bg-savanna" style="opacity: 0"></div>
+    <div class="bg-layer bg-alps" id="bg-alps" style="opacity: 0"></div>
+    <div class="bg-layer bg-festival" id="bg-festival" style="opacity: 0"></div>
+    <div class="bg-layer bg-jungle" id="bg-jungle" style="opacity: 0"></div>
+    <div class="bg-layer bg-mars" id="bg-mars" style="opacity: 0"></div>
+    <canvas class="stars-layer" id="stars-canvas"></canvas>
+    <svg
+      class="wave-el"
+      id="wave1"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 1440 160"
+      preserveAspectRatio="none"
+      style="animation-duration: 12s"
+    >
+      <path
+        d="M0,70 C360,130 720,10 1080,70 C1260,100 1350,40 1440,70 L1440,160 L0,160 Z"
+        fill="rgba(14,48,80,.65)"
+      />
+    </svg>
+    <svg
+      class="wave-el w2"
+      id="wave2"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 1440 160"
+      preserveAspectRatio="none"
+    >
+      <path
+        d="M0,90 C240,30 480,150 720,90 C960,30 1200,130 1440,90 L1440,160 L0,160 Z"
+        fill="rgba(16,60,90,.45)"
+      />
+    </svg>
+    <svg
+      class="grass-wave"
+      id="grass-svg"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 1440 120"
+      preserveAspectRatio="none"
+      style="height: 120px; opacity: 0"
+    >
+      <path
+        d="M0,60 C100,30 200,80 300,50 C400,20 500,70 600,45 C700,20 800,65 900,40 C1000,15 1100,60 1200,35 C1300,10 1380,50 1440,30 L1440,120 L0,120 Z"
+        fill="#2d5e0e"
+        opacity=".9"
+      />
+      <path
+        d="M0,80 C120,55 240,90 360,65 C480,40 600,85 720,60 C840,35 960,75 1080,55 C1200,35 1340,70 1440,50 L1440,120 L0,120 Z"
+        fill="#3a7a12"
+        opacity=".7"
+      />
+    </svg>
+    <div class="creatures-layer" id="creatures-layer"></div>
 
-<!-- BACKGROUNDS -->
-<div class="bg-layer bg-ocean"    id="bg-ocean"></div>
-<div class="bg-layer bg-meadow"   id="bg-meadow"   style="opacity:0"></div>
-<div class="bg-layer bg-mountain" id="bg-mountain" style="opacity:0"></div>
-<div class="bg-layer bg-forest"   id="bg-forest"   style="opacity:0"></div>
-<div class="bg-layer bg-desert"   id="bg-desert"   style="opacity:0"></div>
-<div class="bg-layer bg-city"     id="bg-city"     style="opacity:0"></div>
-<div class="bg-layer bg-arctic"   id="bg-arctic"   style="opacity:0"></div>
-<div class="bg-layer bg-space"    id="bg-space"    style="opacity:0"></div>
-<div class="bg-layer bg-deep"     id="bg-deep"     style="opacity:0"></div>
-<div class="bg-layer bg-volcano"  id="bg-volcano"  style="opacity:0"></div>
-<div class="bg-layer bg-rain"     id="bg-rain"     style="opacity:0"></div>
-<div class="bg-layer bg-japan"    id="bg-japan"    style="opacity:0"></div>
-<div class="bg-layer bg-swamp"    id="bg-swamp"    style="opacity:0"></div>
-<div class="bg-layer bg-cave"     id="bg-cave"     style="opacity:0"></div>
-<div class="bg-layer bg-underarctic" id="bg-underarctic" style="opacity:0"></div>
-<div class="bg-layer bg-savanna"  id="bg-savanna"  style="opacity:0"></div>
-<div class="bg-layer bg-alps"     id="bg-alps"     style="opacity:0"></div>
-<div class="bg-layer bg-festival" id="bg-festival" style="opacity:0"></div>
-<div class="bg-layer bg-jungle"   id="bg-jungle"   style="opacity:0"></div>
-<div class="bg-layer bg-mars"     id="bg-mars"     style="opacity:0"></div>
-<canvas class="stars-layer" id="stars-canvas"></canvas>
-<svg class="wave-el" id="wave1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 160" preserveAspectRatio="none" style="animation-duration:12s">
-  <path d="M0,70 C360,130 720,10 1080,70 C1260,100 1350,40 1440,70 L1440,160 L0,160 Z" fill="rgba(14,48,80,.65)"/>
-</svg>
-<svg class="wave-el w2" id="wave2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 160" preserveAspectRatio="none">
-  <path d="M0,90 C240,30 480,150 720,90 C960,30 1200,130 1440,90 L1440,160 L0,160 Z" fill="rgba(16,60,90,.45)"/>
-</svg>
-<svg class="grass-wave" id="grass-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none" style="height:120px;opacity:0">
-  <path d="M0,60 C100,30 200,80 300,50 C400,20 500,70 600,45 C700,20 800,65 900,40 C1000,15 1100,60 1200,35 C1300,10 1380,50 1440,30 L1440,120 L0,120 Z" fill="#2d5e0e" opacity=".9"/>
-  <path d="M0,80 C120,55 240,90 360,65 C480,40 600,85 720,60 C840,35 960,75 1080,55 C1200,35 1340,70 1440,50 L1440,120 L0,120 Z" fill="#3a7a12" opacity=".7"/>
-</svg>
-<div class="creatures-layer" id="creatures-layer"></div>
-
-<!-- AUTH SCREEN -->
-<div id="auth-screen">
-  <div class="auth-card">
-    <div class="auth-logo">
-      <h1>FocusNature</h1>
-      <p>Concentración en estado puro</p>
-    </div>
-
-    <div id="auth-err" class="auth-err"></div>
-    <div id="auth-ok"  class="auth-ok"></div>
-
-    <div class="auth-tabs" id="auth-tabs">
-      <button class="auth-tab active" id="at-login"    onclick="showAuthTab('login')">Iniciar sesión</button>
-      <button class="auth-tab"        id="at-register" onclick="showAuthTab('register')">Registrarse</button>
-    </div>
-
-    <!-- LOGIN -->
-    <div id="auth-login-form">
-      <div class="auth-field">
-        <label>Correo electrónico</label>
-        <input class="auth-inp" id="li-email" type="email" placeholder="tu@correo.com" autocomplete="email">
-      </div>
-      <div class="auth-field">
-        <label>Contraseña</label>
-        <input class="auth-inp" id="li-pass" type="password" placeholder="••••••••"
-          autocomplete="current-password" onkeydown="if(event.key==='Enter') doLogin()">
-      </div>
-      <div style="text-align:right;margin-bottom:10px">
-        <button class="text-link" onclick="showAuthTab('reset')">¿Olvidaste tu contraseña?</button>
-      </div>
-      <button class="auth-btn" id="li-btn" onclick="doLogin()">Entrar</button>
-    </div>
-
-    <!-- REGISTER -->
-    <div id="auth-register-form" style="display:none">
-      <div class="auth-field">
-        <label>Correo electrónico</label>
-        <input class="auth-inp" id="reg-email" type="email" placeholder="tu@correo.com" autocomplete="email">
-      </div>
-      <div class="auth-field">
-        <label>Contraseña</label>
-        <input class="auth-inp" id="reg-pass" type="password" placeholder="mínimo 6 caracteres"
-          autocomplete="new-password"
-          oninput="checkPasswordStrength(this.value)"
-          onkeydown="if(event.key==='Enter') doRegister()">
-        <div class="pw-bar-wrap"><div class="pw-bar" id="pw-bar"></div></div>
-        <div class="pw-hint" id="pw-hint"></div>
-      </div>
-      <button class="auth-btn" id="reg-btn" onclick="doRegister()">Crear cuenta</button>
-      <p style="text-align:center;font-size:12px;color:#8ab4cc;margin-top:12px">
-        ¿Ya tienes cuenta? <button class="text-link" onclick="showAuthTab('login')">Inicia sesión</button>
-      </p>
-    </div>
-
-    <!-- RESET PASSWORD (solicitar enlace) -->
-    <div id="auth-reset-form" style="display:none">
-      <p style="font-size:13px;color:#8ab4cc;margin-bottom:16px;line-height:1.55">
-        Escribe tu correo y te enviaremos un enlace para restablecer tu contraseña.
-      </p>
-      <div class="auth-field">
-        <label>Correo electrónico</label>
-        <input class="auth-inp" id="reset-email" type="email" placeholder="tu@correo.com"
-          autocomplete="email" onkeydown="if(event.key==='Enter') doResetPassword()">
-      </div>
-      <button class="auth-btn" id="reset-btn" onclick="doResetPassword()">Enviar enlace</button>
-      <p style="text-align:center;margin-top:12px">
-        <button class="text-link" onclick="showAuthTab('login')">← Volver</button>
-      </p>
-    </div>
-
-    <!-- SET NEW PASSWORD (llega desde el enlace del email) -->
-    <div id="auth-newpass-form" style="display:none">
-      <p style="font-size:13px;color:#8ab4cc;margin-bottom:16px;line-height:1.55">
-        Elige tu nueva contraseña.
-      </p>
-      <div class="auth-field">
-        <label>Nueva contraseña</label>
-        <input class="auth-inp" id="np-new" type="password" placeholder="mínimo 6 caracteres"
-          autocomplete="new-password"
-          oninput="checkPasswordStrength(this.value)"
-          onkeydown="if(event.key==='Enter') doSetNewPassword()">
-        <div class="pw-bar-wrap"><div class="pw-bar" id="pw-bar2"></div></div>
-        <div class="pw-hint" id="pw-hint2"></div>
-      </div>
-      <div class="auth-field">
-        <label>Repetir contraseña</label>
-        <input class="auth-inp" id="np-conf" type="password" placeholder="••••••••"
-          autocomplete="new-password"
-          onkeydown="if(event.key==='Enter') doSetNewPassword()">
-      </div>
-      <div id="np-msg" class="cp-msg" style="display:none"></div>
-      <button class="auth-btn" id="np-btn" onclick="doSetNewPassword()">Guardar contraseña</button>
-    </div>
-
-    <div style="text-align:center;margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.07)">
-      <a href="/" style="color:#8ab4cc;font-size:12px;text-decoration:none;opacity:0.65;transition:opacity .2s"
-         onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='.65'">← Volver a la página principal</a>
-    </div>
-  </div>
-</div>
-
-<!-- TOP BAR -->
-<div class="top-bar" id="top-bar">
-  <div class="user-info">
-    <div class="user-avatar" id="user-avatar">?</div>
-    <div class="user-email"  id="user-email-lbl"></div>
-    <div class="sync-dot"    id="sync-dot" title="Sincronizado" aria-label="Sincronizado" role="status"></div>
-    <button id="btn-sync" onclick="manualSync()" title="Actualizar datos" aria-label="Actualizar datos"
-      style="background:none;border:none;cursor:pointer;padding:3px 5px;border-radius:6px;color:var(--muted);font-size:15px;transition:color .2s;line-height:1"
-      onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--muted)'">↻</button>
-  </div>
-  <!-- Theme picker — compact button that opens a grid -->
-  <div class="theme-picker-wrap" id="theme-picker-wrap">
-    <button class="theme-pill" id="theme-pill" onclick="toggleThemePicker()" title="Cambiar tema">
-      <span id="theme-pill-emoji">🌊</span>
-      <span id="theme-pill-name">Mar</span>
-      <span class="theme-pill-arrow">▾</span>
-    </button>
-    <div class="theme-picker-grid" id="theme-picker-grid">
-      <button class="tpick active" id="tbtn-ocean"    onclick="pickTheme('ocean')"    title="Mar">🌊<span>Mar</span></button>
-      <button class="tpick"        id="tbtn-meadow"   onclick="pickTheme('meadow')"   title="Prado">🌿<span>Prado</span></button>
-      <button class="tpick"        id="tbtn-mountain" onclick="pickTheme('mountain')" title="Montaña">🏔️<span>Montaña</span></button>
-      <button class="tpick"        id="tbtn-forest"   onclick="pickTheme('forest')"   title="Bosque">🌲<span>Bosque</span></button>
-      <button class="tpick"        id="tbtn-desert"   onclick="pickTheme('desert')"   title="Desierto">🏜️<span>Desierto</span></button>
-      <button class="tpick"        id="tbtn-city"     onclick="pickTheme('city')"     title="Ciudad">🌃<span>Ciudad</span></button>
-      <button class="tpick"        id="tbtn-arctic"   onclick="pickTheme('arctic')"   title="Ártico">❄️<span>Ártico</span></button>
-      <button class="tpick"        id="tbtn-space"    onclick="pickTheme('space')"    title="Espacio">🚀<span>Espacio</span></button>
-      <button class="tpick"        id="tbtn-deep"     onclick="pickTheme('deep')"     title="Abisal">🌑<span>Abisal</span></button>
-      <button class="tpick"        id="tbtn-volcano"  onclick="pickTheme('volcano')"  title="Volcán">🌋<span>Volcán</span></button>
-      <button class="tpick"        id="tbtn-rain"     onclick="pickTheme('rain')"     title="Lluvia">🌧️<span>Lluvia</span></button>
-      <button class="tpick"        id="tbtn-japan"    onclick="pickTheme('japan')"    title="Japón">🏯<span>Japón</span></button>
-      <button class="tpick"        id="tbtn-swamp"    onclick="pickTheme('swamp')"    title="Ciénaga">🌿<span>Ciénaga</span></button>
-      <button class="tpick"        id="tbtn-cave"     onclick="pickTheme('cave')"     title="Cueva">🐉<span>Cueva</span></button>
-      <button class="tpick"        id="tbtn-underarctic" onclick="pickTheme('underarctic')" title="Ártico sub.">🐋<span>Ártico sub.</span></button>
-      <button class="tpick"        id="tbtn-savanna"  onclick="pickTheme('savanna')"  title="Sabana">🌅<span>Sabana</span></button>
-      <button class="tpick"        id="tbtn-alps"     onclick="pickTheme('alps')"     title="Alpes">🏔<span>Alpes</span></button>
-      <button class="tpick"        id="tbtn-festival" onclick="pickTheme('festival')" title="Festival">🎆<span>Festival</span></button>
-      <button class="tpick"        id="tbtn-jungle"   onclick="pickTheme('jungle')"   title="Selva">🌺<span>Selva</span></button>
-      <button class="tpick"        id="tbtn-mars"     onclick="pickTheme('mars')"     title="Marte">🔭<span>Marte</span></button>
-      <button class="tpick"        id="tbtn-sakura"   onclick="pickTheme('sakura')"   title="Sakura">🌸<span>Sakura</span></button>
-      <button class="tpick"        id="tbtn-sunset"   onclick="pickTheme('sunset')"   title="Atardecer">🌇<span>Atardecer</span></button>
-      <button class="tpick"        id="tbtn-lofi"     onclick="pickTheme('lofi')"     title="Lofi">📻<span>Lofi</span></button>
-      <button class="tpick"        id="tbtn-highway"  onclick="pickTheme('highway')"  title="Autopista">🛣️<span>Autopista</span></button>
-    </div>
-  </div>
-  <div style="display:flex;align-items:center;gap:6px">
-    <button id="btn-fullscreen" onclick="toggleFullscreen()" title="Pantalla completa" aria-label="Pantalla completa" style="background:none;border:1px solid rgba(255,255,255,.15);color:var(--muted);border-radius:8px;padding:5px 9px;font-size:12px;cursor:pointer;transition:all .2s">⛶</button>
-    <a href="/" style="color:var(--muted);text-decoration:none;font-size:12px;padding:5px 10px;border-radius:8px;transition:color .2s"
-       onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--muted)'">← Inicio</a>
-    <button class="btn-logout" onclick="doLogout()" aria-label="Cerrar sesión">Salir</button>
-  </div>
-</div>
-
-<!-- GOAL ACHIEVED CELEBRATION -->
-<div id="goal-achieved">
-  <div class="goal-achieved-inner">
-    <div class="goal-achieved-emoji">🎉</div>
-    <div class="goal-achieved-title">¡Objetivo conseguido!</div>
-    <div class="goal-achieved-sub">Has completado tu meta de hoy. Descansa bien.</div>
-  </div>
-</div>
-
-<!-- APP -->
-<div class="app" id="app-main">
-  <div class="header">
-    <h1 id="app-title">FocusSea</h1>
-    <p  id="app-subtitle">Sumérgete en la concentración</p>
-  </div>
-
-  <div class="tabs" role="tablist" aria-label="Secciones">
-    <button class="tab-btn active" role="tab" aria-selected="true"  aria-controls="tab-timer"    id="tabnav-timer"    data-tab="timer"    onclick="switchTab('timer',event)"    data-i18n="tab_timer">Timer</button>
-    <button class="tab-btn"        role="tab" aria-selected="false" aria-controls="tab-tasks"    id="tabnav-tasks"    data-tab="tasks"    onclick="switchTab('tasks',event)"    data-i18n="tab_tasks">Tareas</button>
-    <button class="tab-btn"        role="tab" aria-selected="false" aria-controls="tab-stats"    id="tabnav-stats"    data-tab="stats"    onclick="switchTab('stats',event)"    data-i18n="tab_stats">Stats</button>
-    <button class="tab-btn"        role="tab" aria-selected="false" aria-controls="tab-settings" id="tabnav-settings" data-tab="settings" onclick="switchTab('settings',event)" data-i18n="tab_settings">Ajustes</button>
-    <button class="tab-btn"        role="tab" aria-selected="false" aria-controls="tab-notes"    id="tabnav-notes"    data-tab="notes"    onclick="switchTab('notes',event)"    data-i18n="tab_notes">Notas</button>
-  </div>
-
-  <!-- TIMER TAB -->
-  <div id="tab-timer" class="tab-panel active" role="tabpanel" aria-labelledby="tabnav-timer" tabindex="0">
-    <div class="card">
-      <div class="cur-task-badge">
-        <div class="dot-pulse"></div>
-        <span id="cur-task-txt">Sin tarea seleccionada</span>
-      </div>
-      <div class="break-banner" id="break-banner"></div>
-      <div class="timer-hud">
-        <div class="thud-cell">
-          <div class="thud-lbl">Objetivo</div>
-          <div id="goal-ring"></div>
+    <!-- AUTH SCREEN -->
+    <div id="auth-screen">
+      <div class="auth-card">
+        <div class="auth-logo">
+          <h1>FocusNature</h1>
+          <p>Concentración en estado puro</p>
         </div>
-        <div class="thud-sep" id="thud-sep" style="display:none"></div>
-        <div class="thud-cell" id="streak-mini" style="display:none" title="Días consecutivos con al menos 1 pomodoro">
-          <div class="thud-lbl">Racha</div>
-          <div class="thud-streak-num">
-            <span id="streak-mini-val">0</span><span class="thud-fire">🔥</span>
+
+        <div id="auth-err" class="auth-err"></div>
+        <div id="auth-ok" class="auth-ok"></div>
+
+        <div class="auth-tabs" id="auth-tabs">
+          <button class="auth-tab active" id="at-login" onclick="showAuthTab('login')">
+            Iniciar sesión
+          </button>
+          <button class="auth-tab" id="at-register" onclick="showAuthTab('register')">
+            Registrarse
+          </button>
+        </div>
+
+        <!-- LOGIN -->
+        <div id="auth-login-form">
+          <div class="auth-field">
+            <label>Correo electrónico</label>
+            <input
+              class="auth-inp"
+              id="li-email"
+              type="email"
+              placeholder="tu@correo.com"
+              autocomplete="email"
+            />
           </div>
-          <div class="thud-streak-sub">días</div>
+          <div class="auth-field">
+            <label>Contraseña</label>
+            <input
+              class="auth-inp"
+              id="li-pass"
+              type="password"
+              placeholder="••••••••"
+              autocomplete="current-password"
+              onkeydown="if (event.key === 'Enter') doLogin();"
+            />
+          </div>
+          <div style="text-align: right; margin-bottom: 10px">
+            <button class="text-link" onclick="showAuthTab('reset')">
+              ¿Olvidaste tu contraseña?
+            </button>
+          </div>
+          <button class="auth-btn" id="li-btn" onclick="doLogin()">Entrar</button>
+        </div>
+
+        <!-- REGISTER -->
+        <div id="auth-register-form" style="display: none">
+          <div class="auth-field">
+            <label>Correo electrónico</label>
+            <input
+              class="auth-inp"
+              id="reg-email"
+              type="email"
+              placeholder="tu@correo.com"
+              autocomplete="email"
+            />
+          </div>
+          <div class="auth-field">
+            <label>Contraseña</label>
+            <input
+              class="auth-inp"
+              id="reg-pass"
+              type="password"
+              placeholder="mínimo 6 caracteres"
+              autocomplete="new-password"
+              oninput="checkPasswordStrength(this.value)"
+              onkeydown="if (event.key === 'Enter') doRegister();"
+            />
+            <div class="pw-bar-wrap"><div class="pw-bar" id="pw-bar"></div></div>
+            <div class="pw-hint" id="pw-hint"></div>
+          </div>
+          <button class="auth-btn" id="reg-btn" onclick="doRegister()">Crear cuenta</button>
+          <p style="text-align: center; font-size: 12px; color: #8ab4cc; margin-top: 12px">
+            ¿Ya tienes cuenta?
+            <button class="text-link" onclick="showAuthTab('login')">Inicia sesión</button>
+          </p>
+        </div>
+
+        <!-- RESET PASSWORD (solicitar enlace) -->
+        <div id="auth-reset-form" style="display: none">
+          <p style="font-size: 13px; color: #8ab4cc; margin-bottom: 16px; line-height: 1.55">
+            Escribe tu correo y te enviaremos un enlace para restablecer tu contraseña.
+          </p>
+          <div class="auth-field">
+            <label>Correo electrónico</label>
+            <input
+              class="auth-inp"
+              id="reset-email"
+              type="email"
+              placeholder="tu@correo.com"
+              autocomplete="email"
+              onkeydown="if (event.key === 'Enter') doResetPassword();"
+            />
+          </div>
+          <button class="auth-btn" id="reset-btn" onclick="doResetPassword()">Enviar enlace</button>
+          <p style="text-align: center; margin-top: 12px">
+            <button class="text-link" onclick="showAuthTab('login')">← Volver</button>
+          </p>
+        </div>
+
+        <!-- SET NEW PASSWORD (llega desde el enlace del email) -->
+        <div id="auth-newpass-form" style="display: none">
+          <p style="font-size: 13px; color: #8ab4cc; margin-bottom: 16px; line-height: 1.55">
+            Elige tu nueva contraseña.
+          </p>
+          <div class="auth-field">
+            <label>Nueva contraseña</label>
+            <input
+              class="auth-inp"
+              id="np-new"
+              type="password"
+              placeholder="mínimo 6 caracteres"
+              autocomplete="new-password"
+              oninput="checkPasswordStrength(this.value)"
+              onkeydown="if (event.key === 'Enter') doSetNewPassword();"
+            />
+            <div class="pw-bar-wrap"><div class="pw-bar" id="pw-bar2"></div></div>
+            <div class="pw-hint" id="pw-hint2"></div>
+          </div>
+          <div class="auth-field">
+            <label>Repetir contraseña</label>
+            <input
+              class="auth-inp"
+              id="np-conf"
+              type="password"
+              placeholder="••••••••"
+              autocomplete="new-password"
+              onkeydown="if (event.key === 'Enter') doSetNewPassword();"
+            />
+          </div>
+          <div id="np-msg" class="cp-msg" style="display: none"></div>
+          <button class="auth-btn" id="np-btn" onclick="doSetNewPassword()">
+            Guardar contraseña
+          </button>
+        </div>
+
+        <div
+          style="
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+          "
+        >
+          <a
+            href="/"
+            style="
+              color: #8ab4cc;
+              font-size: 12px;
+              text-decoration: none;
+              opacity: 0.65;
+              transition: opacity 0.2s;
+            "
+            onmouseover="this.style.opacity = '1'"
+            onmouseout="this.style.opacity = '.65'"
+            >← Volver a la página principal</a
+          >
         </div>
       </div>
-      <div class="mode-lbl" id="mode-lbl" aria-live="polite" aria-atomic="true">Sesión de enfoque</div>
-      <div class="mode-subtitle" id="mode-subtitle"></div>
-      <div class="timer-display" id="timer-disp">25:00</div>
-      <div class="pbar-wrap"><div class="pbar" id="pbar" style="width:100%"></div></div>
-      <div style="text-align:center;margin-bottom:8px;font-size:11px;color:var(--muted);opacity:.6">
-        <kbd style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:1px 6px;font-size:10px">Espacio</kbd> iniciar &nbsp;·&nbsp;
-        <kbd style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:1px 6px;font-size:10px">R</kbd> reiniciar &nbsp;·&nbsp;
-        <kbd style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:1px 6px;font-size:10px">S</kbd> saltar
-      </div>
-      <div class="timer-controls">
-        <button class="btn-icon" onclick="resetTimer()"  title="Reiniciar" aria-label="Reiniciar timer">↺</button>
-        <button class="btn-primary" id="start-btn" onclick="toggleTimer()">Iniciar</button>
-        <button class="btn-icon" onclick="skipSession()" title="Saltar" aria-label="Saltar sesión">→</button>
-      </div>
-      <div class="session-dots" id="sdots"></div>
-      <div id="distract-row" style="text-align:center;margin-top:10px;display:none">
-        <button class="btn-distract" onclick="logDistraction()" aria-label="Registrar distracción">↗ Me distraje <span id="distract-count" aria-live="polite"></span></button>
-      </div>
     </div>
-  </div>
 
-  <!-- TASKS TAB -->
-  <div id="tab-tasks" class="tab-panel" role="tabpanel" aria-labelledby="tabnav-tasks" tabindex="0">
-    <div class="card">
-      <div style="margin-bottom:11px;font-size:13px;color:var(--muted)">
-        Haz clic en <b style="color:var(--accent);font-weight:500">Enfocar</b> para activar una tarea.
+    <!-- TOP BAR -->
+    <div class="top-bar" id="top-bar">
+      <div class="user-info">
+        <div class="user-avatar" id="user-avatar">?</div>
+        <div class="user-email" id="user-email-lbl"></div>
+        <div
+          class="sync-dot"
+          id="sync-dot"
+          title="Sincronizado"
+          aria-label="Sincronizado"
+          role="status"
+        ></div>
+        <button
+          id="btn-sync"
+          onclick="manualSync()"
+          title="Actualizar datos"
+          aria-label="Actualizar datos"
+          style="
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 3px 5px;
+            border-radius: 6px;
+            color: var(--muted);
+            font-size: 15px;
+            transition: color 0.2s;
+            line-height: 1;
+          "
+          onmouseover="this.style.color = 'var(--accent)'"
+          onmouseout="this.style.color = 'var(--muted)'"
+        >
+          ↻
+        </button>
       </div>
-      <div class="task-input-row">
-        <input class="task-inp" id="task-inp" type="text" placeholder="¿Qué vas a hacer hoy?" aria-label="Nueva tarea" data-i18n="task_placeholder" maxlength="60"
-          onkeydown="if(event.key==='Enter') addTask()">
-        <button class="btn-add" onclick="addTask()" data-i18n="task_add">+ Añadir</button>
-      </div>
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
-        <button onclick="openDailyPlan()"
-          style="background:none;border:1px solid rgba(255,255,255,.15);color:var(--muted);border-radius:8px;padding:5px 11px;font-size:12px;cursor:pointer;transition:all .2s;white-space:nowrap"
-          onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'"
-          onmouseout="this.style.borderColor='rgba(255,255,255,.15)';this.style.color='var(--muted)'">📋 Plan del día</button>
-        <div style="display:flex;align-items:center;gap:8px">
-        <span style="font-size:11px;color:var(--muted)">Ordenar:</span>
-        <select id="task-sort-sel" onchange="setSortMode(this.value)"
-          style="background:var(--glass);border:1px solid var(--glass-b);color:var(--muted);border-radius:6px;padding:3px 8px;font-size:11px;cursor:pointer;font-family:inherit">
-          <option value="manual">Manual</option>
-          <option value="name">Nombre</option>
-          <option value="label">Etiqueta</option>
-          <option value="estimate">Estimación</option>
-          <option value="pomodoros">Pomodoros</option>
-        </select>
+      <!-- Theme picker — compact button that opens a grid -->
+      <div class="theme-picker-wrap" id="theme-picker-wrap">
+        <button
+          class="theme-pill"
+          id="theme-pill"
+          onclick="toggleThemePicker()"
+          title="Cambiar tema"
+        >
+          <span id="theme-pill-emoji">🌊</span>
+          <span id="theme-pill-name">Mar</span>
+          <span class="theme-pill-arrow">▾</span>
+        </button>
+        <div class="theme-picker-grid" id="theme-picker-grid">
+          <button class="tpick active" id="tbtn-ocean" onclick="pickTheme('ocean')" title="Mar">
+            🌊<span>Mar</span>
+          </button>
+          <button class="tpick" id="tbtn-meadow" onclick="pickTheme('meadow')" title="Prado">
+            🌿<span>Prado</span>
+          </button>
+          <button class="tpick" id="tbtn-mountain" onclick="pickTheme('mountain')" title="Montaña">
+            🏔️<span>Montaña</span>
+          </button>
+          <button class="tpick" id="tbtn-forest" onclick="pickTheme('forest')" title="Bosque">
+            🌲<span>Bosque</span>
+          </button>
+          <button class="tpick" id="tbtn-desert" onclick="pickTheme('desert')" title="Desierto">
+            🏜️<span>Desierto</span>
+          </button>
+          <button class="tpick" id="tbtn-city" onclick="pickTheme('city')" title="Ciudad">
+            🌃<span>Ciudad</span>
+          </button>
+          <button class="tpick" id="tbtn-arctic" onclick="pickTheme('arctic')" title="Ártico">
+            ❄️<span>Ártico</span>
+          </button>
+          <button class="tpick" id="tbtn-space" onclick="pickTheme('space')" title="Espacio">
+            🚀<span>Espacio</span>
+          </button>
+          <button class="tpick" id="tbtn-deep" onclick="pickTheme('deep')" title="Abisal">
+            🌑<span>Abisal</span>
+          </button>
+          <button class="tpick" id="tbtn-volcano" onclick="pickTheme('volcano')" title="Volcán">
+            🌋<span>Volcán</span>
+          </button>
+          <button class="tpick" id="tbtn-rain" onclick="pickTheme('rain')" title="Lluvia">
+            🌧️<span>Lluvia</span>
+          </button>
+          <button class="tpick" id="tbtn-japan" onclick="pickTheme('japan')" title="Japón">
+            🏯<span>Japón</span>
+          </button>
+          <button class="tpick" id="tbtn-swamp" onclick="pickTheme('swamp')" title="Ciénaga">
+            🌿<span>Ciénaga</span>
+          </button>
+          <button class="tpick" id="tbtn-cave" onclick="pickTheme('cave')" title="Cueva">
+            🐉<span>Cueva</span>
+          </button>
+          <button
+            class="tpick"
+            id="tbtn-underarctic"
+            onclick="pickTheme('underarctic')"
+            title="Ártico sub."
+          >
+            🐋<span>Ártico sub.</span>
+          </button>
+          <button class="tpick" id="tbtn-savanna" onclick="pickTheme('savanna')" title="Sabana">
+            🌅<span>Sabana</span>
+          </button>
+          <button class="tpick" id="tbtn-alps" onclick="pickTheme('alps')" title="Alpes">
+            🏔<span>Alpes</span>
+          </button>
+          <button class="tpick" id="tbtn-festival" onclick="pickTheme('festival')" title="Festival">
+            🎆<span>Festival</span>
+          </button>
+          <button class="tpick" id="tbtn-jungle" onclick="pickTheme('jungle')" title="Selva">
+            🌺<span>Selva</span>
+          </button>
+          <button class="tpick" id="tbtn-mars" onclick="pickTheme('mars')" title="Marte">
+            🔭<span>Marte</span>
+          </button>
+          <button class="tpick" id="tbtn-sakura" onclick="pickTheme('sakura')" title="Sakura">
+            🌸<span>Sakura</span>
+          </button>
+          <button class="tpick" id="tbtn-sunset" onclick="pickTheme('sunset')" title="Atardecer">
+            🌇<span>Atardecer</span>
+          </button>
+          <button class="tpick" id="tbtn-lofi" onclick="pickTheme('lofi')" title="Lofi">
+            📻<span>Lofi</span>
+          </button>
+          <button class="tpick" id="tbtn-highway" onclick="pickTheme('highway')" title="Autopista">
+            🛣️<span>Autopista</span>
+          </button>
         </div>
       </div>
-      <div class="task-meta-row">
-        <select class="task-meta-sel" id="task-label-sel">
-          <option value="">Sin etiqueta</option>
-        </select>
-        <div class="task-est-wrap">
-          <input class="task-est-inp" id="task-est-inp" type="number" min="0" max="20" placeholder="0" aria-label="Pomodoros estimados">
-          <span class="task-est-lbl" data-i18n="est_label">🍅 estimados</span>
-        </div>
-      </div>
-      <div class="tasks-list" id="tasks-list">
-        <div class="empty-msg">Cargando…</div>
-      </div>
-      <div id="clear-done-row" style="display:none;text-align:right;margin-top:6px">
-        <button class="btn-clear-done" onclick="clearDoneTasks()">Limpiar completadas ✓</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- STATS TAB -->
-  <div id="tab-stats" class="tab-panel" role="tabpanel" aria-labelledby="tabnav-stats" tabindex="0">
-    <div class="stats-grid">
-      <div class="stat-card"><div class="stat-icon">🍅</div><div class="sv" id="stat-total">0</div><div class="sl" data-i18n="stat_total">Pomodoros totales</div></div>
-      <div class="stat-card"><div class="stat-icon">📅</div><div class="sv" id="stat-today">0</div><div class="sl" data-i18n="stat_today">Hoy</div></div>
-      <div class="stat-card"><div class="stat-icon">🔥</div><div class="sv" id="stat-streak">0</div><div class="sl" data-i18n="stat_streak">Racha (días)</div></div>
-      <div class="stat-card"><div class="stat-icon">⏱️</div><div class="sv" id="stat-hours">0h</div><div class="sl" data-i18n="stat_hours">Tiempo enfocado</div></div>
-      <div class="stat-card"><div class="stat-icon">🏆</div><div class="sv" id="stat-best-streak">0</div><div class="sl">Mejor racha</div></div>
-      <div class="stat-card"><div class="stat-icon">⭐</div><div class="sv" id="stat-best-day">0</div><div class="sl">Récord diario</div></div>
-    </div>
-    <div class="chart-wrap" id="forest-wrap">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
-        <div class="section-title" style="margin-bottom:0">🌲 Mi Bosque <span id="forest-season-badge" style="font-size:11px;font-weight:400;opacity:0.6"></span></div>
-        <button onclick="exportForestImage()" title="Exportar bosque como imagen" aria-label="Exportar bosque como imagen"
-          style="background:none;border:1px solid rgba(255,255,255,.15);color:var(--muted);border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;transition:all .2s"
-          onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'"
-          onmouseout="this.style.borderColor='rgba(255,255,255,.15)';this.style.color='var(--muted)'">📷</button>
-      </div>
-      <div id="forest-container">
-        <div class="empty-msg" style="font-size:12px;padding:16px">Cargando bosque…</div>
+      <div style="display: flex; align-items: center; gap: 6px">
+        <button
+          id="btn-fullscreen"
+          onclick="toggleFullscreen()"
+          title="Pantalla completa"
+          aria-label="Pantalla completa"
+          style="
+            background: none;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: var(--muted);
+            border-radius: 8px;
+            padding: 5px 9px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+          "
+        >
+          ⛶
+        </button>
+        <a
+          href="/"
+          style="
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 12px;
+            padding: 5px 10px;
+            border-radius: 8px;
+            transition: color 0.2s;
+          "
+          onmouseover="this.style.color = 'var(--text)'"
+          onmouseout="this.style.color = 'var(--muted)'"
+          >← Inicio</a
+        >
+        <button class="btn-logout" onclick="doLogout()" aria-label="Cerrar sesión">Salir</button>
       </div>
     </div>
 
-    <div class="card" style="padding:16px" id="insights-section">
-      <div class="section-title" style="margin-bottom:12px">✨ Insights de productividad</div>
-      <div class="insights-grid" id="insights-grid">
-        <div class="empty-msg" style="font-size:12px">Cargando…</div>
+    <!-- GOAL ACHIEVED CELEBRATION -->
+    <div id="goal-achieved">
+      <div class="goal-achieved-inner">
+        <div class="goal-achieved-emoji">🎉</div>
+        <div class="goal-achieved-title">¡Objetivo conseguido!</div>
+        <div class="goal-achieved-sub">Has completado tu meta de hoy. Descansa bien.</div>
       </div>
     </div>
 
-    <div class="chart-wrap">
-      <div class="section-title">Últimos 7 días</div>
-      <div class="chart-bars" id="week-chart"></div>
-    </div>
-    <div class="heatmap-wrap">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:11px">
-        <div class="section-title" style="margin-bottom:0">Actividad — últimas 12 semanas</div>
-        <div class="heatmap-legend">
-          <span>Menos</span>
-          <div class="hday"></div>
-          <div class="hday l1"></div>
-          <div class="hday l2"></div>
-          <div class="hday l3"></div>
-          <div class="hday l4"></div>
-          <span>Más</span>
-        </div>
+    <!-- APP -->
+    <div class="app" id="app-main">
+      <div class="header">
+        <h1 id="app-title">FocusSea</h1>
+        <p id="app-subtitle">Sumérgete en la concentración</p>
       </div>
-      <div class="heatmap" id="heatmap"></div>
-    </div>
-    <div class="chart-wrap">
-      <div class="section-title">Productividad por hora del día</div>
-      <div class="chart-bars" id="hour-chart" style="gap:2px"></div>
-    </div>
 
-    <div class="wr-trigger-card">
-      <div>
-        <div style="font-size:14px;font-weight:500">📊 Resumen semanal</div>
-        <div style="font-size:11px;color:var(--muted);margin-top:2px">Análisis detallado de tu semana</div>
-      </div>
-      <button onclick="openWeeklyReview()" class="btn-weekly-review">Ver resumen →</button>
-    </div>
-
-    <div class="card" style="padding:16px" id="weekly-challenge">
-      <!-- filled by JS -->
-    </div>
-
-    <div class="card" style="padding:16px">
-      <div class="section-title" style="margin-bottom:12px">Por etiqueta</div>
-      <div id="label-stats">
-        <div class="empty-msg" style="font-size:12px">Cargando…</div>
-      </div>
-    </div>
-
-    <div class="card" style="padding:16px" id="achievements-section">
-      <div class="section-title" style="margin-bottom:12px">Logros</div>
-      <div class="achievements-grid" id="achievements-grid">
-        <div class="empty-msg" style="font-size:12px;grid-column:1/-1">Completa pomodoros para desbloquear logros</div>
-      </div>
-    </div>
-
-    <div class="card" style="padding:16px">
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:11px">
-        <div class="section-title" style="margin-bottom:0;flex:1">Historial reciente</div>
-        <input id="history-filter" class="task-inp" type="text" placeholder="Filtrar por tarea…" aria-label="Filtrar historial por tarea" data-i18n="filter_ph"
-          style="width:140px;padding:6px 10px;font-size:12px"
-          oninput="filterHistory(this.value)">
-        <button onclick="exportCSV()" style="background:none;border:1px solid rgba(255,255,255,.15);color:var(--muted);border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;transition:all .2s;white-space:nowrap" onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='rgba(255,255,255,.15)';this.style.color='var(--muted)'" data-i18n="btn_csv">⬇ CSV</button>
-        <button onclick="exportJSON()" title="Backup completo (sesiones + tareas)" style="background:none;border:1px solid rgba(255,255,255,.15);color:var(--muted);border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;transition:all .2s;white-space:nowrap" onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='rgba(255,255,255,.15)';this.style.color='var(--muted)'">⬇ JSON</button>
-      </div>
-      <div style="display:flex;gap:5px;margin-bottom:10px">
-        <button class="hist-range-btn active" data-range="all"   onclick="setHistoryRange('all')">Todo</button>
-        <button class="hist-range-btn"        data-range="month" onclick="setHistoryRange('month')">Mes</button>
-        <button class="hist-range-btn"        data-range="week"  onclick="setHistoryRange('week')">Semana</button>
-        <button class="hist-range-btn"        data-range="today" onclick="setHistoryRange('today')">Hoy</button>
-      </div>
-      <div class="history-list" id="history-list">
-        <div class="empty-msg">Sin sesiones aún</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SETTINGS TAB -->
-  <div id="tab-settings" class="tab-panel" role="tabpanel" aria-labelledby="tabnav-settings" tabindex="0">
-    <div class="card">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:15px;gap:12px">
-        <div style="font-size:12px;color:var(--muted);font-style:italic">Los cambios se auto-guardan. Usa el botón si ves el indicador en rojo.</div>
-        <button id="btn-save-settings" onclick="saveSettingsNow()"
-          style="flex-shrink:0;background:none;border:1px solid rgba(255,255,255,.18);color:var(--muted);border-radius:8px;padding:6px 14px;font-size:12px;cursor:pointer;transition:all .2s;font-family:inherit;white-space:nowrap"
-          onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'"
-          onmouseout="this.style.borderColor='rgba(255,255,255,.18)';this.style.color='var(--muted)'">
-          Guardar ajustes
+      <div class="tabs" role="tablist" aria-label="Secciones">
+        <button
+          class="tab-btn active"
+          role="tab"
+          aria-selected="true"
+          aria-controls="tab-timer"
+          id="tabnav-timer"
+          data-tab="timer"
+          onclick="switchTab('timer', event)"
+          data-i18n="tab_timer"
+        >
+          Timer
+        </button>
+        <button
+          class="tab-btn"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tab-tasks"
+          id="tabnav-tasks"
+          data-tab="tasks"
+          onclick="switchTab('tasks', event)"
+          data-i18n="tab_tasks"
+        >
+          Tareas
+        </button>
+        <button
+          class="tab-btn"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tab-stats"
+          id="tabnav-stats"
+          data-tab="stats"
+          onclick="switchTab('stats', event)"
+          data-i18n="tab_stats"
+        >
+          Stats
+        </button>
+        <button
+          class="tab-btn"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tab-settings"
+          id="tabnav-settings"
+          data-tab="settings"
+          onclick="switchTab('settings', event)"
+          data-i18n="tab_settings"
+        >
+          Ajustes
+        </button>
+        <button
+          class="tab-btn"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tab-notes"
+          id="tabnav-notes"
+          data-tab="notes"
+          onclick="switchTab('notes', event)"
+          data-i18n="tab_notes"
+        >
+          Notas
         </button>
       </div>
 
-      <div class="settings-section-title" style="margin-top:0;padding-top:0;border-top:none">Presets rápidos</div>
-      <div class="preset-grid" style="margin-bottom:14px">
-        <button class="preset-btn active" id="preset-standard"  onclick="applyPreset('standard')">⏱ Estándar<span>25/5</span></button>
-        <button class="preset-btn"        id="preset-deep"      onclick="applyPreset('deep')">🧠 Profundo<span>50/10</span></button>
-        <button class="preset-btn"        id="preset-sprint"    onclick="applyPreset('sprint')">⚡ Sprint<span>15/3</span></button>
-        <button class="preset-btn"        id="preset-ultralong" onclick="applyPreset('ultralong')">🏔 Ultra<span>90/15</span></button>
-      </div>
-
-      <div class="settings-grid">
-        <div class="sblock"><div class="slabel" data-i18n="settings_focus">Sesión de enfoque</div>
-          <div class="sctrl"><button class="badj" onclick="adjSetting('focus',-5)">−</button><div class="sval" id="sv-focus">25</div><button class="badj" onclick="adjSetting('focus',5)">+</button><span style="font-size:12px;color:var(--muted)">min</span></div></div>
-        <div class="sblock"><div class="slabel" data-i18n="settings_short">Pausa corta</div>
-          <div class="sctrl"><button class="badj" onclick="adjSetting('short',-1)">−</button><div class="sval" id="sv-short">5</div><button class="badj" onclick="adjSetting('short',1)">+</button><span style="font-size:12px;color:var(--muted)">min</span></div></div>
-        <div class="sblock"><div class="slabel" data-i18n="settings_long">Pausa larga</div>
-          <div class="sctrl"><button class="badj" onclick="adjSetting('long',-5)">−</button><div class="sval" id="sv-long">15</div><button class="badj" onclick="adjSetting('long',5)">+</button><span style="font-size:12px;color:var(--muted)">min</span></div></div>
-        <div class="sblock"><div class="slabel" data-i18n="settings_sessions_label">Sesiones por ciclo</div>
-          <div class="sctrl"><button class="badj" onclick="adjSetting('sessions',-1)">−</button><div class="sval" id="sv-sessions">4</div><button class="badj" onclick="adjSetting('sessions',1)">+</button><span style="font-size:12px;color:var(--muted)">rondas</span></div></div>
-      </div>
-
-      <div class="stoggle-row" onclick="toggleSound()">
-        <div><div style="font-size:14px" data-i18n="settings_sound">Notificación al terminar</div><div style="font-size:12px;color:var(--muted);margin-top:2px">Tono suave al cambiar de modo</div></div>
-        <div class="sw on" id="sw-sound"></div>
-      </div>
-      <div id="sound-style-wrap" style="margin-bottom:10px">
-        <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin-bottom:7px">Estilo de sonido</div>
-        <div class="sound-style-grid">
-          <button class="sound-style-btn" onclick="setSoundStyle('bells')"  id="ss-bells">🔔 Campanas</button>
-          <button class="sound-style-btn" onclick="setSoundStyle('bowl')"   id="ss-bowl">🎵 Cuenco</button>
-          <button class="sound-style-btn" onclick="setSoundStyle('gong')"   id="ss-gong">🔊 Gong</button>
-          <button class="sound-style-btn" onclick="setSoundStyle('ding')"   id="ss-ding">✨ Ding</button>
-          <button class="sound-style-btn" onclick="setSoundStyle('theme')"  id="ss-theme">🎨 Por tema</button>
-        </div>
-        <select id="sound-style-sel" style="display:none"></select>
-      </div>
-
-      <div class="stoggle-row" onclick="toggleTypingSounds()" style="margin-bottom:12px">
-        <div><div style="font-size:14px">Sonido de teclado</div><div style="font-size:12px;color:var(--muted);margin-top:2px">Clicks suaves al escribir durante el foco</div></div>
-        <div class="sw" id="sw-typing"></div>
-      </div>
-
-      <div class="settings-section-title">Etiquetas</div>
-      <div style="font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.5">Personaliza el color de cada etiqueta o añade las tuyas.</div>
-      <div id="label-manager"></div>
-
-      <div class="settings-section-title">Objetivo diario</div>
-      <div class="sblock" style="margin-bottom:13px">
-        <div class="slabel">Pomodoros por día</div>
-        <div class="sctrl"><button class="badj" onclick="adjSetting('dailyGoal',-1)">−</button><div class="sval" id="sv-daily-goal">8</div><button class="badj" onclick="adjSetting('dailyGoal',1)">+</button><span style="font-size:12px;color:var(--muted)">🍅</span></div>
-      </div>
-
-      <div class="settings-section-title" data-i18n="settings_ambient">Música ambiental</div>
-      <div class="stoggle-row" onclick="toggleAmbient()">
-        <div><div style="font-size:14px">Sonidos de naturaleza</div><div style="font-size:12px;color:var(--muted);margin-top:2px">Generados según el tema activo</div></div>
-        <div class="sw" id="sw-ambient"></div>
-      </div>
-      <div id="ambient-vol-wrap" class="ambient-controls" style="display:none">
-        <span class="ambient-icon">🔈</span>
-        <input class="ambient-vol-slider" id="ambient-vol-slider" type="range" min="0" max="1" step="0.05" value="0.4" aria-label="Volumen del sonido ambiental" oninput="setAmbientVolume(this.value)">
-        <span class="ambient-icon">🔊</span>
-      </div>
-      <div id="ambient-mix-container"></div>
-
-      <div class="settings-section-title">Video de fondo (YouTube)</div>
-      <div style="font-size:12px;color:var(--muted);margin-bottom:9px;line-height:1.5">Reproduce un video o lista de reproducción mientras trabajas.</div>
-      <div style="display:flex;gap:8px;margin-bottom:14px">
-        <input id="yt-url-inp" class="task-inp" type="url" placeholder="youtube.com/watch?v=…" aria-label="URL del video de YouTube"
-          style="flex:1;font-size:12px;padding:7px 10px"
-          onkeydown="if(event.key==='Enter') openYt()">
-        <button onclick="openYt()"
-          style="flex-shrink:0;background:var(--accent);color:#071020;border:none;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;transition:opacity .2s"
-          onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">▶ Abrir</button>
-      </div>
-
-      <div class="settings-section-title">Concentración</div>
-      <div class="stoggle-row" onclick="toggleAutoBreak()" style="margin-bottom:10px">
-        <div><div style="font-size:14px" data-i18n="settings_autobreak">Auto-iniciar pausa</div><div style="font-size:12px;color:var(--muted);margin-top:2px">La pausa arranca sola al terminar una sesión</div></div>
-        <div class="sw" id="sw-autobreak"></div>
-      </div>
-      <div class="stoggle-row" onclick="toggleAutoPause()" style="margin-bottom:10px">
-        <div><div style="font-size:14px">Auto-pausar al cambiar de pestaña</div><div style="font-size:12px;color:var(--muted);margin-top:2px">El timer se pausa al ocultar esta ventana</div></div>
-        <div class="sw" id="sw-autopause"></div>
-      </div>
-      <div class="stoggle-row" onclick="toggleAutoTheme()" style="margin-bottom:10px">
-        <div><div style="font-size:14px" data-i18n="settings_autotheme">Tema automático por hora</div><div style="font-size:12px;color:var(--muted);margin-top:2px">El tema cambia según el momento del día</div></div>
-        <div class="sw" id="sw-autotheme"></div>
-      </div>
-      <div class="stoggle-row" onclick="toggleAutoAmbient()" style="margin-bottom:10px">
-        <div><div style="font-size:14px">Ambiente sonoro automático</div><div style="font-size:12px;color:var(--muted);margin-top:2px">La escena de audio cambia con la hora del día</div></div>
-        <div class="sw" id="sw-autoambient"></div>
-      </div>
-      <div class="stoggle-row" onclick="toggleDeepFocus()" style="margin-bottom:14px">
-        <div><div style="font-size:14px" data-i18n="settings_deepfocus">Modo foco profundo</div><div style="font-size:12px;color:var(--muted);margin-top:2px">Atenúa todo salvo el temporizador al iniciar</div></div>
-        <div class="sw" id="sw-deepfocus"></div>
-      </div>
-
-      <div class="scene-info" id="scene-info">
-        <b>🌊 Mar</b> — Peces de colores, medusas flotantes, algas y burbujas.
-      </div>
-
-      <!-- Notifications -->
-      <div class="stoggle-row" onclick="toggleNotifications()" style="margin-bottom:10px">
-        <div>
-          <div style="font-size:14px" data-i18n="settings_notifications">Notificaciones del sistema</div>
-          <div style="font-size:12px;color:var(--muted);margin-top:2px" data-i18n="settings_notifications_sub">Aviso cuando cambia el modo</div>
-        </div>
-        <div class="sw" id="sw-notifications"></div>
-      </div>
-
-      <!-- Language -->
-      <div class="settings-section-title">Idioma</div>
-      <div class="lang-grid" id="lang-grid">
-        <button class="lang-btn active" data-lang="es" onclick="switchLang('es')">🇪🇸 ES</button>
-        <button class="lang-btn"        data-lang="en" onclick="switchLang('en')">🇬🇧 EN</button>
-        <button class="lang-btn"        data-lang="fr" onclick="switchLang('fr')">🇫🇷 FR</button>
-        <button class="lang-btn"        data-lang="de" onclick="switchLang('de')">🇩🇪 DE</button>
-        <button class="lang-btn"        data-lang="pt" onclick="switchLang('pt')">🇧🇷 PT</button>
-      </div>
-
-      <div class="settings-section-title">Atajos de teclado</div>
-      <div class="shortcuts-list">
-        <div class="shortcut-row">
-          <span class="shortcut-name">Iniciar / Pausar</span>
-          <kbd class="shortcut-key" id="key-timer" onclick="startKeyCapture('timer')" title="Clic para reasignar">Espacio</kbd>
-        </div>
-        <div class="shortcut-row">
-          <span class="shortcut-name">Reiniciar timer</span>
-          <kbd class="shortcut-key" id="key-reset" onclick="startKeyCapture('reset')" title="Clic para reasignar">R</kbd>
-        </div>
-        <div class="shortcut-row">
-          <span class="shortcut-name">Saltar sesión</span>
-          <kbd class="shortcut-key" id="key-skip" onclick="startKeyCapture('skip')" title="Clic para reasignar">S</kbd>
-        </div>
-        <div class="shortcut-row">
-          <span class="shortcut-name" style="color:var(--muted)">Cambiar pestaña</span>
-          <kbd class="shortcut-key" style="cursor:default;pointer-events:none;opacity:.7">Ctrl+1–5</kbd>
-        </div>
-        <div class="shortcut-row">
-          <span class="shortcut-name" style="color:var(--muted)">Paleta de comandos</span>
-          <kbd class="shortcut-key" style="cursor:default;pointer-events:none;opacity:.7">Ctrl+K</kbd>
+      <!-- TIMER TAB -->
+      <div
+        id="tab-timer"
+        class="tab-panel active"
+        role="tabpanel"
+        aria-labelledby="tabnav-timer"
+        tabindex="0"
+      >
+        <div class="card">
+          <div class="cur-task-badge">
+            <div class="dot-pulse"></div>
+            <span id="cur-task-txt">Sin tarea seleccionada</span>
+          </div>
+          <div class="break-banner" id="break-banner"></div>
+          <div class="timer-hud">
+            <div class="thud-cell">
+              <div class="thud-lbl">Objetivo</div>
+              <div id="goal-ring"></div>
+            </div>
+            <div class="thud-sep" id="thud-sep" style="display: none"></div>
+            <div
+              class="thud-cell"
+              id="streak-mini"
+              style="display: none"
+              title="Días consecutivos con al menos 1 pomodoro"
+            >
+              <div class="thud-lbl">Racha</div>
+              <div class="thud-streak-num">
+                <span id="streak-mini-val">0</span><span class="thud-fire">🔥</span>
+              </div>
+              <div class="thud-streak-sub">días</div>
+            </div>
+          </div>
+          <div class="mode-lbl" id="mode-lbl" aria-live="polite" aria-atomic="true">
+            Sesión de enfoque
+          </div>
+          <div class="mode-subtitle" id="mode-subtitle"></div>
+          <div class="timer-display" id="timer-disp">25:00</div>
+          <div class="pbar-wrap"><div class="pbar" id="pbar" style="width: 100%"></div></div>
+          <div
+            style="
+              text-align: center;
+              margin-bottom: 8px;
+              font-size: 11px;
+              color: var(--muted);
+              opacity: 0.6;
+            "
+          >
+            <kbd
+              style="
+                background: rgba(255, 255, 255, 0.07);
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                border-radius: 4px;
+                padding: 1px 6px;
+                font-size: 10px;
+              "
+              >Espacio</kbd
+            >
+            iniciar &nbsp;·&nbsp;
+            <kbd
+              style="
+                background: rgba(255, 255, 255, 0.07);
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                border-radius: 4px;
+                padding: 1px 6px;
+                font-size: 10px;
+              "
+              >R</kbd
+            >
+            reiniciar &nbsp;·&nbsp;
+            <kbd
+              style="
+                background: rgba(255, 255, 255, 0.07);
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                border-radius: 4px;
+                padding: 1px 6px;
+                font-size: 10px;
+              "
+              >S</kbd
+            >
+            saltar
+          </div>
+          <div class="timer-controls">
+            <button
+              class="btn-icon"
+              onclick="resetTimer()"
+              title="Reiniciar"
+              aria-label="Reiniciar timer"
+            >
+              ↺
+            </button>
+            <button class="btn-primary" id="start-btn" onclick="toggleTimer()">Iniciar</button>
+            <button
+              class="btn-icon"
+              onclick="skipSession()"
+              title="Saltar"
+              aria-label="Saltar sesión"
+            >
+              →
+            </button>
+          </div>
+          <div class="session-dots" id="sdots"></div>
+          <div id="distract-row" style="text-align: center; margin-top: 10px; display: none">
+            <button
+              class="btn-distract"
+              onclick="logDistraction()"
+              aria-label="Registrar distracción"
+            >
+              ↗ Me distraje <span id="distract-count" aria-live="polite"></span>
+            </button>
+          </div>
         </div>
       </div>
-      <div style="font-size:11px;color:var(--muted);margin:-8px 0 14px">Haz clic en una tecla para reasignarla · Los atajos fijos no se pueden cambiar</div>
 
-      <div class="settings-section-title" data-i18n="settings_security">Seguridad</div>
-      <div id="cp-msg" class="cp-msg" style="display:none"></div>
-      <div class="auth-field">
-        <label>Contraseña actual</label>
-        <input class="auth-inp" id="cp-old" type="password" placeholder="tu contraseña actual" autocomplete="current-password">
+      <!-- TASKS TAB -->
+      <div
+        id="tab-tasks"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tabnav-tasks"
+        tabindex="0"
+      >
+        <div class="card">
+          <div style="margin-bottom: 11px; font-size: 13px; color: var(--muted)">
+            Haz clic en <b style="color: var(--accent); font-weight: 500">Enfocar</b> para activar
+            una tarea.
+          </div>
+          <div class="task-input-row">
+            <input
+              class="task-inp"
+              id="task-inp"
+              type="text"
+              placeholder="¿Qué vas a hacer hoy?"
+              aria-label="Nueva tarea"
+              data-i18n="task_placeholder"
+              maxlength="60"
+              onkeydown="if (event.key === 'Enter') addTask();"
+            />
+            <button class="btn-add" onclick="addTask()" data-i18n="task_add">+ Añadir</button>
+          </div>
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              gap: 8px;
+              margin-bottom: 8px;
+            "
+          >
+            <button
+              onclick="openDailyPlan()"
+              style="
+                background: none;
+                border: 1px solid rgba(255, 255, 255, 0.15);
+                color: var(--muted);
+                border-radius: 8px;
+                padding: 5px 11px;
+                font-size: 12px;
+                cursor: pointer;
+                transition: all 0.2s;
+                white-space: nowrap;
+              "
+              onmouseover="
+                this.style.borderColor = 'var(--accent)';
+                this.style.color = 'var(--accent)';
+              "
+              onmouseout="
+                this.style.borderColor = 'rgba(255,255,255,.15)';
+                this.style.color = 'var(--muted)';
+              "
+            >
+              📋 Plan del día
+            </button>
+            <div style="display: flex; align-items: center; gap: 8px">
+              <span style="font-size: 11px; color: var(--muted)">Ordenar:</span>
+              <select
+                id="task-sort-sel"
+                onchange="setSortMode(this.value)"
+                style="
+                  background: var(--glass);
+                  border: 1px solid var(--glass-b);
+                  color: var(--muted);
+                  border-radius: 6px;
+                  padding: 3px 8px;
+                  font-size: 11px;
+                  cursor: pointer;
+                  font-family: inherit;
+                "
+              >
+                <option value="manual">Manual</option>
+                <option value="name">Nombre</option>
+                <option value="label">Etiqueta</option>
+                <option value="estimate">Estimación</option>
+                <option value="pomodoros">Pomodoros</option>
+              </select>
+            </div>
+          </div>
+          <div class="task-meta-row">
+            <select class="task-meta-sel" id="task-label-sel">
+              <option value="">Sin etiqueta</option>
+            </select>
+            <div class="task-est-wrap">
+              <input
+                class="task-est-inp"
+                id="task-est-inp"
+                type="number"
+                min="0"
+                max="20"
+                placeholder="0"
+                aria-label="Pomodoros estimados"
+              />
+              <span class="task-est-lbl" data-i18n="est_label">🍅 estimados</span>
+            </div>
+          </div>
+          <div class="tasks-list" id="tasks-list">
+            <div class="empty-msg">Cargando…</div>
+          </div>
+          <div id="clear-done-row" style="display: none; text-align: right; margin-top: 6px">
+            <button class="btn-clear-done" onclick="clearDoneTasks()">Limpiar completadas ✓</button>
+          </div>
+        </div>
       </div>
-      <div class="auth-field">
-        <label>Nueva contraseña</label>
-        <input class="auth-inp" id="cp-new" type="password" placeholder="mínimo 6 caracteres" autocomplete="new-password">
+
+      <!-- STATS TAB -->
+      <div
+        id="tab-stats"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tabnav-stats"
+        tabindex="0"
+      >
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">🍅</div>
+            <div class="sv" id="stat-total">0</div>
+            <div class="sl" data-i18n="stat_total">Pomodoros totales</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <div class="sv" id="stat-today">0</div>
+            <div class="sl" data-i18n="stat_today">Hoy</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🔥</div>
+            <div class="sv" id="stat-streak">0</div>
+            <div class="sl" data-i18n="stat_streak">Racha (días)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">⏱️</div>
+            <div class="sv" id="stat-hours">0h</div>
+            <div class="sl" data-i18n="stat_hours">Tiempo enfocado</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🏆</div>
+            <div class="sv" id="stat-best-streak">0</div>
+            <div class="sl">Mejor racha</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">⭐</div>
+            <div class="sv" id="stat-best-day">0</div>
+            <div class="sl">Récord diario</div>
+          </div>
+        </div>
+        <div class="chart-wrap" id="forest-wrap">
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              margin-bottom: 14px;
+            "
+          >
+            <div class="section-title" style="margin-bottom: 0">
+              🌲 Mi Bosque
+              <span
+                id="forest-season-badge"
+                style="font-size: 11px; font-weight: 400; opacity: 0.6"
+              ></span>
+            </div>
+            <button
+              onclick="exportForestImage()"
+              title="Exportar bosque como imagen"
+              aria-label="Exportar bosque como imagen"
+              style="
+                background: none;
+                border: 1px solid rgba(255, 255, 255, 0.15);
+                color: var(--muted);
+                border-radius: 8px;
+                padding: 5px 10px;
+                font-size: 12px;
+                cursor: pointer;
+                transition: all 0.2s;
+              "
+              onmouseover="
+                this.style.borderColor = 'var(--accent)';
+                this.style.color = 'var(--accent)';
+              "
+              onmouseout="
+                this.style.borderColor = 'rgba(255,255,255,.15)';
+                this.style.color = 'var(--muted)';
+              "
+            >
+              📷
+            </button>
+          </div>
+          <div id="forest-container">
+            <div class="empty-msg" style="font-size: 12px; padding: 16px">Cargando bosque…</div>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 16px" id="insights-section">
+          <div class="section-title" style="margin-bottom: 12px">✨ Insights de productividad</div>
+          <div class="insights-grid" id="insights-grid">
+            <div class="empty-msg" style="font-size: 12px">Cargando…</div>
+          </div>
+        </div>
+
+        <div class="chart-wrap">
+          <div class="section-title">Últimos 7 días</div>
+          <div class="chart-bars" id="week-chart"></div>
+        </div>
+        <div class="heatmap-wrap">
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              margin-bottom: 11px;
+            "
+          >
+            <div class="section-title" style="margin-bottom: 0">Actividad — últimas 12 semanas</div>
+            <div class="heatmap-legend">
+              <span>Menos</span>
+              <div class="hday"></div>
+              <div class="hday l1"></div>
+              <div class="hday l2"></div>
+              <div class="hday l3"></div>
+              <div class="hday l4"></div>
+              <span>Más</span>
+            </div>
+          </div>
+          <div class="heatmap" id="heatmap"></div>
+        </div>
+        <div class="chart-wrap">
+          <div class="section-title">Productividad por hora del día</div>
+          <div class="chart-bars" id="hour-chart" style="gap: 2px"></div>
+        </div>
+
+        <div class="wr-trigger-card">
+          <div>
+            <div style="font-size: 14px; font-weight: 500">📊 Resumen semanal</div>
+            <div style="font-size: 11px; color: var(--muted); margin-top: 2px">
+              Análisis detallado de tu semana
+            </div>
+          </div>
+          <button onclick="openWeeklyReview()" class="btn-weekly-review">Ver resumen →</button>
+        </div>
+
+        <div class="card" style="padding: 16px" id="weekly-challenge">
+          <!-- filled by JS -->
+        </div>
+
+        <div class="card" style="padding: 16px">
+          <div class="section-title" style="margin-bottom: 12px">Por etiqueta</div>
+          <div id="label-stats">
+            <div class="empty-msg" style="font-size: 12px">Cargando…</div>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 16px" id="achievements-section">
+          <div class="section-title" style="margin-bottom: 12px">Logros</div>
+          <div class="achievements-grid" id="achievements-grid">
+            <div class="empty-msg" style="font-size: 12px; grid-column: 1/-1">
+              Completa pomodoros para desbloquear logros
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 16px">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 11px">
+            <div class="section-title" style="margin-bottom: 0; flex: 1">Historial reciente</div>
+            <input
+              id="history-filter"
+              class="task-inp"
+              type="text"
+              placeholder="Filtrar por tarea…"
+              aria-label="Filtrar historial por tarea"
+              data-i18n="filter_ph"
+              style="width: 140px; padding: 6px 10px; font-size: 12px"
+              oninput="filterHistory(this.value)"
+            />
+            <button
+              onclick="exportCSV()"
+              style="
+                background: none;
+                border: 1px solid rgba(255, 255, 255, 0.15);
+                color: var(--muted);
+                border-radius: 8px;
+                padding: 5px 10px;
+                font-size: 12px;
+                cursor: pointer;
+                transition: all 0.2s;
+                white-space: nowrap;
+              "
+              onmouseover="
+                this.style.borderColor = 'var(--accent)';
+                this.style.color = 'var(--accent)';
+              "
+              onmouseout="
+                this.style.borderColor = 'rgba(255,255,255,.15)';
+                this.style.color = 'var(--muted)';
+              "
+              data-i18n="btn_csv"
+            >
+              ⬇ CSV
+            </button>
+            <button
+              onclick="exportJSON()"
+              title="Backup completo (sesiones + tareas)"
+              style="
+                background: none;
+                border: 1px solid rgba(255, 255, 255, 0.15);
+                color: var(--muted);
+                border-radius: 8px;
+                padding: 5px 10px;
+                font-size: 12px;
+                cursor: pointer;
+                transition: all 0.2s;
+                white-space: nowrap;
+              "
+              onmouseover="
+                this.style.borderColor = 'var(--accent)';
+                this.style.color = 'var(--accent)';
+              "
+              onmouseout="
+                this.style.borderColor = 'rgba(255,255,255,.15)';
+                this.style.color = 'var(--muted)';
+              "
+            >
+              ⬇ JSON
+            </button>
+          </div>
+          <div style="display: flex; gap: 5px; margin-bottom: 10px">
+            <button class="hist-range-btn active" data-range="all" onclick="setHistoryRange('all')">
+              Todo
+            </button>
+            <button class="hist-range-btn" data-range="month" onclick="setHistoryRange('month')">
+              Mes
+            </button>
+            <button class="hist-range-btn" data-range="week" onclick="setHistoryRange('week')">
+              Semana
+            </button>
+            <button class="hist-range-btn" data-range="today" onclick="setHistoryRange('today')">
+              Hoy
+            </button>
+          </div>
+          <div class="history-list" id="history-list">
+            <div class="empty-msg">Sin sesiones aún</div>
+          </div>
+        </div>
       </div>
-      <div class="auth-field">
-        <label>Confirmar contraseña</label>
-        <input class="auth-inp" id="cp-conf" type="password" placeholder="repite la contraseña" autocomplete="new-password"
-          onkeydown="if(event.key==='Enter') doChangePassword()">
+
+      <!-- SETTINGS TAB -->
+      <div
+        id="tab-settings"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tabnav-settings"
+        tabindex="0"
+      >
+        <div class="card">
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              margin-bottom: 15px;
+              gap: 12px;
+            "
+          >
+            <div style="font-size: 12px; color: var(--muted); font-style: italic">
+              Los cambios se auto-guardan. Usa el botón si ves el indicador en rojo.
+            </div>
+            <button
+              id="btn-save-settings"
+              onclick="saveSettingsNow()"
+              style="
+                flex-shrink: 0;
+                background: none;
+                border: 1px solid rgba(255, 255, 255, 0.18);
+                color: var(--muted);
+                border-radius: 8px;
+                padding: 6px 14px;
+                font-size: 12px;
+                cursor: pointer;
+                transition: all 0.2s;
+                font-family: inherit;
+                white-space: nowrap;
+              "
+              onmouseover="
+                this.style.borderColor = 'var(--accent)';
+                this.style.color = 'var(--accent)';
+              "
+              onmouseout="
+                this.style.borderColor = 'rgba(255,255,255,.18)';
+                this.style.color = 'var(--muted)';
+              "
+            >
+              Guardar ajustes
+            </button>
+          </div>
+
+          <div
+            class="settings-section-title"
+            style="margin-top: 0; padding-top: 0; border-top: none"
+          >
+            Presets rápidos
+          </div>
+          <div class="preset-grid" style="margin-bottom: 14px">
+            <button
+              class="preset-btn active"
+              id="preset-standard"
+              onclick="applyPreset('standard')"
+            >
+              ⏱ Estándar<span>25/5</span>
+            </button>
+            <button class="preset-btn" id="preset-deep" onclick="applyPreset('deep')">
+              🧠 Profundo<span>50/10</span>
+            </button>
+            <button class="preset-btn" id="preset-sprint" onclick="applyPreset('sprint')">
+              ⚡ Sprint<span>15/3</span>
+            </button>
+            <button class="preset-btn" id="preset-ultralong" onclick="applyPreset('ultralong')">
+              🏔 Ultra<span>90/15</span>
+            </button>
+          </div>
+
+          <div class="settings-grid">
+            <div class="sblock">
+              <div class="slabel" data-i18n="settings_focus">Sesión de enfoque</div>
+              <div class="sctrl">
+                <button class="badj" onclick="adjSetting('focus', -5)">−</button>
+                <div class="sval" id="sv-focus">25</div>
+                <button class="badj" onclick="adjSetting('focus', 5)">+</button
+                ><span style="font-size: 12px; color: var(--muted)">min</span>
+              </div>
+            </div>
+            <div class="sblock">
+              <div class="slabel" data-i18n="settings_short">Pausa corta</div>
+              <div class="sctrl">
+                <button class="badj" onclick="adjSetting('short', -1)">−</button>
+                <div class="sval" id="sv-short">5</div>
+                <button class="badj" onclick="adjSetting('short', 1)">+</button
+                ><span style="font-size: 12px; color: var(--muted)">min</span>
+              </div>
+            </div>
+            <div class="sblock">
+              <div class="slabel" data-i18n="settings_long">Pausa larga</div>
+              <div class="sctrl">
+                <button class="badj" onclick="adjSetting('long', -5)">−</button>
+                <div class="sval" id="sv-long">15</div>
+                <button class="badj" onclick="adjSetting('long', 5)">+</button
+                ><span style="font-size: 12px; color: var(--muted)">min</span>
+              </div>
+            </div>
+            <div class="sblock">
+              <div class="slabel" data-i18n="settings_sessions_label">Sesiones por ciclo</div>
+              <div class="sctrl">
+                <button class="badj" onclick="adjSetting('sessions', -1)">−</button>
+                <div class="sval" id="sv-sessions">4</div>
+                <button class="badj" onclick="adjSetting('sessions', 1)">+</button
+                ><span style="font-size: 12px; color: var(--muted)">rondas</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stoggle-row" onclick="toggleSound()">
+            <div>
+              <div style="font-size: 14px" data-i18n="settings_sound">Notificación al terminar</div>
+              <div style="font-size: 12px; color: var(--muted); margin-top: 2px">
+                Tono suave al cambiar de modo
+              </div>
+            </div>
+            <div class="sw on" id="sw-sound"></div>
+          </div>
+          <div id="sound-style-wrap" style="margin-bottom: 10px">
+            <div
+              style="
+                font-size: 11px;
+                color: var(--muted);
+                text-transform: uppercase;
+                letter-spacing: 0.7px;
+                margin-bottom: 7px;
+              "
+            >
+              Estilo de sonido
+            </div>
+            <div class="sound-style-grid">
+              <button class="sound-style-btn" onclick="setSoundStyle('bells')" id="ss-bells">
+                🔔 Campanas
+              </button>
+              <button class="sound-style-btn" onclick="setSoundStyle('bowl')" id="ss-bowl">
+                🎵 Cuenco
+              </button>
+              <button class="sound-style-btn" onclick="setSoundStyle('gong')" id="ss-gong">
+                🔊 Gong
+              </button>
+              <button class="sound-style-btn" onclick="setSoundStyle('ding')" id="ss-ding">
+                ✨ Ding
+              </button>
+              <button class="sound-style-btn" onclick="setSoundStyle('theme')" id="ss-theme">
+                🎨 Por tema
+              </button>
+            </div>
+            <select id="sound-style-sel" style="display: none"></select>
+          </div>
+
+          <div class="stoggle-row" onclick="toggleTypingSounds()" style="margin-bottom: 12px">
+            <div>
+              <div style="font-size: 14px">Sonido de teclado</div>
+              <div style="font-size: 12px; color: var(--muted); margin-top: 2px">
+                Clicks suaves al escribir durante el foco
+              </div>
+            </div>
+            <div class="sw" id="sw-typing"></div>
+          </div>
+
+          <div class="settings-section-title">Etiquetas</div>
+          <div style="font-size: 12px; color: var(--muted); margin-bottom: 10px; line-height: 1.5">
+            Personaliza el color de cada etiqueta o añade las tuyas.
+          </div>
+          <div id="label-manager"></div>
+
+          <div class="settings-section-title">Objetivo diario</div>
+          <div class="sblock" style="margin-bottom: 13px">
+            <div class="slabel">Pomodoros por día</div>
+            <div class="sctrl">
+              <button class="badj" onclick="adjSetting('dailyGoal', -1)">−</button>
+              <div class="sval" id="sv-daily-goal">8</div>
+              <button class="badj" onclick="adjSetting('dailyGoal', 1)">+</button
+              ><span style="font-size: 12px; color: var(--muted)">🍅</span>
+            </div>
+          </div>
+
+          <div class="settings-section-title" data-i18n="settings_ambient">Música ambiental</div>
+          <div class="stoggle-row" onclick="toggleAmbient()">
+            <div>
+              <div style="font-size: 14px">Sonidos de naturaleza</div>
+              <div style="font-size: 12px; color: var(--muted); margin-top: 2px">
+                Generados según el tema activo
+              </div>
+            </div>
+            <div class="sw" id="sw-ambient"></div>
+          </div>
+          <div id="ambient-vol-wrap" class="ambient-controls" style="display: none">
+            <span class="ambient-icon">🔈</span>
+            <input
+              class="ambient-vol-slider"
+              id="ambient-vol-slider"
+              type="range"
+              min="0"
+              max="1"
+              step="0.05"
+              value="0.4"
+              aria-label="Volumen del sonido ambiental"
+              oninput="setAmbientVolume(this.value)"
+            />
+            <span class="ambient-icon">🔊</span>
+          </div>
+          <div id="ambient-mix-container"></div>
+
+          <div class="settings-section-title">Video de fondo (YouTube)</div>
+          <div style="font-size: 12px; color: var(--muted); margin-bottom: 9px; line-height: 1.5">
+            Reproduce un video o lista de reproducción mientras trabajas.
+          </div>
+          <div style="display: flex; gap: 8px; margin-bottom: 14px">
+            <input
+              id="yt-url-inp"
+              class="task-inp"
+              type="url"
+              placeholder="youtube.com/watch?v=…"
+              aria-label="URL del video de YouTube"
+              style="flex: 1; font-size: 12px; padding: 7px 10px"
+              onkeydown="if (event.key === 'Enter') openYt();"
+            />
+            <button
+              onclick="openYt()"
+              style="
+                flex-shrink: 0;
+                background: var(--accent);
+                color: #071020;
+                border: none;
+                border-radius: 8px;
+                padding: 7px 14px;
+                font-size: 12px;
+                font-weight: 600;
+                cursor: pointer;
+                font-family: inherit;
+                white-space: nowrap;
+                transition: opacity 0.2s;
+              "
+              onmouseover="this.style.opacity = '.8'"
+              onmouseout="this.style.opacity = '1'"
+            >
+              ▶ Abrir
+            </button>
+          </div>
+
+          <div class="settings-section-title">Concentración</div>
+          <div class="stoggle-row" onclick="toggleAutoBreak()" style="margin-bottom: 10px">
+            <div>
+              <div style="font-size: 14px" data-i18n="settings_autobreak">Auto-iniciar pausa</div>
+              <div style="font-size: 12px; color: var(--muted); margin-top: 2px">
+                La pausa arranca sola al terminar una sesión
+              </div>
+            </div>
+            <div class="sw" id="sw-autobreak"></div>
+          </div>
+          <div class="stoggle-row" onclick="toggleAutoPause()" style="margin-bottom: 10px">
+            <div>
+              <div style="font-size: 14px">Auto-pausar al cambiar de pestaña</div>
+              <div style="font-size: 12px; color: var(--muted); margin-top: 2px">
+                El timer se pausa al ocultar esta ventana
+              </div>
+            </div>
+            <div class="sw" id="sw-autopause"></div>
+          </div>
+          <div class="stoggle-row" onclick="toggleAutoTheme()" style="margin-bottom: 10px">
+            <div>
+              <div style="font-size: 14px" data-i18n="settings_autotheme">
+                Tema automático por hora
+              </div>
+              <div style="font-size: 12px; color: var(--muted); margin-top: 2px">
+                El tema cambia según el momento del día
+              </div>
+            </div>
+            <div class="sw" id="sw-autotheme"></div>
+          </div>
+          <div class="stoggle-row" onclick="toggleAutoAmbient()" style="margin-bottom: 10px">
+            <div>
+              <div style="font-size: 14px">Ambiente sonoro automático</div>
+              <div style="font-size: 12px; color: var(--muted); margin-top: 2px">
+                La escena de audio cambia con la hora del día
+              </div>
+            </div>
+            <div class="sw" id="sw-autoambient"></div>
+          </div>
+          <div class="stoggle-row" onclick="toggleDeepFocus()" style="margin-bottom: 14px">
+            <div>
+              <div style="font-size: 14px" data-i18n="settings_deepfocus">Modo foco profundo</div>
+              <div style="font-size: 12px; color: var(--muted); margin-top: 2px">
+                Atenúa todo salvo el temporizador al iniciar
+              </div>
+            </div>
+            <div class="sw" id="sw-deepfocus"></div>
+          </div>
+
+          <div class="scene-info" id="scene-info">
+            <b>🌊 Mar</b> — Peces de colores, medusas flotantes, algas y burbujas.
+          </div>
+
+          <!-- Notifications -->
+          <div class="stoggle-row" onclick="toggleNotifications()" style="margin-bottom: 10px">
+            <div>
+              <div style="font-size: 14px" data-i18n="settings_notifications">
+                Notificaciones del sistema
+              </div>
+              <div
+                style="font-size: 12px; color: var(--muted); margin-top: 2px"
+                data-i18n="settings_notifications_sub"
+              >
+                Aviso cuando cambia el modo
+              </div>
+            </div>
+            <div class="sw" id="sw-notifications"></div>
+          </div>
+
+          <!-- Language -->
+          <div class="settings-section-title">Idioma</div>
+          <div class="lang-grid" id="lang-grid">
+            <button class="lang-btn active" data-lang="es" onclick="switchLang('es')">🇪🇸 ES</button>
+            <button class="lang-btn" data-lang="en" onclick="switchLang('en')">🇬🇧 EN</button>
+            <button class="lang-btn" data-lang="fr" onclick="switchLang('fr')">🇫🇷 FR</button>
+            <button class="lang-btn" data-lang="de" onclick="switchLang('de')">🇩🇪 DE</button>
+            <button class="lang-btn" data-lang="pt" onclick="switchLang('pt')">🇧🇷 PT</button>
+          </div>
+
+          <div class="settings-section-title">Atajos de teclado</div>
+          <div class="shortcuts-list">
+            <div class="shortcut-row">
+              <span class="shortcut-name">Iniciar / Pausar</span>
+              <kbd
+                class="shortcut-key"
+                id="key-timer"
+                onclick="startKeyCapture('timer')"
+                title="Clic para reasignar"
+                >Espacio</kbd
+              >
+            </div>
+            <div class="shortcut-row">
+              <span class="shortcut-name">Reiniciar timer</span>
+              <kbd
+                class="shortcut-key"
+                id="key-reset"
+                onclick="startKeyCapture('reset')"
+                title="Clic para reasignar"
+                >R</kbd
+              >
+            </div>
+            <div class="shortcut-row">
+              <span class="shortcut-name">Saltar sesión</span>
+              <kbd
+                class="shortcut-key"
+                id="key-skip"
+                onclick="startKeyCapture('skip')"
+                title="Clic para reasignar"
+                >S</kbd
+              >
+            </div>
+            <div class="shortcut-row">
+              <span class="shortcut-name" style="color: var(--muted)">Cambiar pestaña</span>
+              <kbd class="shortcut-key" style="cursor: default; pointer-events: none; opacity: 0.7"
+                >Ctrl+1–5</kbd
+              >
+            </div>
+            <div class="shortcut-row">
+              <span class="shortcut-name" style="color: var(--muted)">Paleta de comandos</span>
+              <kbd class="shortcut-key" style="cursor: default; pointer-events: none; opacity: 0.7"
+                >Ctrl+K</kbd
+              >
+            </div>
+          </div>
+          <div style="font-size: 11px; color: var(--muted); margin: -8px 0 14px">
+            Haz clic en una tecla para reasignarla · Los atajos fijos no se pueden cambiar
+          </div>
+
+          <div class="settings-section-title" data-i18n="settings_security">Seguridad</div>
+          <div id="cp-msg" class="cp-msg" style="display: none"></div>
+          <div class="auth-field">
+            <label>Contraseña actual</label>
+            <input
+              class="auth-inp"
+              id="cp-old"
+              type="password"
+              placeholder="tu contraseña actual"
+              autocomplete="current-password"
+            />
+          </div>
+          <div class="auth-field">
+            <label>Nueva contraseña</label>
+            <input
+              class="auth-inp"
+              id="cp-new"
+              type="password"
+              placeholder="mínimo 6 caracteres"
+              autocomplete="new-password"
+            />
+          </div>
+          <div class="auth-field">
+            <label>Confirmar contraseña</label>
+            <input
+              class="auth-inp"
+              id="cp-conf"
+              type="password"
+              placeholder="repite la contraseña"
+              autocomplete="new-password"
+              onkeydown="if (event.key === 'Enter') doChangePassword();"
+            />
+          </div>
+          <button
+            id="cp-btn"
+            class="auth-btn"
+            style="margin-top: 4px"
+            onclick="doChangePassword()"
+            data-i18n="settings_changepw"
+          >
+            Cambiar contraseña
+          </button>
+        </div>
       </div>
-      <button id="cp-btn" class="auth-btn" style="margin-top:4px" onclick="doChangePassword()" data-i18n="settings_changepw">Cambiar contraseña</button>
+
+      <!-- QUICK NOTES TAB -->
+      <div
+        id="tab-notes"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tabnav-notes"
+        tabindex="0"
+      >
+        <div class="card">
+          <div style="font-size: 13px; color: var(--muted); margin-bottom: 12px">
+            Notas rápidas — ideas sueltas, recordatorios, lo que sea. Se guardan automáticamente.
+          </div>
+          <textarea
+            id="quick-notes-area"
+            class="task-notes-input"
+            aria-label="Notas rápidas"
+            style="
+              width: 100%;
+              min-height: 220px;
+              max-height: 500px;
+              font-size: 14px;
+              line-height: 1.65;
+              resize: vertical;
+            "
+            placeholder="Escribe aquí tus notas…"
+            data-i18n="notes_placeholder"
+            oninput="onQuickNotesChange(this.value)"
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- CHANGE PASSWORD TAB (inside settings, shown via scroll) -->
     </div>
-  </div>
+    <!-- /app -->
 
-  <!-- QUICK NOTES TAB -->
-  <div id="tab-notes" class="tab-panel" role="tabpanel" aria-labelledby="tabnav-notes" tabindex="0">
-    <div class="card">
-      <div style="font-size:13px;color:var(--muted);margin-bottom:12px">
-        Notas rápidas — ideas sueltas, recordatorios, lo que sea. Se guardan automáticamente.
-      </div>
-      <textarea id="quick-notes-area" class="task-notes-input" aria-label="Notas rápidas"
-        style="width:100%;min-height:220px;max-height:500px;font-size:14px;line-height:1.65;resize:vertical"
-        placeholder="Escribe aquí tus notas…" data-i18n="notes_placeholder"
-        oninput="onQuickNotesChange(this.value)"></textarea>
+    <!-- WEEKLY REVIEW MODAL -->
+    <div
+      id="weekly-review-modal"
+      class="wr-modal"
+      style="display: none"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="wr-modal-title"
+    >
+      <div class="wr-card"><!-- filled by JS --></div>
     </div>
-  </div>
 
-  <!-- CHANGE PASSWORD TAB (inside settings, shown via scroll) -->
-
-</div><!-- /app -->
-
-<!-- WEEKLY REVIEW MODAL -->
-<div id="weekly-review-modal" class="wr-modal" style="display:none"
-     role="dialog" aria-modal="true" aria-labelledby="wr-modal-title">
-  <div class="wr-card"><!-- filled by JS --></div>
-</div>
-
-<script type="module" src="/src/js/app.js"></script>
-<!-- Command palette CSS is in styles.css -->
-</body>
+    <script type="module" src="/src/js/app.js"></script>
+    <!-- Command palette CSS is in styles.css -->
+  </body>
 </html>

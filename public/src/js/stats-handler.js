@@ -4,27 +4,29 @@
  * Exporta: loadTodayCount, loadStats, invalidateStatsCache
  */
 
-import { cfg }          from './config.js';
-import { state }        from './state.js';
-import * as db          from './db.js';
-import * as ui          from './ui.js';
+import { cfg } from './config.js';
+import { state } from './state.js';
+import * as db from './db.js';
+import * as ui from './ui.js';
 import { debounceSave } from './settings-handler.js';
 import { ACHIEVEMENTS, loadAchievements, checkNewAchievements } from './achievements.js';
 import { renderForest } from './forest.js';
 import { t } from './i18n.js';
 import { notifyStreakRisk } from './notifications.js';
 
-let _allHistoryItems  = [];
+let _allHistoryItems = [];
 let _filteredTaskName = '';
-let _dateRange        = 'all';
+let _dateRange = 'all';
 
 // Caché de stats: se muestra inmediatamente en cada visita al tab
-let _cachedStats      = null;
-let _cachedStreak     = 0;
-let _streakRiskTimer  = null;
+let _cachedStats = null;
+let _cachedStreak = 0;
+let _streakRiskTimer = null;
 
 /** Fuerza recarga completa en la próxima visita al tab de stats. */
-export function invalidateStatsCache() { _cachedStats = null; }
+export function invalidateStatsCache() {
+  _cachedStats = null;
+}
 
 function _toLocalMidnightMs(dateLike) {
   const d = new Date(dateLike);
@@ -33,7 +35,7 @@ function _toLocalMidnightMs(dateLike) {
 }
 
 function _computeCurrentStreak(sessions) {
-  const daySet = new Set(sessions.map(s => _toLocalMidnightMs(s.completed_at)));
+  const daySet = new Set(sessions.map((s) => _toLocalMidnightMs(s.completed_at)));
   if (!daySet.size) return 0;
 
   const today = new Date();
@@ -81,8 +83,9 @@ export async function loadTodayCount() {
   if (!state.user) return;
   const { data } = await db.sessions.loadFocus(state.user.id);
   if (!data) return;
-  const today = new Date(); today.setHours(0, 0, 0, 0);
-  state.todayCount = data.filter(s => new Date(s.completed_at) >= today).length;
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  state.todayCount = data.filter((s) => new Date(s.completed_at) >= today).length;
 
   // Calcular racha para el badge del timer (sin esperar a abrir Stats)
   const streak = _computeCurrentStreak(data);
@@ -152,81 +155,92 @@ async function _fetchAndRender() {
 
 function _buildStats(fd, recent) {
   const focusData = fd || [];
-  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
 
-  const todayCount = focusData.filter(s => new Date(s.completed_at) >= today).length;
+  const todayCount = focusData.filter((s) => new Date(s.completed_at) >= today).length;
   state.todayCount = todayCount;
 
   const totalMins = focusData.reduce((a, s) => a + s.duration, 0);
 
-  const daySet = new Set(focusData.map(s => _toLocalMidnightMs(s.completed_at)));
+  const daySet = new Set(focusData.map((s) => _toLocalMidnightMs(s.completed_at)));
   const streak = _computeCurrentStreak(focusData);
   const bestStreak = _computeBestStreak(daySet);
 
   const weekCounts = [];
   for (let i = 6; i >= 0; i--) {
-    const d  = new Date(); d.setDate(d.getDate() - i); d.setHours(0, 0, 0, 0);
-    const nx = new Date(d); nx.setDate(nx.getDate() + 1);
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    d.setHours(0, 0, 0, 0);
+    const nx = new Date(d);
+    nx.setDate(nx.getDate() + 1);
     weekCounts.push(
-      focusData.filter(s => { const sd = new Date(s.completed_at); return sd >= d && sd < nx; }).length
+      focusData.filter((s) => {
+        const sd = new Date(s.completed_at);
+        return sd >= d && sd < nx;
+      }).length
     );
   }
 
   const heatmap = {};
-  focusData.forEach(s => {
+  focusData.forEach((s) => {
     const k = new Date(s.completed_at).toDateString();
     heatmap[k] = (heatmap[k] || 0) + 1;
   });
 
   // Productividad por hora del día
   const hourData = new Array(24).fill(0);
-  focusData.forEach(s => { hourData[new Date(s.completed_at).getHours()]++; });
+  focusData.forEach((s) => {
+    hourData[new Date(s.completed_at).getHours()]++;
+  });
 
   // Label breakdown — from sessions matched to current tasks
   const labelData = {};
-  focusData.forEach(s => {
+  focusData.forEach((s) => {
     if (!s.task_id) return;
-    const task = state.tasks.find(t => t.id === s.task_id);
+    const task = state.tasks.find((t) => t.id === s.task_id);
     if (task?.label) labelData[task.label] = (labelData[task.label] || 0) + 1;
   });
 
-  const bestDay         = Object.keys(heatmap).length ? Math.max(...Object.values(heatmap)) : 0;
-  const hasEarlySession = focusData.some(s => new Date(s.completed_at).getHours() < 8);
-  const hasLateSession  = focusData.some(s => new Date(s.completed_at).getHours() >= 22);
+  const bestDay = Object.keys(heatmap).length ? Math.max(...Object.values(heatmap)) : 0;
+  const hasEarlySession = focusData.some((s) => new Date(s.completed_at).getHours() < 8);
+  const hasLateSession = focusData.some((s) => new Date(s.completed_at).getHours() >= 22);
 
   // Best week: máximo de días distintos con sesiones en cualquier semana ISO (L–D)
   const _weekDayMap = {};
-  focusData.forEach(s => {
-    const d   = new Date(s.completed_at);
+  focusData.forEach((s) => {
+    const d = new Date(s.completed_at);
     const dow = (d.getDay() + 6) % 7; // 0=Lun, 6=Dom
-    const mon = new Date(d); mon.setDate(d.getDate() - dow); mon.setHours(0, 0, 0, 0);
-    const wk  = mon.toISOString().slice(0, 10);
+    const mon = new Date(d);
+    mon.setDate(d.getDate() - dow);
+    mon.setHours(0, 0, 0, 0);
+    const wk = mon.toISOString().slice(0, 10);
     if (!_weekDayMap[wk]) _weekDayMap[wk] = new Set();
     _weekDayMap[wk].add(d.toDateString());
   });
   const bestWeek = Object.values(_weekDayMap).reduce((max, s) => Math.max(max, s.size), 0);
 
-  _allHistoryItems  = recent || [];
+  _allHistoryItems = recent || [];
   _filteredTaskName = '';
 
   return {
-    total:       focusData.length,
-    today:       todayCount,
+    total: focusData.length,
+    today: todayCount,
     streak,
     bestStreak,
     bestDay,
     bestWeek,
     hasEarlySession,
     hasLateSession,
-    dailyGoal:   cfg.dailyGoal,
-    hours:       (totalMins / 60).toFixed(1) + 'h',
-    weekData:    weekCounts,
+    dailyGoal: cfg.dailyGoal,
+    hours: (totalMins / 60).toFixed(1) + 'h',
+    weekData: weekCounts,
     heatmapData: heatmap,
-    history:     recent || [],
+    history: recent || [],
     focusData,
     labelData,
     hourData,
-    insights:    _buildInsights(focusData, cfg.dailyGoal),
+    insights: _buildInsights(focusData, cfg.dailyGoal),
   };
 }
 
@@ -235,37 +249,54 @@ function _buildInsights(focusData, dailyGoal) {
 
   // Mejor hora del día
   const hourCounts = new Array(24).fill(0);
-  focusData.forEach(s => { hourCounts[new Date(s.completed_at).getHours()]++; });
+  focusData.forEach((s) => {
+    hourCounts[new Date(s.completed_at).getHours()]++;
+  });
   const bestHour = hourCounts.indexOf(Math.max(...hourCounts));
 
   // Mejor día de la semana
   const dayCounts = new Array(7).fill(0);
-  focusData.forEach(s => { dayCounts[new Date(s.completed_at).getDay()]++; });
+  focusData.forEach((s) => {
+    dayCounts[new Date(s.completed_at).getDay()]++;
+  });
   const bestDow = dayCounts.indexOf(Math.max(...dayCounts));
 
   // Pomodoros por semana en las últimas 4 semanas
   const now = new Date();
   const weekCounts4 = Array.from({ length: 4 }, (_, i) => {
-    const wAgo  = 3 - i;
-    const start = new Date(now); start.setDate(start.getDate() - (wAgo + 1) * 7); start.setHours(0,0,0,0);
-    const end   = new Date(now); end.setDate(end.getDate()   - wAgo * 7);         end.setHours(0,0,0,0);
-    return focusData.filter(s => { const d = new Date(s.completed_at); return d >= start && d < end; }).length;
+    const wAgo = 3 - i;
+    const start = new Date(now);
+    start.setDate(start.getDate() - (wAgo + 1) * 7);
+    start.setHours(0, 0, 0, 0);
+    const end = new Date(now);
+    end.setDate(end.getDate() - wAgo * 7);
+    end.setHours(0, 0, 0, 0);
+    return focusData.filter((s) => {
+      const d = new Date(s.completed_at);
+      return d >= start && d < end;
+    }).length;
   });
 
   // Consistencia en los últimos 30 días
-  const d30 = new Date(now); d30.setDate(d30.getDate() - 30); d30.setHours(0,0,0,0);
+  const d30 = new Date(now);
+  d30.setDate(d30.getDate() - 30);
+  d30.setHours(0, 0, 0, 0);
   const daySet30 = new Set(
-    focusData.filter(s => new Date(s.completed_at) >= d30).map(s => new Date(s.completed_at).toDateString())
+    focusData
+      .filter((s) => new Date(s.completed_at) >= d30)
+      .map((s) => new Date(s.completed_at).toDateString())
   );
   const consistency30 = Math.round((daySet30.size / 30) * 100);
 
   // Meta diaria cumplida en los últimos 30 días
   const heatmap30 = {};
-  focusData.filter(s => new Date(s.completed_at) >= d30).forEach(s => {
-    const k = new Date(s.completed_at).toDateString();
-    heatmap30[k] = (heatmap30[k] || 0) + 1;
-  });
-  const goalDays = Object.values(heatmap30).filter(c => c >= (dailyGoal || 1)).length;
+  focusData
+    .filter((s) => new Date(s.completed_at) >= d30)
+    .forEach((s) => {
+      const k = new Date(s.completed_at).toDateString();
+      heatmap30[k] = (heatmap30[k] || 0) + 1;
+    });
+  const goalDays = Object.values(heatmap30).filter((c) => c >= (dailyGoal || 1)).length;
   const goalRate = Math.round((goalDays / 30) * 100);
 
   return { bestHour, bestDow, weekCounts4, consistency30, goalRate };
@@ -273,16 +304,16 @@ function _buildInsights(focusData, dailyGoal) {
 
 function _renderStats(built) {
   ui.renderStats({
-    total:        built.total,
-    today:        built.today,
-    streak:       built.streak,
-    bestStreak:   built.bestStreak,
-    bestDay:      built.bestDay,
-    hours:        built.hours,
-    weekData:     built.weekData,
-    heatmapData:  built.heatmapData,
+    total: built.total,
+    today: built.today,
+    streak: built.streak,
+    bestStreak: built.bestStreak,
+    bestDay: built.bestDay,
+    hours: built.hours,
+    weekData: built.weekData,
+    heatmapData: built.heatmapData,
     historyItems: built.history,
-    dailyGoal:    cfg.dailyGoal,
+    dailyGoal: cfg.dailyGoal,
     onDeleteHistory: async (id) => {
       ui.setSyncState('syncing');
       const { error } = await db.sessions.remove(id);
@@ -313,7 +344,7 @@ function _renderStats(built) {
   // Toasts de hitos de racha
   if (state.user && built.streak > 0) {
     try {
-      const prevKey    = 'fn_streak_prev_' + state.user.id;
+      const prevKey = 'fn_streak_prev_' + state.user.id;
       const prevStreak = parseInt(localStorage.getItem(prevKey) || '0', 10);
       if (built.streak > prevStreak) {
         localStorage.setItem(prevKey, built.streak);
@@ -325,9 +356,11 @@ function _renderStats(built) {
 
   if (state.user) {
     const unlocked = loadAchievements(state.user.id);
-    const newly    = checkNewAchievements(built, state.user.id, unlocked);
-    newly.forEach(a => ui.showToast(`${a.icon} ${t('ach_toast_unlocked')}: ${t(a.nameKey) || a.name}`));
-    const displayAchievements = ACHIEVEMENTS.map(a => ({
+    const newly = checkNewAchievements(built, state.user.id, unlocked);
+    newly.forEach((a) =>
+      ui.showToast(`${a.icon} ${t('ach_toast_unlocked')}: ${t(a.nameKey) || a.name}`)
+    );
+    const displayAchievements = ACHIEVEMENTS.map((a) => ({
       ...a,
       name: a.nameKey ? t(a.nameKey) : a.name,
       desc: a.descKey ? t(a.descKey) : a.desc,
@@ -341,9 +374,12 @@ function _renderStats(built) {
 function _checkStreakRisk(focusData) {
   const hour = new Date().getHours();
   if (hour < 17 || state.todayCount > 0) return;
-  const yesterday = new Date(); yesterday.setDate(yesterday.getDate() - 1); yesterday.setHours(0, 0, 0, 0);
-  const today     = new Date(); today.setHours(0, 0, 0, 0);
-  const hadYesterday = focusData.some(s => {
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  yesterday.setHours(0, 0, 0, 0);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const hadYesterday = focusData.some((s) => {
     const d = new Date(s.completed_at);
     return d >= yesterday && d < today;
   });
@@ -354,7 +390,7 @@ function _checkStreakRisk(focusData) {
       const banner = document.getElementById('break-banner');
       if (banner && !banner.classList.contains('visible')) {
         banner.textContent = t('streak_risk_banner');
-        banner.className   = 'break-banner lbreak visible';
+        banner.className = 'break-banner lbreak visible';
         setTimeout(() => banner.classList.remove('visible'), 10000);
       }
       notifyStreakRisk();
@@ -363,14 +399,14 @@ function _checkStreakRisk(focusData) {
 }
 
 function _setStatsLoading(loading) {
-  ['stat-total', 'stat-today', 'stat-streak', 'stat-hours'].forEach(id => {
+  ['stat-total', 'stat-today', 'stat-streak', 'stat-hours'].forEach((id) => {
     const el = document.getElementById(id);
     if (!el) return;
     if (loading) {
-      el.style.opacity   = '0.4';
+      el.style.opacity = '0.4';
       el.style.animation = 'statPulse 1s ease-in-out infinite';
     } else {
-      el.style.opacity   = '';
+      el.style.opacity = '';
       el.style.animation = '';
     }
   });
@@ -385,7 +421,8 @@ function _showStatsError(msg) {
   if (hist) {
     hist.innerHTML =
       '<div class="empty-msg" style="color:var(--muted)">' +
-      '⚠️ ' + (msg || 'Error al cargar') +
+      '⚠️ ' +
+      (msg || 'Error al cargar') +
       ' <button onclick="window._retryStats()" style="margin-left:8px;background:none;border:1px solid var(--accent);color:var(--accent);border-radius:8px;padding:3px 10px;font-size:12px;cursor:pointer">Reintentar</button>' +
       '</div>';
   }
@@ -408,50 +445,61 @@ function _renderWeeklyChallenge(focusData) {
   const endOfLastWeek = new Date(startOfLastWeek);
   endOfLastWeek.setDate(startOfLastWeek.getDate() + 7);
 
-  const lastWeekSessions = focusData.filter(s => {
+  const lastWeekSessions = focusData.filter((s) => {
     const d = new Date(s.completed_at);
     return d >= startOfLastWeek && d < endOfLastWeek;
   });
   const dayCount = {};
-  lastWeekSessions.forEach(s => {
+  lastWeekSessions.forEach((s) => {
     const day = new Date(s.completed_at).toDateString();
     dayCount[day] = (dayCount[day] || 0) + 1;
   });
 
-  const bestDay   = Math.max(0, ...Object.values(dayCount));
+  const bestDay = Math.max(0, ...Object.values(dayCount));
   const weekTotal = lastWeekSessions.length;
 
   const startOfWeek = new Date(now);
   startOfWeek.setDate(now.getDate() - now.getDay());
   startOfWeek.setHours(0, 0, 0, 0);
-  const thisWeek = focusData.filter(s => new Date(s.completed_at) >= startOfWeek);
+  const thisWeek = focusData.filter((s) => new Date(s.completed_at) >= startOfWeek);
 
   let challenge, progress, target;
   const isMonday = now.getDay() === 1;
   if (weekTotal === 0 || isMonday) {
-    target    = Math.max(5, Math.round(weekTotal * 1.1) || 10);
+    target = Math.max(5, Math.round(weekTotal * 1.1) || 10);
     challenge = `Completa ${target} pomodoros esta semana`;
-    progress  = thisWeek.length;
+    progress = thisWeek.length;
   } else if (bestDay > 0) {
-    target    = bestDay + 1;
+    target = bestDay + 1;
     challenge = `Supera tu récord de ${bestDay} pomodoros en un día`;
-    progress  = dayCount[now.toDateString()] || 0;
+    progress = dayCount[now.toDateString()] || 0;
   } else {
-    target    = 5;
+    target = 5;
     challenge = 'Completa 5 pomodoros hoy';
-    progress  = state.todayCount;
+    progress = state.todayCount;
   }
 
-  const pct  = Math.min(100, Math.round(progress / target * 100));
+  const pct = Math.min(100, Math.round((progress / target) * 100));
   const done = progress >= target;
   el.innerHTML =
     '<div class="challenge-header">' +
-      '<span class="challenge-title">' + (done ? '🏆 ' : '🎯 ') + 'Reto semanal</span>' +
-      (done ? '<span class="challenge-badge">¡Completado!</span>' : '') +
+    '<span class="challenge-title">' +
+    (done ? '🏆 ' : '🎯 ') +
+    'Reto semanal</span>' +
+    (done ? '<span class="challenge-badge">¡Completado!</span>' : '') +
     '</div>' +
-    '<div class="challenge-text">' + challenge + '</div>' +
-    '<div class="challenge-bar-wrap"><div class="challenge-bar" style="width:' + pct + '%"></div></div>' +
-    '<div class="challenge-progress">' + progress + ' / ' + target + (done ? ' ✓' : '') + '</div>';
+    '<div class="challenge-text">' +
+    challenge +
+    '</div>' +
+    '<div class="challenge-bar-wrap"><div class="challenge-bar" style="width:' +
+    pct +
+    '%"></div></div>' +
+    '<div class="challenge-progress">' +
+    progress +
+    ' / ' +
+    target +
+    (done ? ' ✓' : '') +
+    '</div>';
 }
 
 // ── Window handlers ────────────────────────────────────────────────────
@@ -459,50 +507,74 @@ function _renderWeeklyChallenge(focusData) {
 window.exportCSV = () => {
   if (!state.user) return;
   ui.showToast('Preparando CSV…');
-  db.sessions.loadAll(state.user.id).then(({ data }) => {
-    if (!data || !data.length) return ui.showToast('Sin datos para exportar.');
-    const rows = [['Fecha', 'Modo', 'Duracion (min)', 'Tarea', 'task_id']];
-    data.forEach(s => {
-      rows.push([
-        new Date(s.completed_at).toLocaleString('es-ES'),
-        s.mode, s.duration, s.task_name || '', s.task_id || '',
-      ]);
+  db.sessions
+    .loadAll(state.user.id)
+    .then(({ data }) => {
+      if (!data || !data.length) return ui.showToast('Sin datos para exportar.');
+      const rows = [['Fecha', 'Modo', 'Duracion (min)', 'Tarea', 'task_id']];
+      data.forEach((s) => {
+        rows.push([
+          new Date(s.completed_at).toLocaleString('es-ES'),
+          s.mode,
+          s.duration,
+          s.task_name || '',
+          s.task_id || '',
+        ]);
+      });
+      const CRLF = String.fromCharCode(13, 10);
+      const csv = rows
+        .map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(','))
+        .join(CRLF);
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `focusnature-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      ui.showToast(`${data.length} sesiones exportadas.`);
+    })
+    .catch((err) => {
+      console.error('[exportCSV]', err);
+      ui.showToast('Error al exportar.');
     });
-    const CRLF = String.fromCharCode(13, 10);
-    const csv  = rows
-      .map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(','))
-      .join(CRLF);
-    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
-    const url  = URL.createObjectURL(blob);
-    const a    = document.createElement('a');
-    a.href = url;
-    a.download = `focusnature-${new Date().toISOString().slice(0, 10)}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
-    ui.showToast(`${data.length} sesiones exportadas.`);
-  }).catch(err => { console.error('[exportCSV]', err); ui.showToast('Error al exportar.'); });
 };
 
 window.exportJSON = () => {
   if (!state.user) return;
   ui.showToast('Preparando backup…');
-  db.sessions.loadAll(state.user.id).then(({ data: sessions }) => {
-    const payload = {
-      exported_at: new Date().toISOString(),
-      app: 'FocusNature',
-      sessions: sessions || [],
-      tasks: state.tasks.map(({ id, name, done, pomodoros, notes, estimate, label, recurring }) =>
-        ({ id, name, done, pomodoros, notes, estimate, label, recurring })),
-    };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-    const url  = URL.createObjectURL(blob);
-    const a    = document.createElement('a');
-    a.href = url;
-    a.download = `focusnature-backup-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-    ui.showToast(`Backup listo: ${(sessions||[]).length} sesiones, ${state.tasks.length} tareas.`);
-  }).catch(() => ui.showToast('Error al generar el backup.'));
+  db.sessions
+    .loadAll(state.user.id)
+    .then(({ data: sessions }) => {
+      const payload = {
+        exported_at: new Date().toISOString(),
+        app: 'FocusNature',
+        sessions: sessions || [],
+        tasks: state.tasks.map(
+          ({ id, name, done, pomodoros, notes, estimate, label, recurring }) => ({
+            id,
+            name,
+            done,
+            pomodoros,
+            notes,
+            estimate,
+            label,
+            recurring,
+          })
+        ),
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `focusnature-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      ui.showToast(
+        `Backup listo: ${(sessions || []).length} sesiones, ${state.tasks.length} tareas.`
+      );
+    })
+    .catch(() => ui.showToast('Error al generar el backup.'));
 };
 
 function _applyHistoryFilters() {
@@ -510,18 +582,23 @@ function _applyHistoryFilters() {
   if (_dateRange !== 'all') {
     const cutoff = new Date();
     if (_dateRange === 'today') cutoff.setHours(0, 0, 0, 0);
-    else if (_dateRange === 'week')  cutoff.setDate(cutoff.getDate() - 7);
+    else if (_dateRange === 'week') cutoff.setDate(cutoff.getDate() - 7);
     else if (_dateRange === 'month') cutoff.setDate(cutoff.getDate() - 30);
-    filtered = filtered.filter(s => new Date(s.completed_at) >= cutoff);
+    filtered = filtered.filter((s) => new Date(s.completed_at) >= cutoff);
   }
   if (_filteredTaskName) {
-    filtered = filtered.filter(s => (s.task_name || '').toLowerCase().includes(_filteredTaskName));
+    filtered = filtered.filter((s) =>
+      (s.task_name || '').toLowerCase().includes(_filteredTaskName)
+    );
   }
   ui.updateHistoryList(filtered, async (id) => {
     ui.setSyncState('syncing');
     const { error } = await db.sessions.remove(id);
     ui.setSyncState(error ? 'error' : 'ok');
-    if (!error) { _cachedStats = null; await _fetchAndRender(); }
+    if (!error) {
+      _cachedStats = null;
+      await _fetchAndRender();
+    }
   });
 }
 
@@ -532,9 +609,9 @@ window.filterHistory = (val) => {
 
 window.setHistoryRange = (range) => {
   _dateRange = range;
-  document.querySelectorAll('.hist-range-btn').forEach(b =>
-    b.classList.toggle('active', b.dataset.range === range)
-  );
+  document
+    .querySelectorAll('.hist-range-btn')
+    .forEach((b) => b.classList.toggle('active', b.dataset.range === range));
   _applyHistoryFilters();
 };
 
@@ -544,15 +621,20 @@ export function openWeeklyReview() {
   if (_cachedStats) {
     _showWeeklyReview(_cachedStats.focusData, _cachedStreak);
   } else if (state.user) {
-    db.sessions.loadFocus(state.user.id).then(({ data }) => {
-      if (data) _showWeeklyReview(data, _cachedStreak);
-    }).catch(err => { console.error('[weeklyReview]', err); });
+    db.sessions
+      .loadFocus(state.user.id)
+      .then(({ data }) => {
+        if (data) _showWeeklyReview(data, _cachedStreak);
+      })
+      .catch((err) => {
+        console.error('[weeklyReview]', err);
+      });
   }
 }
 window.openWeeklyReview = openWeeklyReview;
 
 function _showWeeklyReview(focusData, currentStreak) {
-  const now  = new Date();
+  const now = new Date();
 
   // Esta semana: lunes a hoy
   const startOfWeek = new Date(now);
@@ -563,46 +645,57 @@ function _showWeeklyReview(focusData, currentStreak) {
   const startOfLastWeek = new Date(startOfWeek);
   startOfLastWeek.setDate(startOfLastWeek.getDate() - 7);
 
-  const thisWeekData = focusData.filter(s => new Date(s.completed_at) >= startOfWeek);
-  const lastWeekData = focusData.filter(s => {
+  const thisWeekData = focusData.filter((s) => new Date(s.completed_at) >= startOfWeek);
+  const lastWeekData = focusData.filter((s) => {
     const d = new Date(s.completed_at);
     return d >= startOfLastWeek && d < startOfWeek;
   });
 
   const thisTotal = thisWeekData.length;
   const lastTotal = lastWeekData.length;
-  const pctChange = lastTotal > 0 ? Math.round((thisTotal - lastTotal) / lastTotal * 100) : null;
+  const pctChange = lastTotal > 0 ? Math.round(((thisTotal - lastTotal) / lastTotal) * 100) : null;
 
   const totalMins = thisWeekData.reduce((a, s) => a + s.duration, 0);
-  const hours     = (totalMins / 60).toFixed(1) + 'h';
+  const hours = (totalMins / 60).toFixed(1) + 'h';
 
   // Distribución por día (0=Lun…6=Dom)
   const dayCounts = new Array(7).fill(0);
-  thisWeekData.forEach(s => {
+  thisWeekData.forEach((s) => {
     dayCounts[(new Date(s.completed_at).getDay() + 6) % 7]++;
   });
 
-  const dayFullNames = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
-  const dayNames     = ['L','M','X','J','V','S','D'];
-  const maxDayIdx    = dayCounts.indexOf(Math.max(...dayCounts));
-  const bestDayName  = dayCounts[maxDayIdx] > 0 ? dayFullNames[maxDayIdx] : null;
+  const dayFullNames = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+  const dayNames = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+  const maxDayIdx = dayCounts.indexOf(Math.max(...dayCounts));
+  const bestDayName = dayCounts[maxDayIdx] > 0 ? dayFullNames[maxDayIdx] : null;
 
   // Top tareas por nombre
   const taskCounts = {};
-  thisWeekData.forEach(s => {
+  thisWeekData.forEach((s) => {
     if (!s.task_name) return;
     taskCounts[s.task_name] = (taskCounts[s.task_name] || 0) + 1;
   });
-  const topTasks = Object.entries(taskCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const topTasks = Object.entries(taskCounts)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5);
 
   // Rango de fechas
-  const endDate = new Date(startOfWeek); endDate.setDate(endDate.getDate() + 6);
-  const fmt     = d => d.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
+  const endDate = new Date(startOfWeek);
+  endDate.setDate(endDate.getDate() + 6);
+  const fmt = (d) => d.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
   const dateRange = `${fmt(startOfWeek)} – ${fmt(endDate)}`;
 
   ui.showWeeklyReview({
-    dateRange, thisTotal, lastTotal, pctChange, hours,
-    streak: currentStreak, dayCounts, dayNames, bestDayName, topTasks,
+    dateRange,
+    thisTotal,
+    lastTotal,
+    pctChange,
+    hours,
+    streak: currentStreak,
+    dayCounts,
+    dayNames,
+    bestDayName,
+    topTasks,
   });
 }
 
@@ -611,5 +704,7 @@ function _showWeeklyReview(focusData, currentStreak) {
 let _notesTimer = null;
 window.onQuickNotesChange = () => {
   clearTimeout(_notesTimer);
-  _notesTimer = setTimeout(() => { if (state.user) debounceSave(); }, 1000);
+  _notesTimer = setTimeout(() => {
+    if (state.user) debounceSave();
+  }, 1000);
 };

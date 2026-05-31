@@ -31,12 +31,21 @@ function _fire(title, body, tag = 'focusnature-timer') {
   if (Notification.permission !== 'granted') return;
   try {
     const n = new Notification(title, {
-      body, icon: '/favicon.ico', badge: '/favicon.ico',
-      silent: false, tag, renotify: true,
+      body,
+      icon: '/favicon.ico',
+      badge: '/favicon.ico',
+      silent: false,
+      tag,
+      renotify: true,
     });
-    n.onclick = () => { window.focus(); n.close(); };
+    n.onclick = () => {
+      window.focus();
+      n.close();
+    };
     setTimeout(() => n.close(), 8000);
-  } catch { /* Notification API no disponible en este contexto */ }
+  } catch {
+    /* Notification API no disponible en este contexto */
+  }
 }
 
 /**
@@ -51,13 +60,13 @@ export function notifySessionEnd(finishedMode, nextMode, taskName) {
   let title, body;
   if (finishedMode === 'focus' && nextMode === 'long') {
     title = t('notif_cycle_done');
-    body  = t('notif_long_break_body');
+    body = t('notif_long_break_body');
   } else if (finishedMode === 'focus') {
     title = `🌿 ${t('notif_focus_done')}`;
-    body  = t('notif_take_break');
+    body = t('notif_take_break');
   } else {
     title = `🍅 ${t('notif_break_done')}`;
-    body  = t('notif_back_to_work');
+    body = t('notif_back_to_work');
   }
 
   if (taskName) body += `\n${taskName}`;

@@ -3,14 +3,14 @@
  */
 
 let _canvas = null;
-let _ctx    = null;
-let _link   = null;
-let _orig   = null; // original favicon href
+let _ctx = null;
+let _link = null;
+let _orig = null; // original favicon href
 
 function _init() {
   if (_canvas) return;
   _canvas = document.createElement('canvas');
-  _canvas.width  = 32;
+  _canvas.width = 32;
   _canvas.height = 32;
   _ctx = _canvas.getContext('2d');
 
@@ -35,11 +35,9 @@ export function updateFavicon(secondsLeft, totalSeconds, mode, running) {
   const ctx = _ctx;
   ctx.clearRect(0, 0, 32, 32);
 
-  const pct    = totalSeconds > 0 ? secondsLeft / totalSeconds : 1;
-  const color  = mode === 'focus' ? '#4ecdc4'
-               : mode === 'short' ? '#6bcf8a'
-               : '#ffa552';
-  const dim    = !running;
+  const pct = totalSeconds > 0 ? secondsLeft / totalSeconds : 1;
+  const color = mode === 'focus' ? '#4ecdc4' : mode === 'short' ? '#6bcf8a' : '#ffa552';
+  const dim = !running;
 
   // Dark background circle
   ctx.beginPath();
@@ -58,10 +56,10 @@ export function updateFavicon(secondsLeft, totalSeconds, mode, running) {
 
   // Remaining minutes text
   const mins = Math.ceil(secondsLeft / 60);
-  const txt  = mins < 100 ? String(mins) : '∞';
+  const txt = mins < 100 ? String(mins) : '∞';
   ctx.fillStyle = dim ? 'rgba(255,255,255,0.5)' : '#ffffff';
-  ctx.font      = txt.length > 1 ? 'bold 12px sans-serif' : 'bold 14px sans-serif';
-  ctx.textAlign    = 'center';
+  ctx.font = txt.length > 1 ? 'bold 12px sans-serif' : 'bold 14px sans-serif';
+  ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(txt, 16, 16.5);
 

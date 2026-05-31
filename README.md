@@ -6,7 +6,7 @@ Temporizador Pomodoro con temas naturales animados, login y sincronización en l
 
 ```
 focusnature/
-├── server.js              
+├── server.js
 ├── package.json
 │
 ├── public/                 ← Frontend servido estáticamente
@@ -34,11 +34,20 @@ npm start
 npm run dev
 ```
 
+## Herramientas de desarrollo
+
+Usar linter y formateador antes de subir cambios:
+
+```bash
+npm run lint
+npm run format
+```
+
 ## Temas disponibles
 
-| Tema | Criaturas |
-|------|-----------|
-| 🌊 Mar | Peces, medusas, algas, burbujas |
-| 🌿 Prado | Mariposas, abejas, flores |
-| 🏔️ Montaña | Águilas, copos de nieve, pinos |
-| 🌲 Bosque nocturno | Luciérnagas, búho, árboles |
+| Tema               | Criaturas                       |
+| ------------------ | ------------------------------- |
+| 🌊 Mar             | Peces, medusas, algas, burbujas |
+| 🌿 Prado           | Mariposas, abejas, flores       |
+| 🏔️ Montaña         | Águilas, copos de nieve, pinos  |
+| 🌲 Bosque nocturno | Luciérnagas, búho, árboles      |

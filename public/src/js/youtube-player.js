@@ -3,7 +3,7 @@
  * Exporta: loadYt(urlOrId), hideYt()
  */
 
-let _wrap    = null;
+let _wrap = null;
 let _isLarge = false;
 
 function _extractId(input) {
@@ -20,7 +20,7 @@ function _build() {
   if (_wrap) return _wrap;
 
   _wrap = document.createElement('div');
-  _wrap.id        = 'yt-player';
+  _wrap.id = 'yt-player';
   _wrap.className = 'yt-player';
   _wrap.style.cssText = 'display:none;opacity:0';
   _wrap.innerHTML = `
@@ -36,23 +36,23 @@ function _build() {
   document.body.appendChild(_wrap);
 
   document.getElementById('yt-close-btn').onclick = hideYt;
-  document.getElementById('yt-size-btn').onclick  = () => {
+  document.getElementById('yt-size-btn').onclick = () => {
     _isLarge = !_isLarge;
     _wrap.classList.toggle('yt-player-lg', _isLarge);
   };
 
   // Draggable via header
   const hdr = document.getElementById('yt-player-hdr');
-  hdr.addEventListener('mousedown', e => {
+  hdr.addEventListener('mousedown', (e) => {
     if (e.target.classList.contains('yt-ctrl')) return;
-    const r  = _wrap.getBoundingClientRect();
+    const r = _wrap.getBoundingClientRect();
     const ox = e.clientX - r.left;
     const oy = e.clientY - r.top;
 
-    const onMove = ev => {
-      _wrap.style.left   = (ev.clientX - ox) + 'px';
-      _wrap.style.top    = (ev.clientY - oy) + 'px';
-      _wrap.style.right  = 'auto';
+    const onMove = (ev) => {
+      _wrap.style.left = ev.clientX - ox + 'px';
+      _wrap.style.top = ev.clientY - oy + 'px';
+      _wrap.style.right = 'auto';
       _wrap.style.bottom = 'auto';
     };
     const onUp = () => {
@@ -73,13 +73,16 @@ export function loadYt(urlOrId) {
   if (!id) return false;
 
   const w = _build();
-  document.getElementById('yt-frame-wrap').innerHTML =
-    `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0" frameborder="0"
+  document.getElementById(
+    'yt-frame-wrap'
+  ).innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0" frameborder="0"
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
       allowfullscreen></iframe>`;
 
   w.style.display = 'flex';
-  requestAnimationFrame(() => { w.style.opacity = '1'; });
+  requestAnimationFrame(() => {
+    w.style.opacity = '1';
+  });
   return true;
 }
 

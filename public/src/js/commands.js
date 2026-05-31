@@ -6,10 +6,10 @@
 import { t } from './i18n.js';
 
 const _commands = [];
-let _overlay      = null;
-let _input        = null;
-let _list         = null;
-let _active       = -1;
+let _overlay = null;
+let _input = null;
+let _list = null;
+let _active = -1;
 let _filteredCache = [];
 
 /** Registra un comando en la paleta. */
@@ -32,7 +32,9 @@ export function openPalette() {
 export function closePalette() {
   if (!_overlay) return;
   _overlay.classList.remove('cp-open');
-  setTimeout(() => { if (_overlay) _overlay.style.display = 'none'; }, 180);
+  setTimeout(() => {
+    if (_overlay) _overlay.style.display = 'none';
+  }, 180);
 }
 
 export function isPaletteOpen() {
@@ -50,9 +52,9 @@ function _ensureDOM() {
     <div class="cp-modal" role="dialog" aria-modal="true">
       <div class="cp-search-wrap">
         <span class="cp-search-icon">⌕</span>
-        <input class="cp-input" type="text" autocomplete="off" spellcheck="false">
+        <input class="cp-input" type="text" autocomplete="off" spellcheck="false" aria-label="Buscar comando">
       </div>
-      <div class="cp-list"></div>
+      <div class="cp-list" role="listbox" aria-label="Resultados de comandos"></div>
       <div class="cp-footer">
         <span>↑↓ Navegar</span>
         <span>↵ Ejecutar</span>
@@ -62,17 +64,24 @@ function _ensureDOM() {
 
   document.body.appendChild(_overlay);
   _input = _overlay.querySelector('.cp-input');
-  _list  = _overlay.querySelector('.cp-list');
+  _list = _overlay.querySelector('.cp-list');
 
-  _input.addEventListener('input', () => { _active = -1; _render(_input.value); });
+  _input.addEventListener('input', () => {
+    _active = -1;
+    _render(_input.value);
+  });
   _input.addEventListener('keydown', _onKey);
-  _overlay.addEventListener('mousedown', e => { if (e.target === _overlay) closePalette(); });
+  _overlay.addEventListener('mousedown', (e) => {
+    if (e.target === _overlay) closePalette();
+  });
 }
 
 function _render(query) {
   const q = query.toLowerCase().trim();
   const filtered = q
-    ? _commands.filter(c => c.label.toLowerCase().includes(q) || c.section.toLowerCase().includes(q))
+    ? _commands.filter(
+        (c) => c.label.toLowerCase().includes(q) || c.section.toLowerCase().includes(q)
+      )
     : _commands;
 
   if (!filtered.length) {
@@ -82,7 +91,7 @@ function _render(query) {
 
   // Group by section
   const sections = {};
-  filtered.forEach(c => {
+  filtered.forEach((c) => {
     const s = c.section || '';
     if (!sections[s]) sections[s] = [];
     sections[s].push(c);
@@ -92,8 +101,10 @@ function _render(query) {
   let idx = 0;
   Object.entries(sections).forEach(([section, cmds]) => {
     if (section) html += `<div class="cp-section">${section}</div>`;
-    cmds.forEach(c => {
-      html += `<button class="cp-item${idx === _active ? ' cp-active' : ''}" data-idx="${idx}">
+    cmds.forEach((c) => {
+      html += `<button role="option" class="cp-item${
+        idx === _active ? ' cp-active' : ''
+      }" data-idx="${idx}" aria-selected="${idx === _active}">
         <span class="cp-item-icon">${c.icon}</span>
         <span class="cp-item-label">${c.label}</span>
       </button>`;
@@ -102,7 +113,7 @@ function _render(query) {
   });
 
   _list.innerHTML = html;
-  _list.querySelectorAll('.cp-item').forEach(btn => {
+  _list.querySelectorAll('.cp-item').forEach((btn) => {
     btn.addEventListener('mouseenter', () => {
       _active = parseInt(btn.dataset.idx);
       _highlight();
@@ -118,8 +129,10 @@ function _render(query) {
 
 function _highlight() {
   _list.querySelectorAll('.cp-item').forEach((b, i) => {
-    b.classList.toggle('cp-active', i === _active);
-    if (i === _active) b.scrollIntoView({ block: 'nearest' });
+    const sel = i === _active;
+    b.classList.toggle('cp-active', sel);
+    b.setAttribute('aria-selected', sel ? 'true' : 'false');
+    if (sel) b.scrollIntoView({ block: 'nearest' });
   });
 }
 

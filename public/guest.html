@@ -1,733 +1,1231 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FocusNature — Modo invitado</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&family=Playfair+Display:wght@400;600&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css">
-<link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#4ecdc4">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="FocusNature">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="apple-touch-icon" href="/icons/icon-192.png">
-<style>
-.guest-bar {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 10px 18px;
-  background: rgba(0,0,0,0.28); backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(255,255,255,0.07);
-  gap: 12px;
-}
-.guest-bar-left {
-  display: flex; align-items: center; gap: 10px; flex-shrink: 0;
-}
-.guest-logo {
-  font-family: var(--font-display); font-size: 15px; font-weight: 600;
-  color: var(--accent2); text-decoration: none; white-space: nowrap;
-}
-.guest-badge {
-  font-size: 10px; color: var(--muted); background: rgba(255,255,255,0.07);
-  border: 1px solid rgba(255,255,255,0.12); border-radius: 50px;
-  padding: 3px 9px; white-space: nowrap;
-}
-.guest-bar-center {
-  display: flex; gap: 3px; flex-shrink: 0;
-}
-.guest-bar-right {
-  display: flex; align-items: center; gap: 8px; flex-shrink: 0;
-}
-.btn-signup {
-  background: var(--accent); color: #071020;
-  text-decoration: none; font-size: 12px; font-weight: 600;
-  padding: 7px 16px; border-radius: 50px; white-space: nowrap;
-  transition: all 0.2s;
-}
-.btn-signup:hover { filter: brightness(1.1); }
-.btn-login {
-  color: var(--muted); text-decoration: none; font-size: 12px;
-  padding: 7px 12px; border-radius: 8px; transition: color 0.2s;
-  white-space: nowrap;
-}
-.btn-login:hover { color: var(--text); }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FocusNature — Modo invitado</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&family=Playfair+Display:wght@400;600&family=Nunito:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#4ecdc4" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="FocusNature" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <style>
+      .guest-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 18px;
+        background: rgba(0, 0, 0, 0.28);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        gap: 12px;
+      }
+      .guest-bar-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+      .guest-logo {
+        font-family: var(--font-display);
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--accent2);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .guest-badge {
+        font-size: 10px;
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 50px;
+        padding: 3px 9px;
+        white-space: nowrap;
+      }
+      .guest-bar-center {
+        display: flex;
+        gap: 3px;
+        flex-shrink: 0;
+      }
+      .guest-bar-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .btn-signup {
+        background: var(--accent);
+        color: #071020;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 7px 16px;
+        border-radius: 50px;
+        white-space: nowrap;
+        transition: all 0.2s;
+      }
+      .btn-signup:hover {
+        filter: brightness(1.1);
+      }
+      .btn-login {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 12px;
+        padding: 7px 12px;
+        border-radius: 8px;
+        transition: color 0.2s;
+        white-space: nowrap;
+      }
+      .btn-login:hover {
+        color: var(--text);
+      }
 
-.upsell-nudge {
-  display: none;
-  background: rgba(78,205,196,0.08); border: 1px solid rgba(78,205,196,0.25);
-  border-radius: 12px; padding: 14px 18px; margin-bottom: 14px;
-  font-size: 13px; animation: slideIn 0.3s ease;
-}
-.upsell-nudge.visible { display: flex; align-items: center; gap: 12px; }
-.upsell-nudge-text { flex: 1; color: var(--text); line-height: 1.5; }
-.upsell-nudge-text b { color: var(--accent); }
-.upsell-nudge a {
-  background: var(--accent); color: #071020;
-  text-decoration: none; font-size: 12px; font-weight: 600;
-  padding: 7px 16px; border-radius: 50px; white-space: nowrap;
-  flex-shrink: 0;
-}
-.upsell-nudge-close {
-  background: none; border: none; color: var(--muted); cursor: pointer;
-  font-size: 14px; padding: 2px 4px; flex-shrink: 0;
-}
+      .upsell-nudge {
+        display: none;
+        background: rgba(78, 205, 196, 0.08);
+        border: 1px solid rgba(78, 205, 196, 0.25);
+        border-radius: 12px;
+        padding: 14px 18px;
+        margin-bottom: 14px;
+        font-size: 13px;
+        animation: slideIn 0.3s ease;
+      }
+      .upsell-nudge.visible {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .upsell-nudge-text {
+        flex: 1;
+        color: var(--text);
+        line-height: 1.5;
+      }
+      .upsell-nudge-text b {
+        color: var(--accent);
+      }
+      .upsell-nudge a {
+        background: var(--accent);
+        color: #071020;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 7px 16px;
+        border-radius: 50px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .upsell-nudge-close {
+        background: none;
+        border: none;
+        color: var(--muted);
+        cursor: pointer;
+        font-size: 14px;
+        padding: 2px 4px;
+        flex-shrink: 0;
+      }
 
-.toast-undo {
-  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-  background: rgba(20,30,40,0.95); backdrop-filter: blur(10px);
-  border: 1px solid rgba(255,255,255,0.2);
-  border-radius: 50px; padding: 12px 24px;
-  display: flex; gap: 16px; align-items: center;
-  z-index: 10000; animation: slideUp 0.3s ease;
-}
-.toast-undo button {
-  background: var(--accent); border: none;
-  color: #071020; font-weight: 600; padding: 6px 16px;
-  border-radius: 50px; cursor: pointer;
-}
-@keyframes slideUp {
-  from { transform: translateX(-50%) translateY(100px); opacity: 0; }
-  to { transform: translateX(-50%) translateY(0); opacity: 1; }
-}
+      .toast-undo {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(20, 30, 40, 0.95);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50px;
+        padding: 12px 24px;
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        z-index: 10000;
+        animation: slideUp 0.3s ease;
+      }
+      .toast-undo button {
+        background: var(--accent);
+        border: none;
+        color: #071020;
+        font-weight: 600;
+        padding: 6px 16px;
+        border-radius: 50px;
+        cursor: pointer;
+      }
+      @keyframes slideUp {
+        from {
+          transform: translateX(-50%) translateY(100px);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(-50%) translateY(0);
+          opacity: 1;
+        }
+      }
 
-@media(max-width:520px) {
-  .guest-badge { display: none; }
-  .btn-login { display: none; }
-}
-</style>
-</head>
-<body>
+      @media (max-width: 520px) {
+        .guest-badge {
+          display: none;
+        }
+        .btn-login {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- BG layers -->
+    <div class="bg-layer bg-ocean" id="bg-ocean"></div>
+    <div class="bg-layer bg-meadow" id="bg-meadow" style="opacity: 0"></div>
+    <div class="bg-layer bg-mountain" id="bg-mountain" style="opacity: 0"></div>
+    <div class="bg-layer bg-forest" id="bg-forest" style="opacity: 0"></div>
+    <div class="bg-layer bg-desert" id="bg-desert" style="opacity: 0"></div>
+    <div class="bg-layer bg-city" id="bg-city" style="opacity: 0"></div>
+    <div class="bg-layer bg-arctic" id="bg-arctic" style="opacity: 0"></div>
+    <div class="bg-layer bg-space" id="bg-space" style="opacity: 0"></div>
+    <div class="bg-layer bg-deep" id="bg-deep" style="opacity: 0"></div>
+    <div class="bg-layer bg-volcano" id="bg-volcano" style="opacity: 0"></div>
+    <div class="bg-layer bg-rain" id="bg-rain" style="opacity: 0"></div>
+    <div class="bg-layer bg-japan" id="bg-japan" style="opacity: 0"></div>
+    <div class="bg-layer bg-swamp" id="bg-swamp" style="opacity: 0"></div>
+    <div class="bg-layer bg-cave" id="bg-cave" style="opacity: 0"></div>
+    <div class="bg-layer bg-underarctic" id="bg-underarctic" style="opacity: 0"></div>
+    <div class="bg-layer bg-savanna" id="bg-savanna" style="opacity: 0"></div>
+    <div class="bg-layer bg-alps" id="bg-alps" style="opacity: 0"></div>
+    <div class="bg-layer bg-festival" id="bg-festival" style="opacity: 0"></div>
+    <div class="bg-layer bg-jungle" id="bg-jungle" style="opacity: 0"></div>
+    <div class="bg-layer bg-mars" id="bg-mars" style="opacity: 0"></div>
+    <canvas class="stars-layer" id="stars-canvas"></canvas>
+    <svg
+      class="wave-el"
+      id="wave1"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 1440 160"
+      preserveAspectRatio="none"
+      style="animation-duration: 12s"
+    >
+      <path
+        d="M0,70 C360,130 720,10 1080,70 C1260,100 1350,40 1440,70 L1440,160 L0,160 Z"
+        fill="rgba(14,48,80,.65)"
+      />
+    </svg>
+    <svg
+      class="wave-el w2"
+      id="wave2"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 1440 160"
+      preserveAspectRatio="none"
+    >
+      <path
+        d="M0,90 C240,30 480,150 720,90 C960,30 1200,130 1440,90 L1440,160 L0,160 Z"
+        fill="rgba(16,60,90,.45)"
+      />
+    </svg>
+    <svg
+      class="grass-wave"
+      id="grass-svg"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 1440 120"
+      preserveAspectRatio="none"
+      style="height: 120px; opacity: 0"
+    >
+      <path
+        d="M0,60 C100,30 200,80 300,50 C400,20 500,70 600,45 C700,20 800,65 900,40 C1000,15 1100,60 1200,35 C1300,10 1380,50 1440,30 L1440,120 L0,120 Z"
+        fill="#2d5e0e"
+        opacity=".9"
+      />
+      <path
+        d="M0,80 C120,55 240,90 360,65 C480,40 600,85 720,60 C840,35 960,75 1080,55 C1200,35 1340,70 1440,50 L1440,120 L0,120 Z"
+        fill="#3a7a12"
+        opacity=".7"
+      />
+    </svg>
+    <div class="creatures-layer" id="creatures-layer"></div>
 
-<!-- BG layers -->
-<div class="bg-layer bg-ocean"    id="bg-ocean"></div>
-<div class="bg-layer bg-meadow"   id="bg-meadow"   style="opacity:0"></div>
-<div class="bg-layer bg-mountain" id="bg-mountain" style="opacity:0"></div>
-<div class="bg-layer bg-forest"   id="bg-forest"   style="opacity:0"></div>
-<div class="bg-layer bg-desert"   id="bg-desert"   style="opacity:0"></div>
-<div class="bg-layer bg-city"     id="bg-city"     style="opacity:0"></div>
-<div class="bg-layer bg-arctic"   id="bg-arctic"   style="opacity:0"></div>
-<div class="bg-layer bg-space"    id="bg-space"    style="opacity:0"></div>
-<div class="bg-layer bg-deep"     id="bg-deep"     style="opacity:0"></div>
-<div class="bg-layer bg-volcano"  id="bg-volcano"  style="opacity:0"></div>
-<div class="bg-layer bg-rain"     id="bg-rain"     style="opacity:0"></div>
-<div class="bg-layer bg-japan"    id="bg-japan"    style="opacity:0"></div>
-<div class="bg-layer bg-swamp"    id="bg-swamp"    style="opacity:0"></div>
-<div class="bg-layer bg-cave"     id="bg-cave"     style="opacity:0"></div>
-<div class="bg-layer bg-underarctic" id="bg-underarctic" style="opacity:0"></div>
-<div class="bg-layer bg-savanna"  id="bg-savanna"  style="opacity:0"></div>
-<div class="bg-layer bg-alps"     id="bg-alps"     style="opacity:0"></div>
-<div class="bg-layer bg-festival" id="bg-festival" style="opacity:0"></div>
-<div class="bg-layer bg-jungle"   id="bg-jungle"   style="opacity:0"></div>
-<div class="bg-layer bg-mars"     id="bg-mars"     style="opacity:0"></div>
-<canvas class="stars-layer" id="stars-canvas"></canvas>
-<svg class="wave-el" id="wave1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 160" preserveAspectRatio="none" style="animation-duration:12s"><path d="M0,70 C360,130 720,10 1080,70 C1260,100 1350,40 1440,70 L1440,160 L0,160 Z" fill="rgba(14,48,80,.65)"/></svg>
-<svg class="wave-el w2" id="wave2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,90 C240,30 480,150 720,90 C960,30 1200,130 1440,90 L1440,160 L0,160 Z" fill="rgba(16,60,90,.45)"/></svg>
-<svg class="grass-wave" id="grass-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none" style="height:120px;opacity:0"><path d="M0,60 C100,30 200,80 300,50 C400,20 500,70 600,45 C700,20 800,65 900,40 C1000,15 1100,60 1200,35 C1300,10 1380,50 1440,30 L1440,120 L0,120 Z" fill="#2d5e0e" opacity=".9"/><path d="M0,80 C120,55 240,90 360,65 C480,40 600,85 720,60 C840,35 960,75 1080,55 C1200,35 1340,70 1440,50 L1440,120 L0,120 Z" fill="#3a7a12" opacity=".7"/></svg>
-<div class="creatures-layer" id="creatures-layer"></div>
-
-<!-- GUEST TOP BAR -->
-<div class="guest-bar">
-  <div class="guest-bar-left">
-    <a class="guest-logo" href="/">FocusNature</a>
-    <span class="guest-badge">Modo invitado</span>
-  </div>
-  <div class="guest-bar-center" style="position:relative">
-    <button id="guest-theme-pill" onclick="toggleGuestPicker()"
-      style="display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:50px;padding:5px 12px;cursor:pointer;color:var(--text,#e8f4f8);font-size:13px;font-family:inherit">
-      <span id="guest-pill-emoji">🌊</span><span id="guest-pill-name">Mar</span>
-      <span style="font-size:10px;color:rgba(255,255,255,.4)">&#9662;</span>
-    </button>
-    <div id="guest-theme-grid" style="display:none;position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);background:rgba(5,14,25,.96);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:8px;grid-template-columns:repeat(5,1fr);gap:4px;min-width:290px;z-index:300;box-shadow:0 8px 32px rgba(0,0,0,.4)">
-      <button class="tpick active" id="tbtn-ocean"       onclick="guestPickTheme('ocean')">🌊<span>Mar</span></button>
-      <button class="tpick"        id="tbtn-meadow"      onclick="guestPickTheme('meadow')">🌿<span>Prado</span></button>
-      <button class="tpick"        id="tbtn-mountain"    onclick="guestPickTheme('mountain')">🏔️<span>Montaña</span></button>
-      <button class="tpick"        id="tbtn-forest"      onclick="guestPickTheme('forest')">🌲<span>Bosque</span></button>
-      <button class="tpick"        id="tbtn-desert"      onclick="guestPickTheme('desert')">🏜️<span>Desierto</span></button>
-      <button class="tpick"        id="tbtn-city"        onclick="guestPickTheme('city')">🌃<span>Ciudad</span></button>
-      <button class="tpick"        id="tbtn-arctic"      onclick="guestPickTheme('arctic')">❄️<span>Ártico</span></button>
-      <button class="tpick"        id="tbtn-space"       onclick="guestPickTheme('space')">🚀<span>Espacio</span></button>
-      <button class="tpick"        id="tbtn-deep"        onclick="guestPickTheme('deep')">🌑<span>Abisal</span></button>
-      <button class="tpick"        id="tbtn-volcano"     onclick="guestPickTheme('volcano')">🌋<span>Volcán</span></button>
-      <button class="tpick"        id="tbtn-rain"        onclick="guestPickTheme('rain')">🌧️<span>Lluvia</span></button>
-      <button class="tpick"        id="tbtn-japan"       onclick="guestPickTheme('japan')">🏯<span>Japón</span></button>
-      <button class="tpick"        id="tbtn-swamp"       onclick="guestPickTheme('swamp')">🌿<span>Ciénaga</span></button>
-      <button class="tpick"        id="tbtn-cave"        onclick="guestPickTheme('cave')">🐉<span>Cueva</span></button>
-      <button class="tpick"        id="tbtn-underarctic" onclick="guestPickTheme('underarctic')">🐋<span>Ártico sb.</span></button>
-      <button class="tpick"        id="tbtn-savanna"     onclick="guestPickTheme('savanna')">🌅<span>Sabana</span></button>
-      <button class="tpick"        id="tbtn-alps"        onclick="guestPickTheme('alps')">🏔<span>Alpes</span></button>
-      <button class="tpick"        id="tbtn-festival"    onclick="guestPickTheme('festival')">🎆<span>Festival</span></button>
-      <button class="tpick"        id="tbtn-jungle"      onclick="guestPickTheme('jungle')">🌺<span>Selva</span></button>
-      <button class="tpick"        id="tbtn-mars"        onclick="guestPickTheme('mars')">🔭<span>Marte</span></button>
-    </div>
-  </div>
-  <div class="guest-bar-right">
-    <a class="btn-login"  href="/app">Iniciar sesión</a>
-    <a class="btn-signup" href="/app#register">Crear cuenta</a>
-  </div>
-</div>
-
-<!-- APP -->
-<div class="app" id="app-main">
-  <div class="header">
-    <h1 id="app-title">FocusSea</h1>
-    <p  id="app-subtitle">Sumérgete en la concentración</p>
-  </div>
-
-  <div class="tabs">
-    <button class="tab-btn active" data-tab="timer"    onclick="window.switchTab('timer',event)">Temporizador</button>
-    <button class="tab-btn"        data-tab="tasks"    onclick="window.switchTab('tasks',event)">Tareas</button>
-    <button class="tab-btn"        data-tab="settings" onclick="window.switchTab('settings',event)">Ajustes</button>
-  </div>
-
-  <!-- TIMER -->
-  <div id="tab-timer" class="tab-panel active">
-    <div class="card">
-      <div class="upsell-nudge" id="upsell-nudge">
-        <div class="upsell-nudge-text">
-          ¡Llevas <b id="upsell-count">2</b> pomodoros completados hoy!
-          Crea una cuenta gratis para guardar tu historial y estadísticas.
+    <!-- GUEST TOP BAR -->
+    <div class="guest-bar">
+      <div class="guest-bar-left">
+        <a class="guest-logo" href="/">FocusNature</a>
+        <span class="guest-badge">Modo invitado</span>
+      </div>
+      <div class="guest-bar-center" style="position: relative">
+        <button
+          id="guest-theme-pill"
+          onclick="toggleGuestPicker()"
+          style="
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 50px;
+            padding: 5px 12px;
+            cursor: pointer;
+            color: var(--text, #e8f4f8);
+            font-size: 13px;
+            font-family: inherit;
+          "
+        >
+          <span id="guest-pill-emoji">🌊</span><span id="guest-pill-name">Mar</span>
+          <span style="font-size: 10px; color: rgba(255, 255, 255, 0.4)">&#9662;</span>
+        </button>
+        <div
+          id="guest-theme-grid"
+          style="
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(5, 14, 25, 0.96);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 14px;
+            padding: 8px;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 4px;
+            min-width: 290px;
+            z-index: 300;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+          "
+        >
+          <button class="tpick active" id="tbtn-ocean" onclick="guestPickTheme('ocean')">
+            🌊<span>Mar</span>
+          </button>
+          <button class="tpick" id="tbtn-meadow" onclick="guestPickTheme('meadow')">
+            🌿<span>Prado</span>
+          </button>
+          <button class="tpick" id="tbtn-mountain" onclick="guestPickTheme('mountain')">
+            🏔️<span>Montaña</span>
+          </button>
+          <button class="tpick" id="tbtn-forest" onclick="guestPickTheme('forest')">
+            🌲<span>Bosque</span>
+          </button>
+          <button class="tpick" id="tbtn-desert" onclick="guestPickTheme('desert')">
+            🏜️<span>Desierto</span>
+          </button>
+          <button class="tpick" id="tbtn-city" onclick="guestPickTheme('city')">
+            🌃<span>Ciudad</span>
+          </button>
+          <button class="tpick" id="tbtn-arctic" onclick="guestPickTheme('arctic')">
+            ❄️<span>Ártico</span>
+          </button>
+          <button class="tpick" id="tbtn-space" onclick="guestPickTheme('space')">
+            🚀<span>Espacio</span>
+          </button>
+          <button class="tpick" id="tbtn-deep" onclick="guestPickTheme('deep')">
+            🌑<span>Abisal</span>
+          </button>
+          <button class="tpick" id="tbtn-volcano" onclick="guestPickTheme('volcano')">
+            🌋<span>Volcán</span>
+          </button>
+          <button class="tpick" id="tbtn-rain" onclick="guestPickTheme('rain')">
+            🌧️<span>Lluvia</span>
+          </button>
+          <button class="tpick" id="tbtn-japan" onclick="guestPickTheme('japan')">
+            🏯<span>Japón</span>
+          </button>
+          <button class="tpick" id="tbtn-swamp" onclick="guestPickTheme('swamp')">
+            🌿<span>Ciénaga</span>
+          </button>
+          <button class="tpick" id="tbtn-cave" onclick="guestPickTheme('cave')">
+            🐉<span>Cueva</span>
+          </button>
+          <button class="tpick" id="tbtn-underarctic" onclick="guestPickTheme('underarctic')">
+            🐋<span>Ártico sb.</span>
+          </button>
+          <button class="tpick" id="tbtn-savanna" onclick="guestPickTheme('savanna')">
+            🌅<span>Sabana</span>
+          </button>
+          <button class="tpick" id="tbtn-alps" onclick="guestPickTheme('alps')">
+            🏔<span>Alpes</span>
+          </button>
+          <button class="tpick" id="tbtn-festival" onclick="guestPickTheme('festival')">
+            🎆<span>Festival</span>
+          </button>
+          <button class="tpick" id="tbtn-jungle" onclick="guestPickTheme('jungle')">
+            🌺<span>Selva</span>
+          </button>
+          <button class="tpick" id="tbtn-mars" onclick="guestPickTheme('mars')">
+            🔭<span>Marte</span>
+          </button>
         </div>
-        <a href="/app#register">Guardar progreso</a>
-        <button class="upsell-nudge-close" onclick="dismissUpsell()">✕</button>
       </div>
-
-      <div class="cur-task-badge">
-        <div class="dot-pulse"></div>
-        <span id="cur-task-txt">Sin tarea seleccionada</span>
-      </div>
-      <div class="break-banner" id="break-banner"></div>
-      <div class="mode-lbl" id="mode-lbl">Sesión de enfoque</div>
-      <div class="timer-display" id="timer-disp">25:00</div>
-      <div class="pbar-wrap"><div class="pbar" id="pbar" style="width:100%"></div></div>
-      <div style="text-align:center;margin-bottom:8px;font-size:11px;color:var(--muted);opacity:0.6">
-        Espacio = iniciar/pausar &nbsp;·&nbsp; R = reiniciar &nbsp;·&nbsp; S = saltar
-      </div>
-      <div class="timer-controls">
-        <button class="btn-icon" onclick="doReset()"  title="Reiniciar">↺</button>
-        <button class="btn-primary" id="start-btn" onclick="doToggle()">Iniciar</button>
-        <button class="btn-icon" onclick="doSkip()"   title="Saltar">→</button>
-      </div>
-      <div class="session-dots" id="sdots"></div>
-    </div>
-  </div>
-
-  <!-- TASKS -->
-  <div id="tab-tasks" class="tab-panel">
-    <div class="card">
-      <div style="margin-bottom:11px;font-size:13px;color:var(--muted)">
-        Las tareas se guardan solo en esta sesión.
-        <a href="/app#register" style="color:var(--accent);text-decoration:none">Crea una cuenta</a> para sincronizarlas.
-      </div>
-      <div class="task-input-row">
-        <input class="task-inp" id="task-inp" type="text"
-          placeholder="¿Qué vas a hacer hoy?" maxlength="60"
-          onkeydown="if(event.key==='Enter') addGuestTask()">
-        <button class="btn-add" onclick="addGuestTask()">+ Añadir</button>
-      </div>
-      <div class="tasks-list" id="tasks-list">
-        <div class="empty-msg">Sin tareas aún — ¡añade una arriba!</div>
+      <div class="guest-bar-right">
+        <a class="btn-login" href="/app">Iniciar sesión</a>
+        <a class="btn-signup" href="/app#register">Crear cuenta</a>
       </div>
     </div>
-  </div>
 
-  <!-- SETTINGS -->
-  <div id="tab-settings" class="tab-panel">
-    <div class="card">
-      <div style="font-size:13px;color:var(--muted);margin-bottom:15px;font-style:italic">
-        Los ajustes se guardan en el navegador. <a href="/app#register" style="color:var(--accent);text-decoration:none">Crea una cuenta</a> para tenerlos en todos tus dispositivos.
+    <!-- APP -->
+    <div class="app" id="app-main">
+      <div class="header">
+        <h1 id="app-title">FocusSea</h1>
+        <p id="app-subtitle">Sumérgete en la concentración</p>
       </div>
-      <div class="settings-grid">
-        <div class="sblock"><div class="slabel">Sesión de enfoque</div><div class="sctrl"><button class="badj" onclick="adjG('focus',-5)">−</button><div class="sval" id="sv-focus">25</div><button class="badj" onclick="adjG('focus',5)">+</button><span style="font-size:12px;color:var(--muted)">min</span></div></div>
-        <div class="sblock"><div class="slabel">Pausa corta</div><div class="sctrl"><button class="badj" onclick="adjG('short',-1)">−</button><div class="sval" id="sv-short">5</div><button class="badj" onclick="adjG('short',1)">+</button><span style="font-size:12px;color:var(--muted)">min</span></div></div>
-        <div class="sblock"><div class="slabel">Pausa larga</div><div class="sctrl"><button class="badj" onclick="adjG('long',-5)">−</button><div class="sval" id="sv-long">15</div><button class="badj" onclick="adjG('long',5)">+</button><span style="font-size:12px;color:var(--muted)">min</span></div></div>
-        <div class="sblock"><div class="slabel">Sesiones por ciclo</div><div class="sctrl"><button class="badj" onclick="adjG('sessions',-1)">−</button><div class="sval" id="sv-sessions">4</div><button class="badj" onclick="adjG('sessions',1)">+</button><span style="font-size:12px;color:var(--muted)">rondas</span></div></div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="timer" onclick="window.switchTab('timer', event)">
+          Temporizador
+        </button>
+        <button class="tab-btn" data-tab="tasks" onclick="window.switchTab('tasks', event)">
+          Tareas
+        </button>
+        <button class="tab-btn" data-tab="settings" onclick="window.switchTab('settings', event)">
+          Ajustes
+        </button>
       </div>
-      <div class="stoggle-row" onclick="toggleGSound()">
-        <div><div style="font-size:14px">Notificación al terminar</div><div style="font-size:12px;color:var(--muted);margin-top:2px">Tono suave al cambiar de modo</div></div>
-        <div class="sw on" id="sw-sound"></div>
+
+      <!-- TIMER -->
+      <div id="tab-timer" class="tab-panel active">
+        <div class="card">
+          <div class="upsell-nudge" id="upsell-nudge">
+            <div class="upsell-nudge-text">
+              ¡Llevas <b id="upsell-count">2</b> pomodoros completados hoy! Crea una cuenta gratis
+              para guardar tu historial y estadísticas.
+            </div>
+            <a href="/app#register">Guardar progreso</a>
+            <button class="upsell-nudge-close" onclick="dismissUpsell()">✕</button>
+          </div>
+
+          <div class="cur-task-badge">
+            <div class="dot-pulse"></div>
+            <span id="cur-task-txt">Sin tarea seleccionada</span>
+          </div>
+          <div class="break-banner" id="break-banner"></div>
+          <div class="mode-lbl" id="mode-lbl">Sesión de enfoque</div>
+          <div class="timer-display" id="timer-disp">25:00</div>
+          <div class="pbar-wrap"><div class="pbar" id="pbar" style="width: 100%"></div></div>
+          <div
+            style="
+              text-align: center;
+              margin-bottom: 8px;
+              font-size: 11px;
+              color: var(--muted);
+              opacity: 0.6;
+            "
+          >
+            Espacio = iniciar/pausar &nbsp;·&nbsp; R = reiniciar &nbsp;·&nbsp; S = saltar
+          </div>
+          <div class="timer-controls">
+            <button class="btn-icon" onclick="doReset()" title="Reiniciar">↺</button>
+            <button class="btn-primary" id="start-btn" onclick="doToggle()">Iniciar</button>
+            <button class="btn-icon" onclick="doSkip()" title="Saltar">→</button>
+          </div>
+          <div class="session-dots" id="sdots"></div>
+        </div>
       </div>
-      <div class="stoggle-row" onclick="toggleGAmbient()" style="margin-top:10px">
-        <div><div style="font-size:14px">Música ambiental</div><div style="font-size:12px;color:var(--muted);margin-top:2px">Sonidos de naturaleza generativos</div></div>
-        <div class="sw" id="sw-ambient"></div>
+
+      <!-- TASKS -->
+      <div id="tab-tasks" class="tab-panel">
+        <div class="card">
+          <div style="margin-bottom: 11px; font-size: 13px; color: var(--muted)">
+            Las tareas se guardan solo en esta sesión.
+            <a href="/app#register" style="color: var(--accent); text-decoration: none"
+              >Crea una cuenta</a
+            >
+            para sincronizarlas.
+          </div>
+          <div class="task-input-row">
+            <input
+              class="task-inp"
+              id="task-inp"
+              type="text"
+              placeholder="¿Qué vas a hacer hoy?"
+              maxlength="60"
+              onkeydown="if (event.key === 'Enter') addGuestTask();"
+            />
+            <button class="btn-add" onclick="addGuestTask()">+ Añadir</button>
+          </div>
+          <div class="tasks-list" id="tasks-list">
+            <div class="empty-msg">Sin tareas aún — ¡añade una arriba!</div>
+          </div>
+        </div>
       </div>
-      <div id="ambient-vol-wrap" class="ambient-controls" style="display:none">
-        <span class="ambient-icon">🔈</span>
-        <input class="ambient-vol-slider" id="ambient-vol-slider" type="range" min="0" max="1" step="0.05" value="0.4" oninput="setGVol(this.value)">
-        <span class="ambient-icon">🔊</span>
-      </div>
-      <div class="scene-info" id="scene-info" style="margin-top:12px">
-        <b>🌊 Mar</b> — Peces de colores, medusas flotantes, algas y burbujas.
+
+      <!-- SETTINGS -->
+      <div id="tab-settings" class="tab-panel">
+        <div class="card">
+          <div
+            style="font-size: 13px; color: var(--muted); margin-bottom: 15px; font-style: italic"
+          >
+            Los ajustes se guardan en el navegador.
+            <a href="/app#register" style="color: var(--accent); text-decoration: none"
+              >Crea una cuenta</a
+            >
+            para tenerlos en todos tus dispositivos.
+          </div>
+          <div class="settings-grid">
+            <div class="sblock">
+              <div class="slabel">Sesión de enfoque</div>
+              <div class="sctrl">
+                <button class="badj" onclick="adjG('focus', -5)">−</button>
+                <div class="sval" id="sv-focus">25</div>
+                <button class="badj" onclick="adjG('focus', 5)">+</button
+                ><span style="font-size: 12px; color: var(--muted)">min</span>
+              </div>
+            </div>
+            <div class="sblock">
+              <div class="slabel">Pausa corta</div>
+              <div class="sctrl">
+                <button class="badj" onclick="adjG('short', -1)">−</button>
+                <div class="sval" id="sv-short">5</div>
+                <button class="badj" onclick="adjG('short', 1)">+</button
+                ><span style="font-size: 12px; color: var(--muted)">min</span>
+              </div>
+            </div>
+            <div class="sblock">
+              <div class="slabel">Pausa larga</div>
+              <div class="sctrl">
+                <button class="badj" onclick="adjG('long', -5)">−</button>
+                <div class="sval" id="sv-long">15</div>
+                <button class="badj" onclick="adjG('long', 5)">+</button
+                ><span style="font-size: 12px; color: var(--muted)">min</span>
+              </div>
+            </div>
+            <div class="sblock">
+              <div class="slabel">Sesiones por ciclo</div>
+              <div class="sctrl">
+                <button class="badj" onclick="adjG('sessions', -1)">−</button>
+                <div class="sval" id="sv-sessions">4</div>
+                <button class="badj" onclick="adjG('sessions', 1)">+</button
+                ><span style="font-size: 12px; color: var(--muted)">rondas</span>
+              </div>
+            </div>
+          </div>
+          <div class="stoggle-row" onclick="toggleGSound()">
+            <div>
+              <div style="font-size: 14px">Notificación al terminar</div>
+              <div style="font-size: 12px; color: var(--muted); margin-top: 2px">
+                Tono suave al cambiar de modo
+              </div>
+            </div>
+            <div class="sw on" id="sw-sound"></div>
+          </div>
+          <div class="stoggle-row" onclick="toggleGAmbient()" style="margin-top: 10px">
+            <div>
+              <div style="font-size: 14px">Música ambiental</div>
+              <div style="font-size: 12px; color: var(--muted); margin-top: 2px">
+                Sonidos de naturaleza generativos
+              </div>
+            </div>
+            <div class="sw" id="sw-ambient"></div>
+          </div>
+          <div id="ambient-vol-wrap" class="ambient-controls" style="display: none">
+            <span class="ambient-icon">🔈</span>
+            <input
+              class="ambient-vol-slider"
+              id="ambient-vol-slider"
+              type="range"
+              min="0"
+              max="1"
+              step="0.05"
+              value="0.4"
+              oninput="setGVol(this.value)"
+            />
+            <span class="ambient-icon">🔊</span>
+          </div>
+          <div class="scene-info" id="scene-info" style="margin-top: 12px">
+            <b>🌊 Mar</b> — Peces de colores, medusas flotantes, algas y burbujas.
+          </div>
+        </div>
       </div>
     </div>
-  </div>
 
-</div>
+    <!-- Toast para deshacer eliminación -->
+    <div id="toast-undo" style="display: none"></div>
 
-<!-- Toast para deshacer eliminación -->
-<div id="toast-undo" style="display:none"></div>
+    <script type="module">
+      import { spawnCreatures, drawStars } from '/src/js/creatures.js';
+      import { startAmbient, stopAmbient, setVolume } from '/src/js/ambient.js';
 
-<script type="module">
-import { spawnCreatures, drawStars } from '/src/js/creatures.js';
-import { startAmbient, stopAmbient, setVolume } from '/src/js/ambient.js';
+      // Hacer funciones globales
+      window.spawnCreatures = spawnCreatures;
+      window.drawStars = drawStars;
 
-// Hacer funciones globales
-window.spawnCreatures = spawnCreatures;
-window.drawStars = drawStars;
+      // ── CONFIG ──────────────────────────────
+      const DEFAULTS = {
+        focus: 25,
+        short: 5,
+        long: 15,
+        sessions: 4,
+        sound: true,
+        ambient: false,
+        ambientVol: 0.4,
+        theme: 'ocean',
+      };
 
-// ── CONFIG ──────────────────────────────
-const DEFAULTS = { focus:25, short:5, long:15, sessions:4, sound:true, ambient:false, ambientVol:0.4, theme:'ocean' };
+      function loadCfg() {
+        try {
+          return { ...DEFAULTS, ...JSON.parse(localStorage.getItem('fn_guest_cfg') || '{}') };
+        } catch {
+          return { ...DEFAULTS };
+        }
+      }
+      function saveCfg() {
+        try {
+          localStorage.setItem('fn_guest_cfg', JSON.stringify(cfg));
+        } catch {}
+      }
 
-function loadCfg() {
-  try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem('fn_guest_cfg') || '{}') }; }
-  catch { return { ...DEFAULTS }; }
-}
-function saveCfg() {
-  try { localStorage.setItem('fn_guest_cfg', JSON.stringify(cfg)); } catch {}
-}
+      function loadTasks() {
+        try {
+          return JSON.parse(localStorage.getItem('fn_guest_tasks') || '[]');
+        } catch {
+          return [];
+        }
+      }
+      function saveTasks() {
+        try {
+          localStorage.setItem('fn_guest_tasks', JSON.stringify(tasks));
+        } catch {}
+      }
 
-function loadTasks() {
-  try { return JSON.parse(localStorage.getItem('fn_guest_tasks') || '[]'); }
-  catch { return []; }
-}
-function saveTasks() {
-  try { localStorage.setItem('fn_guest_tasks', JSON.stringify(tasks)); } catch {}
-}
+      const cfg = loadCfg();
 
-const cfg = loadCfg();
+      // ── TIMER STATE ──────────────────────
+      const st = {
+        mode: 'focus',
+        secondsLeft: cfg.focus * 60,
+        totalSeconds: cfg.focus * 60,
+        running: false,
+        sessionsDone: 0,
+        pomodorosDone: 0,
+        currentTaskId: null,
+      };
 
-// ── TIMER STATE ──────────────────────
-const st = {
-  mode:         'focus',
-  secondsLeft:  cfg.focus * 60,
-  totalSeconds: cfg.focus * 60,
-  running:      false,
-  sessionsDone: 0,
-  pomodorosDone: 0,
-  currentTaskId: null,
-};
+      let tickInterval = null;
+      let currentTheme = cfg.theme || 'ocean';
+      let tasks = loadTasks();
+      let upsellDismissed = false;
+      let deletedTask = null;
+      let undoTimeout = null;
 
-let tickInterval  = null;
-let currentTheme  = cfg.theme || 'ocean';
-let tasks         = loadTasks();
-let upsellDismissed = false;
-let deletedTask = null;
-let undoTimeout = null;
+      // ── ESCAPE HTML (para XSS) ────────────
+      function esc(s) {
+        if (!s) return '';
+        return String(s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
 
-// ── ESCAPE HTML (para XSS) ────────────
-function esc(s) {
-  if (!s) return '';
-  return String(s)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
-}
+      // ── TOAST UNDO ─────────────────────────
+      function showUndoToast(task, onUndo) {
+        const toast = document.getElementById('toast-undo');
+        if (!toast) return;
 
-// ── TOAST UNDO ─────────────────────────
-function showUndoToast(task, onUndo) {
-  const toast = document.getElementById('toast-undo');
-  if (!toast) return;
-  
-  const taskName = task.name.length > 30 ? task.name.slice(0,30) + '…' : task.name;
-  toast.innerHTML = `
+        const taskName = task.name.length > 30 ? task.name.slice(0, 30) + '…' : task.name;
+        toast.innerHTML = `
     <div class="toast-undo">
       <span>✕ ${esc(taskName)} eliminada</span>
       <button onclick="this.closest('.toast-undo').remove(); (${onUndo})()">Deshacer</button>
     </div>
   `;
-  toast.style.display = 'block';
-  
-  if (undoTimeout) clearTimeout(undoTimeout);
-  undoTimeout = setTimeout(() => {
-    toast.style.display = 'none';
-    toast.innerHTML = '';
-    deletedTask = null;
-  }, 5000);
-}
+        toast.style.display = 'block';
 
-// ── THEME ──────────────────────────────
-const THEMES = {
-  ocean:       { title:'FocusSea',     subtitle:'Sumérgete en la concentración',  cls:'',                  info:'<b>🌊 Mar</b> — Peces, medusas y burbujas.' },
-  meadow:      { title:'FocusMeadow',  subtitle:'Calma entre flores y brisa',     cls:'theme-meadow',      info:'<b>🌿 Prado</b> — Mariposas, abejas y flores.' },
-  mountain:    { title:'FocusPeak',    subtitle:'La claridad de las alturas',     cls:'theme-mountain',    info:'<b>🏔️ Montaña</b> — Águilas, nieve y pinos.' },
-  forest:      { title:'FocusForest',  subtitle:'Quietud del bosque en la noche', cls:'theme-forest',      info:'<b>🌲 Bosque</b> — Luciérnagas, búho y árboles.' },
-  desert:      { title:'FocusDesert',  subtitle:'Silencio ardiente del desierto', cls:'theme-desert',      info:'<b>🏜️ Desierto</b> — Cactus, escorpiones y remolinos.' },
-  city:        { title:'FocusCity',    subtitle:'La ciudad que nunca duerme',     cls:'theme-city',        info:'<b>🌃 Ciudad</b> — Lluvia, coches y luces.' },
-  arctic:      { title:'FocusArctic',  subtitle:'Paz infinita bajo la aurora',    cls:'theme-arctic',      info:'<b>❄️ Ártico</b> — Auroras, oso polar e icebergs.' },
-  space:       { title:'FocusSpace',   subtitle:'Silencio cósmico, foco infinito',cls:'theme-space',       info:'<b>🚀 Espacio</b> — Planetas, satélites y nebulosas.' },
-  deep:        { title:'FocusDeep',    subtitle:'Las profundidades del silencio', cls:'theme-deep',        info:'<b>🌑 Abisal</b> — Anglerfish y bioluminiscencia.' },
-  volcano:     { title:'FocusVolcano', subtitle:'La energía del magma en ti',     cls:'theme-volcano',     info:'<b>🌋 Volcán</b> — Lava, rocas y cenizas.' },
-  rain:        { title:'FocusRain',    subtitle:'La paz de la lluvia de otoño',   cls:'theme-rain',        info:'<b>🌧️ Lluvia</b> — Hojas, charcos y truenos.' },
-  japan:       { title:'FocusZen',     subtitle:'La serenidad del jardín zen',    cls:'theme-japan',       info:'<b>🏯 Japón</b> — Cerezos, grullas y tori.' },
-  swamp:       { title:'FocusSwamp',   subtitle:'Calma misteriosa de la ciénaga', cls:'theme-swamp',       info:'<b>🌿 Ciénaga</b> — Ranas, nenúfares y fuegos fatuos.' },
-  cave:        { title:'FocusCave',    subtitle:'Profundidad y silencio mineral', cls:'theme-cave',        info:'<b>🐉 Cueva</b> — Cristales, murciélagos y estalactitas.' },
-  underarctic: { title:'FocusBelow',   subtitle:'Bajo el hielo eterno',           cls:'theme-underarctic', info:'<b>🐋 Ártico sub.</b> — Belugas y focas.' },
-  savanna:     { title:'FocusSavanna', subtitle:'Horizontes infinitos africanos', cls:'theme-savanna',     info:'<b>🌅 Sabana</b> — Jirafas, acacias y atardecer.' },
-  alps:        { title:'FocusAlps',    subtitle:'Aire limpio de las cumbres',     cls:'theme-alps',        info:'<b>🏔 Alpes</b> — Vacas, edelweiss y cencerros.' },
-  festival:    { title:'FocusFest',    subtitle:'Celebra mientras te concentras', cls:'theme-festival',    info:'<b>🎆 Festival</b> — Farolillos, fuegos y multitud.' },
-  jungle:      { title:'FocusJungle',  subtitle:'Energía salvaje de la selva',    cls:'theme-jungle',      info:'<b>🌺 Selva</b> — Tucanes, morpho azul y cascada.' },
-  mars:        { title:'FocusMars',    subtitle:'El silencio rojo de Marte',      cls:'theme-mars',        info:'<b>🔭 Marte</b> — Rover, dunas y dos lunas.' },
-};
+        if (undoTimeout) clearTimeout(undoTimeout);
+        undoTimeout = setTimeout(() => {
+          toast.style.display = 'none';
+          toast.innerHTML = '';
+          deletedTask = null;
+        }, 5000);
+      }
 
-const ALL_THEMES   = Object.keys(THEMES);
-const STARS_THEMES = new Set(['mountain','forest','arctic','space','japan','festival','mars']);
-const WAVE_THEMES  = new Set(['ocean','deep']);
+      // ── THEME ──────────────────────────────
+      const THEMES = {
+        ocean: {
+          title: 'FocusSea',
+          subtitle: 'Sumérgete en la concentración',
+          cls: '',
+          info: '<b>🌊 Mar</b> — Peces, medusas y burbujas.',
+        },
+        meadow: {
+          title: 'FocusMeadow',
+          subtitle: 'Calma entre flores y brisa',
+          cls: 'theme-meadow',
+          info: '<b>🌿 Prado</b> — Mariposas, abejas y flores.',
+        },
+        mountain: {
+          title: 'FocusPeak',
+          subtitle: 'La claridad de las alturas',
+          cls: 'theme-mountain',
+          info: '<b>🏔️ Montaña</b> — Águilas, nieve y pinos.',
+        },
+        forest: {
+          title: 'FocusForest',
+          subtitle: 'Quietud del bosque en la noche',
+          cls: 'theme-forest',
+          info: '<b>🌲 Bosque</b> — Luciérnagas, búho y árboles.',
+        },
+        desert: {
+          title: 'FocusDesert',
+          subtitle: 'Silencio ardiente del desierto',
+          cls: 'theme-desert',
+          info: '<b>🏜️ Desierto</b> — Cactus, escorpiones y remolinos.',
+        },
+        city: {
+          title: 'FocusCity',
+          subtitle: 'La ciudad que nunca duerme',
+          cls: 'theme-city',
+          info: '<b>🌃 Ciudad</b> — Lluvia, coches y luces.',
+        },
+        arctic: {
+          title: 'FocusArctic',
+          subtitle: 'Paz infinita bajo la aurora',
+          cls: 'theme-arctic',
+          info: '<b>❄️ Ártico</b> — Auroras, oso polar e icebergs.',
+        },
+        space: {
+          title: 'FocusSpace',
+          subtitle: 'Silencio cósmico, foco infinito',
+          cls: 'theme-space',
+          info: '<b>🚀 Espacio</b> — Planetas, satélites y nebulosas.',
+        },
+        deep: {
+          title: 'FocusDeep',
+          subtitle: 'Las profundidades del silencio',
+          cls: 'theme-deep',
+          info: '<b>🌑 Abisal</b> — Anglerfish y bioluminiscencia.',
+        },
+        volcano: {
+          title: 'FocusVolcano',
+          subtitle: 'La energía del magma en ti',
+          cls: 'theme-volcano',
+          info: '<b>🌋 Volcán</b> — Lava, rocas y cenizas.',
+        },
+        rain: {
+          title: 'FocusRain',
+          subtitle: 'La paz de la lluvia de otoño',
+          cls: 'theme-rain',
+          info: '<b>🌧️ Lluvia</b> — Hojas, charcos y truenos.',
+        },
+        japan: {
+          title: 'FocusZen',
+          subtitle: 'La serenidad del jardín zen',
+          cls: 'theme-japan',
+          info: '<b>🏯 Japón</b> — Cerezos, grullas y tori.',
+        },
+        swamp: {
+          title: 'FocusSwamp',
+          subtitle: 'Calma misteriosa de la ciénaga',
+          cls: 'theme-swamp',
+          info: '<b>🌿 Ciénaga</b> — Ranas, nenúfares y fuegos fatuos.',
+        },
+        cave: {
+          title: 'FocusCave',
+          subtitle: 'Profundidad y silencio mineral',
+          cls: 'theme-cave',
+          info: '<b>🐉 Cueva</b> — Cristales, murciélagos y estalactitas.',
+        },
+        underarctic: {
+          title: 'FocusBelow',
+          subtitle: 'Bajo el hielo eterno',
+          cls: 'theme-underarctic',
+          info: '<b>🐋 Ártico sub.</b> — Belugas y focas.',
+        },
+        savanna: {
+          title: 'FocusSavanna',
+          subtitle: 'Horizontes infinitos africanos',
+          cls: 'theme-savanna',
+          info: '<b>🌅 Sabana</b> — Jirafas, acacias y atardecer.',
+        },
+        alps: {
+          title: 'FocusAlps',
+          subtitle: 'Aire limpio de las cumbres',
+          cls: 'theme-alps',
+          info: '<b>🏔 Alpes</b> — Vacas, edelweiss y cencerros.',
+        },
+        festival: {
+          title: 'FocusFest',
+          subtitle: 'Celebra mientras te concentras',
+          cls: 'theme-festival',
+          info: '<b>🎆 Festival</b> — Farolillos, fuegos y multitud.',
+        },
+        jungle: {
+          title: 'FocusJungle',
+          subtitle: 'Energía salvaje de la selva',
+          cls: 'theme-jungle',
+          info: '<b>🌺 Selva</b> — Tucanes, morpho azul y cascada.',
+        },
+        mars: {
+          title: 'FocusMars',
+          subtitle: 'El silencio rojo de Marte',
+          cls: 'theme-mars',
+          info: '<b>🔭 Marte</b> — Rover, dunas y dos lunas.',
+        },
+      };
 
-window.setTheme = (name) => {
-  if (!THEMES[name]) return;
-  currentTheme = name;
-  cfg.theme = name;
-  saveCfg();
-  const t = THEMES[name];
-  document.body.className = t.cls;
-  ALL_THEMES.forEach(k => {
-    const el = document.getElementById('bg-' + k);
-    if (el) el.style.opacity = k === name ? '1' : '0';
-  });
-  document.getElementById('wave1').style.opacity        = WAVE_THEMES.has(name) ? '1'  : '0';
-  document.getElementById('wave2').style.opacity        = WAVE_THEMES.has(name) ? '.5' : '0';
-  document.getElementById('grass-svg').style.opacity    = name === 'meadow' ? '1' : '0';
-  document.getElementById('stars-canvas').style.opacity = STARS_THEMES.has(name) ? '1' : '0';
-  document.getElementById('app-title').textContent      = t.title;
-  document.getElementById('app-subtitle').textContent   = t.subtitle;
-  document.getElementById('scene-info').innerHTML       = t.info;
-  document.querySelectorAll('.theme-btn, .tpick').forEach(b => b.classList.remove('active'));
-  const btn = document.getElementById('tbtn-' + name);
-  if (btn) btn.classList.add('active');
-  spawnCreatures(name);
-  if (cfg.ambient) { stopAmbient(); setTimeout(() => startAmbient(name), 600); }
-};
+      const ALL_THEMES = Object.keys(THEMES);
+      const STARS_THEMES = new Set([
+        'mountain',
+        'forest',
+        'arctic',
+        'space',
+        'japan',
+        'festival',
+        'mars',
+      ]);
+      const WAVE_THEMES = new Set(['ocean', 'deep']);
 
-// ── TIMER CORE ─────────────────────────
-function durFor(mode) {
-  return (mode==='focus' ? cfg.focus : mode==='short' ? cfg.short : cfg.long) * 60;
-}
+      window.setTheme = (name) => {
+        if (!THEMES[name]) return;
+        currentTheme = name;
+        cfg.theme = name;
+        saveCfg();
+        const t = THEMES[name];
+        document.body.className = t.cls;
+        ALL_THEMES.forEach((k) => {
+          const el = document.getElementById('bg-' + k);
+          if (el) el.style.opacity = k === name ? '1' : '0';
+        });
+        document.getElementById('wave1').style.opacity = WAVE_THEMES.has(name) ? '1' : '0';
+        document.getElementById('wave2').style.opacity = WAVE_THEMES.has(name) ? '.5' : '0';
+        document.getElementById('grass-svg').style.opacity = name === 'meadow' ? '1' : '0';
+        document.getElementById('stars-canvas').style.opacity = STARS_THEMES.has(name) ? '1' : '0';
+        document.getElementById('app-title').textContent = t.title;
+        document.getElementById('app-subtitle').textContent = t.subtitle;
+        document.getElementById('scene-info').innerHTML = t.info;
+        document
+          .querySelectorAll('.theme-btn, .tpick')
+          .forEach((b) => b.classList.remove('active'));
+        const btn = document.getElementById('tbtn-' + name);
+        if (btn) btn.classList.add('active');
+        spawnCreatures(name);
+        if (cfg.ambient) {
+          stopAmbient();
+          setTimeout(() => startAmbient(name), 600);
+        }
+      };
 
-function applyMode(mode) {
-  st.mode = mode;
-  st.secondsLeft = st.totalSeconds = durFor(mode);
-  renderTimer();
-  renderDots();
-}
+      // ── TIMER CORE ─────────────────────────
+      function durFor(mode) {
+        return (mode === 'focus' ? cfg.focus : mode === 'short' ? cfg.short : cfg.long) * 60;
+      }
 
-function tick() {
-  try {
-    if (st.secondsLeft <= 0) {
-      clearInterval(tickInterval); tickInterval = null; st.running = false;
-      onSessionEnd();
-      return;
-    }
-    st.secondsLeft--;
-    renderTimer();
-  } catch (error) {
-    console.error('Error en tick:', error);
-    clearInterval(tickInterval);
-    tickInterval = null;
-    st.running = false;
-  }
-}
+      function applyMode(mode) {
+        st.mode = mode;
+        st.secondsLeft = st.totalSeconds = durFor(mode);
+        renderTimer();
+        renderDots();
+      }
 
-function onSessionEnd() {
-  if (cfg.sound) playBeep();
+      function tick() {
+        try {
+          if (st.secondsLeft <= 0) {
+            clearInterval(tickInterval);
+            tickInterval = null;
+            st.running = false;
+            onSessionEnd();
+            return;
+          }
+          st.secondsLeft--;
+          renderTimer();
+        } catch (error) {
+          console.error('Error en tick:', error);
+          clearInterval(tickInterval);
+          tickInterval = null;
+          st.running = false;
+        }
+      }
 
-  const banner = document.getElementById('break-banner');
-  if (st.mode === 'focus') {
-    st.sessionsDone++;
-    st.pomodorosDone++;
-    if (st.currentTaskId !== null) {
-      const t = tasks.find(t => t.id === st.currentTaskId);
-      if (t) { t.pomodoros++; renderTasks(); saveTasks(); }
-    }
-    if (st.pomodorosDone >= 2 && !upsellDismissed) showUpsell();
-    
-    const nextMode = st.sessionsDone % cfg.sessions === 0 ? 'long' : 'short';
-    applyMode(nextMode);
-    if (nextMode === 'short') {
-      banner.textContent = '🌿 ¡Buen trabajo! Tómate una pausa corta.';
-      banner.className = 'break-banner visible';
-    } else {
-      banner.textContent = '🌊 ¡Ciclo completado! Disfruta tu descanso largo.';
-      banner.className = 'break-banner lbreak visible';
-    }
-    setTimeout(() => banner.classList.remove('visible'), 6000);
-  } else {
-    applyMode('focus');
-    banner.classList.remove('visible');
-  }
-  document.getElementById('start-btn').textContent = 'Iniciar';
-}
+      function onSessionEnd() {
+        if (cfg.sound) playBeep();
 
-window.doToggle = () => {
-  if (st.running) {
-    clearInterval(tickInterval); tickInterval = null; st.running = false;
-    document.getElementById('start-btn').textContent = 'Reanudar';
-  } else {
-    st.running = true;
-    document.getElementById('start-btn').textContent = 'Pausar';
-    tickInterval = setInterval(tick, 1000);
-  }
-};
+        const banner = document.getElementById('break-banner');
+        if (st.mode === 'focus') {
+          st.sessionsDone++;
+          st.pomodorosDone++;
+          if (st.currentTaskId !== null) {
+            const t = tasks.find((t) => t.id === st.currentTaskId);
+            if (t) {
+              t.pomodoros++;
+              renderTasks();
+              saveTasks();
+            }
+          }
+          if (st.pomodorosDone >= 2 && !upsellDismissed) showUpsell();
 
-window.doReset = () => {
-  clearInterval(tickInterval); tickInterval = null; st.running = false;
-  applyMode(st.mode);
-  document.getElementById('start-btn').textContent = 'Iniciar';
-};
+          const nextMode = st.sessionsDone % cfg.sessions === 0 ? 'long' : 'short';
+          applyMode(nextMode);
+          if (nextMode === 'short') {
+            banner.textContent = '🌿 ¡Buen trabajo! Tómate una pausa corta.';
+            banner.className = 'break-banner visible';
+          } else {
+            banner.textContent = '🌊 ¡Ciclo completado! Disfruta tu descanso largo.';
+            banner.className = 'break-banner lbreak visible';
+          }
+          setTimeout(() => banner.classList.remove('visible'), 6000);
+        } else {
+          applyMode('focus');
+          banner.classList.remove('visible');
+        }
+        document.getElementById('start-btn').textContent = 'Iniciar';
+      }
 
-window.doSkip = () => {
-  clearInterval(tickInterval); tickInterval = null; st.running = false;
-  onSessionEnd();
-};
+      window.doToggle = () => {
+        if (st.running) {
+          clearInterval(tickInterval);
+          tickInterval = null;
+          st.running = false;
+          document.getElementById('start-btn').textContent = 'Reanudar';
+        } else {
+          st.running = true;
+          document.getElementById('start-btn').textContent = 'Pausar';
+          tickInterval = setInterval(tick, 1000);
+        }
+      };
 
-// ── TIMER UI ───────────────────────────
-function renderTimer() {
-  const m = Math.floor(st.secondsLeft/60), s = st.secondsLeft%60;
-  document.getElementById('timer-disp').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
-  const pct = st.totalSeconds > 0 ? (st.secondsLeft/st.totalSeconds*100) : 0;
-  document.getElementById('pbar').style.width = pct + '%';
-  const disp = document.getElementById('timer-disp');
-  const pbar = document.getElementById('pbar');
-  const lbl  = document.getElementById('mode-lbl');
-  disp.className = 'timer-display'; pbar.className = 'pbar';
-  if (st.mode==='short')  { lbl.textContent='Pausa corta';               disp.classList.add('break');  pbar.classList.add('break');  }
-  else if (st.mode==='long') { lbl.textContent='Pausa larga — descansa bien'; disp.classList.add('lbreak'); pbar.classList.add('lbreak'); }
-  else  { lbl.textContent='Sesión de enfoque'; }
-}
+      window.doReset = () => {
+        clearInterval(tickInterval);
+        tickInterval = null;
+        st.running = false;
+        applyMode(st.mode);
+        document.getElementById('start-btn').textContent = 'Iniciar';
+      };
 
-function renderDots() {
-  const c = document.getElementById('sdots'); c.innerHTML = '';
-  const doneInCycle = st.sessionsDone % cfg.sessions;
-  for (let i=0; i<cfg.sessions; i++) {
-    const d = document.createElement('div');
-    d.className = 'sdot' + (i<doneInCycle?' done': i===doneInCycle&&st.mode==='focus'?' cur':'');
-    c.appendChild(d);
-  }
-}
+      window.doSkip = () => {
+        clearInterval(tickInterval);
+        tickInterval = null;
+        st.running = false;
+        onSessionEnd();
+      };
 
-// ── TASKS ──────────────────────────────
-window.addGuestTask = () => {
-  const inp = document.getElementById('task-inp');
-  const name = inp.value.trim();
-  if (!name) return;
-  inp.value = '';
-  tasks.unshift({ 
-    id: Date.now().toString(36) + Math.random().toString(36).slice(2),
-    name, 
-    done: false, 
-    pomodoros: 0,
-    notes: ''
-  });
-  renderTasks();
-  saveTasks();
-};
+      // ── TIMER UI ───────────────────────────
+      function renderTimer() {
+        const m = Math.floor(st.secondsLeft / 60),
+          s = st.secondsLeft % 60;
+        document.getElementById('timer-disp').textContent = `${String(m).padStart(2, '0')}:${String(
+          s
+        ).padStart(2, '0')}`;
+        const pct = st.totalSeconds > 0 ? (st.secondsLeft / st.totalSeconds) * 100 : 0;
+        document.getElementById('pbar').style.width = pct + '%';
+        const disp = document.getElementById('timer-disp');
+        const pbar = document.getElementById('pbar');
+        const lbl = document.getElementById('mode-lbl');
+        disp.className = 'timer-display';
+        pbar.className = 'pbar';
+        if (st.mode === 'short') {
+          lbl.textContent = 'Pausa corta';
+          disp.classList.add('break');
+          pbar.classList.add('break');
+        } else if (st.mode === 'long') {
+          lbl.textContent = 'Pausa larga — descansa bien';
+          disp.classList.add('lbreak');
+          pbar.classList.add('lbreak');
+        } else {
+          lbl.textContent = 'Sesión de enfoque';
+        }
+      }
 
-function renderTasks() {
-  const list = document.getElementById('tasks-list');
-  if (!tasks.length) {
-    list.innerHTML = '<div class="empty-msg">Sin tareas aún — ¡añade una arriba!</div>';
-    return;
-  }
-  list.innerHTML = tasks.map(t => `
-    <div class="task-item ${t.id===st.currentTaskId?'active-t':''} ${t.done?'done-t':''}">
+      function renderDots() {
+        const c = document.getElementById('sdots');
+        c.innerHTML = '';
+        const doneInCycle = st.sessionsDone % cfg.sessions;
+        for (let i = 0; i < cfg.sessions; i++) {
+          const d = document.createElement('div');
+          d.className =
+            'sdot' +
+            (i < doneInCycle ? ' done' : i === doneInCycle && st.mode === 'focus' ? ' cur' : '');
+          c.appendChild(d);
+        }
+      }
+
+      // ── TASKS ──────────────────────────────
+      window.addGuestTask = () => {
+        const inp = document.getElementById('task-inp');
+        const name = inp.value.trim();
+        if (!name) return;
+        inp.value = '';
+        tasks.unshift({
+          id: Date.now().toString(36) + Math.random().toString(36).slice(2),
+          name,
+          done: false,
+          pomodoros: 0,
+          notes: '',
+        });
+        renderTasks();
+        saveTasks();
+      };
+
+      function renderTasks() {
+        const list = document.getElementById('tasks-list');
+        if (!tasks.length) {
+          list.innerHTML = '<div class="empty-msg">Sin tareas aún — ¡añade una arriba!</div>';
+          return;
+        }
+        list.innerHTML = tasks
+          .map(
+            (t) => `
+    <div class="task-item ${t.id === st.currentTaskId ? 'active-t' : ''} ${t.done ? 'done-t' : ''}">
       <div class="task-item-row">
-        <div class="tchk ${t.done?'checked':t.id===st.currentTaskId?'active-c':''}" data-action="toggle" data-id="${t.id}">${t.done?'✓':''}</div>
-        <div class="tname ${t.done?'done':''}">${esc(t.name)}</div>
-        ${t.pomodoros>0?`<div class="tpoms">🍅 ×${t.pomodoros}</div>`:''}
-        ${!t.done?`<button class="tfocus" data-action="focus" data-id="${t.id}">${t.id===st.currentTaskId?'✓ Activa':'Enfocar'}</button>`:''}
+        <div class="tchk ${
+          t.done ? 'checked' : t.id === st.currentTaskId ? 'active-c' : ''
+        }" data-action="toggle" data-id="${t.id}">${t.done ? '✓' : ''}</div>
+        <div class="tname ${t.done ? 'done' : ''}">${esc(t.name)}</div>
+        ${t.pomodoros > 0 ? `<div class="tpoms">🍅 ×${t.pomodoros}</div>` : ''}
+        ${
+          !t.done
+            ? `<button class="tfocus" data-action="focus" data-id="${t.id}">${
+                t.id === st.currentTaskId ? '✓ Activa' : 'Enfocar'
+              }</button>`
+            : ''
+        }
         <button class="tdel" data-action="delete" data-id="${t.id}">✕</button>
       </div>
-    </div>`).join('');
+    </div>`
+          )
+          .join('');
 
-  list.onclick = e => {
-    const el = e.target.closest('[data-action]'); if (!el) return;
-    const { action, id } = el.dataset;
-    const idN = id; // ya es string
-    if (action==='focus') {
-      st.currentTaskId = idN;
-      const t = tasks.find(t=>t.id===idN);
-      document.getElementById('cur-task-txt').textContent = t?.name || 'Sin tarea';
-      renderTasks();
-    }
-    if (action==='toggle') {
-      const t = tasks.find(t=>t.id===idN); if (!t) return;
-      t.done = !t.done;
-      if (t.done && st.currentTaskId===idN) {
-        st.currentTaskId=null;
-        document.getElementById('cur-task-txt').textContent='Sin tarea seleccionada';
+        list.onclick = (e) => {
+          const el = e.target.closest('[data-action]');
+          if (!el) return;
+          const { action, id } = el.dataset;
+          const idN = id; // ya es string
+          if (action === 'focus') {
+            st.currentTaskId = idN;
+            const t = tasks.find((t) => t.id === idN);
+            document.getElementById('cur-task-txt').textContent = t?.name || 'Sin tarea';
+            renderTasks();
+          }
+          if (action === 'toggle') {
+            const t = tasks.find((t) => t.id === idN);
+            if (!t) return;
+            t.done = !t.done;
+            if (t.done && st.currentTaskId === idN) {
+              st.currentTaskId = null;
+              document.getElementById('cur-task-txt').textContent = 'Sin tarea seleccionada';
+            }
+            renderTasks();
+            saveTasks();
+          }
+          if (action === 'delete') {
+            const taskToDelete = tasks.find((t) => t.id === idN);
+            if (!taskToDelete) return;
+
+            tasks = tasks.filter((t) => t.id !== idN);
+            if (st.currentTaskId === idN) {
+              st.currentTaskId = null;
+              document.getElementById('cur-task-txt').textContent = 'Sin tarea seleccionada';
+            }
+            renderTasks();
+            saveTasks();
+
+            showUndoToast(taskToDelete, () => {
+              tasks.unshift(taskToDelete);
+              renderTasks();
+              saveTasks();
+              document.getElementById('toast-undo').style.display = 'none';
+            });
+          }
+        };
       }
-      renderTasks(); saveTasks();
-    }
-    if (action==='delete') {
-      const taskToDelete = tasks.find(t => t.id === idN);
-      if (!taskToDelete) return;
 
-      tasks = tasks.filter(t => t.id !== idN);
-      if (st.currentTaskId === idN) {
-        st.currentTaskId = null;
-        document.getElementById('cur-task-txt').textContent='Sin tarea seleccionada';
+      // ── SETTINGS ───────────────────────────
+      const LIMITS = { focus: [5, 90], short: [1, 30], long: [5, 60], sessions: [2, 8] };
+
+      window.adjG = (key, delta) => {
+        const [mn, mx] = LIMITS[key];
+        cfg[key] = Math.max(mn, Math.min(mx, cfg[key] + delta));
+        document.getElementById('sv-' + key).textContent = cfg[key];
+        if (!st.running) applyMode(st.mode);
+        renderDots();
+        saveCfg();
+      };
+
+      window.toggleGSound = () => {
+        cfg.sound = !cfg.sound;
+        document.getElementById('sw-sound').className = 'sw' + (cfg.sound ? ' on' : '');
+        saveCfg();
+      };
+
+      window.toggleGAmbient = () => {
+        cfg.ambient = !cfg.ambient;
+        document.getElementById('sw-ambient').className = 'sw' + (cfg.ambient ? ' on' : '');
+        document.getElementById('ambient-vol-wrap').style.display = cfg.ambient ? 'flex' : 'none';
+        if (cfg.ambient) startAmbient(currentTheme);
+        else stopAmbient();
+        saveCfg();
+      };
+
+      window.setGVol = (v) => {
+        cfg.ambientVol = parseFloat(v);
+        setVolume(cfg.ambientVol);
+        saveCfg();
+      };
+
+      // ── UPSELL ─────────────────────────────
+      function showUpsell() {
+        document.getElementById('upsell-count').textContent = st.pomodorosDone;
+        document.getElementById('upsell-nudge').classList.add('visible');
       }
-      renderTasks(); saveTasks();
+      window.dismissUpsell = () => {
+        upsellDismissed = true;
+        document.getElementById('upsell-nudge').classList.remove('visible');
+      };
 
-      showUndoToast(taskToDelete, () => {
-        tasks.unshift(taskToDelete);
-        renderTasks(); saveTasks();
-        document.getElementById('toast-undo').style.display = 'none';
+      // ── TABS ───────────────────────────────
+      window.switchTab = (name, event) => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        if (event?.currentTarget) event.currentTarget.classList.add('active');
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+        document.getElementById('tab-' + name).classList.add('active');
+      };
+
+      // ── SOUND ──────────────────────────────
+      function playBeep() {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          [528, 660, 792].forEach((freq, i) => {
+            const o = ctx.createOscillator(),
+              g = ctx.createGain();
+            o.connect(g);
+            g.connect(ctx.destination);
+            o.frequency.value = freq;
+            o.type = 'sine';
+            const t = ctx.currentTime + i * 0.4;
+            g.gain.setValueAtTime(0, t);
+            g.gain.linearRampToValueAtTime(0.2, t + 0.05);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.8);
+            o.start(t);
+            o.stop(t + 0.8);
+          });
+        } catch {}
+      }
+
+      // ── INIT ───────────────────────────────
+      drawStars();
+      window.addEventListener('resize', drawStars);
+
+      document.getElementById('sv-focus').textContent = cfg.focus;
+      document.getElementById('sv-short').textContent = cfg.short;
+      document.getElementById('sv-long').textContent = cfg.long;
+      document.getElementById('sv-sessions').textContent = cfg.sessions;
+      document.getElementById('sw-sound').className = 'sw' + (cfg.sound ? ' on' : '');
+      document.getElementById('sw-ambient').className = 'sw' + (cfg.ambient ? ' on' : '');
+      document.getElementById('ambient-vol-wrap').style.display = cfg.ambient ? 'flex' : 'none';
+      if (cfg.ambientVol) document.getElementById('ambient-vol-slider').value = cfg.ambientVol;
+      setVolume(cfg.ambientVol);
+
+      window.setTheme(currentTheme);
+      applyMode('focus');
+
+      // Guest theme picker
+      window.toggleGuestPicker = () => {
+        const grid = document.getElementById('guest-theme-grid');
+        if (!grid) return;
+        const open = grid.style.display !== 'grid';
+        grid.style.display = open ? 'grid' : 'none';
+        if (open)
+          setTimeout(() => {
+            document.addEventListener('click', function closePicker(e) {
+              if (!grid.contains(e.target) && e.target.id !== 'guest-theme-pill') {
+                grid.style.display = 'none';
+                document.removeEventListener('click', closePicker);
+              }
+            });
+          }, 10);
+      };
+
+      const GUEST_EMOJI = {
+        ocean: '🌊',
+        meadow: '🌿',
+        mountain: '🏔️',
+        forest: '🌲',
+        desert: '🏜️',
+        city: '🌃',
+        arctic: '❄️',
+        space: '🚀',
+        deep: '🌑',
+        volcano: '🌋',
+        rain: '🌧️',
+        japan: '🏯',
+        swamp: '🌿',
+        cave: '🐉',
+        underarctic: '🐋',
+        savanna: '🌅',
+        alps: '🏔',
+        festival: '🎆',
+        jungle: '🌺',
+        mars: '🔭',
+      };
+      const GUEST_NAME = {
+        ocean: 'Mar',
+        meadow: 'Prado',
+        mountain: 'Montaña',
+        forest: 'Bosque',
+        desert: 'Desierto',
+        city: 'Ciudad',
+        arctic: 'Ártico',
+        space: 'Espacio',
+        deep: 'Abisal',
+        volcano: 'Volcán',
+        rain: 'Lluvia',
+        japan: 'Japón',
+        swamp: 'Ciénaga',
+        cave: 'Cueva',
+        underarctic: 'Ártico sb.',
+        savanna: 'Sabana',
+        alps: 'Alpes',
+        festival: 'Festival',
+        jungle: 'Selva',
+        mars: 'Marte',
+      };
+
+      window.guestPickTheme = (name) => {
+        window.setTheme(name);
+        const grid = document.getElementById('guest-theme-grid');
+        if (grid) grid.style.display = 'none';
+        const emoji = document.getElementById('guest-pill-emoji');
+        const label = document.getElementById('guest-pill-name');
+        if (emoji) emoji.textContent = GUEST_EMOJI[name] || '🌊';
+        if (label) label.textContent = GUEST_NAME[name] || name;
+      };
+
+      // Keyboard shortcuts
+      document.addEventListener('keydown', (e) => {
+        if (['INPUT', 'TEXTAREA', 'BUTTON'].includes(e.target.tagName)) return;
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        if (e.key === ' ') {
+          e.preventDefault();
+          window.doToggle();
+        }
+        if (e.key.toLowerCase() === 'r') {
+          e.preventDefault();
+          window.doReset();
+        }
+        if (e.key.toLowerCase() === 's') {
+          e.preventDefault();
+          window.doSkip();
+        }
       });
-    }
-  };
-}
 
-// ── SETTINGS ───────────────────────────
-const LIMITS = { focus:[5,90], short:[1,30], long:[5,60], sessions:[2,8] };
-
-window.adjG = (key, delta) => {
-  const [mn,mx] = LIMITS[key];
-  cfg[key] = Math.max(mn, Math.min(mx, cfg[key]+delta));
-  document.getElementById('sv-'+key).textContent = cfg[key];
-  if (!st.running) applyMode(st.mode);
-  renderDots(); saveCfg();
-};
-
-window.toggleGSound = () => {
-  cfg.sound = !cfg.sound;
-  document.getElementById('sw-sound').className = 'sw'+(cfg.sound?' on':'');
-  saveCfg();
-};
-
-window.toggleGAmbient = () => {
-  cfg.ambient = !cfg.ambient;
-  document.getElementById('sw-ambient').className = 'sw'+(cfg.ambient?' on':'');
-  document.getElementById('ambient-vol-wrap').style.display = cfg.ambient ? 'flex' : 'none';
-  if (cfg.ambient) startAmbient(currentTheme);
-  else             stopAmbient();
-  saveCfg();
-};
-
-window.setGVol = (v) => {
-  cfg.ambientVol = parseFloat(v);
-  setVolume(cfg.ambientVol);
-  saveCfg();
-};
-
-// ── UPSELL ─────────────────────────────
-function showUpsell() {
-  document.getElementById('upsell-count').textContent = st.pomodorosDone;
-  document.getElementById('upsell-nudge').classList.add('visible');
-}
-window.dismissUpsell = () => {
-  upsellDismissed = true;
-  document.getElementById('upsell-nudge').classList.remove('visible');
-};
-
-// ── TABS ───────────────────────────────
-window.switchTab = (name, event) => {
-  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-  if (event?.currentTarget) event.currentTarget.classList.add('active');
-  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
-  document.getElementById('tab-'+name).classList.add('active');
-};
-
-// ── SOUND ──────────────────────────────
-function playBeep() {
-  try {
-    const ctx = new (window.AudioContext||window.webkitAudioContext)();
-    [528,660,792].forEach((freq,i) => {
-      const o=ctx.createOscillator(), g=ctx.createGain();
-      o.connect(g); g.connect(ctx.destination);
-      o.frequency.value=freq; o.type='sine';
-      const t=ctx.currentTime+i*.4;
-      g.gain.setValueAtTime(0,t);
-      g.gain.linearRampToValueAtTime(.2,t+.05);
-      g.gain.exponentialRampToValueAtTime(.001,t+.8);
-      o.start(t); o.stop(t+.8);
-    });
-  } catch {}
-}
-
-// ── INIT ───────────────────────────────
-drawStars();
-window.addEventListener('resize', drawStars);
-
-document.getElementById('sv-focus').textContent    = cfg.focus;
-document.getElementById('sv-short').textContent    = cfg.short;
-document.getElementById('sv-long').textContent     = cfg.long;
-document.getElementById('sv-sessions').textContent = cfg.sessions;
-document.getElementById('sw-sound').className      = 'sw'+(cfg.sound?' on':'');
-document.getElementById('sw-ambient').className    = 'sw'+(cfg.ambient?' on':'');
-document.getElementById('ambient-vol-wrap').style.display = cfg.ambient ? 'flex' : 'none';
-if (cfg.ambientVol) document.getElementById('ambient-vol-slider').value = cfg.ambientVol;
-setVolume(cfg.ambientVol);
-
-window.setTheme(currentTheme);
-applyMode('focus');
-
-// Guest theme picker
-window.toggleGuestPicker = () => {
-  const grid = document.getElementById('guest-theme-grid');
-  if (!grid) return;
-  const open = grid.style.display !== 'grid';
-  grid.style.display = open ? 'grid' : 'none';
-  if (open) setTimeout(() => {
-    document.addEventListener('click', function closePicker(e) {
-      if (!grid.contains(e.target) && e.target.id !== 'guest-theme-pill') {
-        grid.style.display = 'none';
-        document.removeEventListener('click', closePicker);
+      // Live tab title
+      const _origRender = renderTimer;
+      function renderTimerWithTitle() {
+        _origRender();
+        if (st.running) {
+          const m = String(Math.floor(st.secondsLeft / 60)).padStart(2, '0');
+          const s = String(st.secondsLeft % 60).padStart(2, '0');
+          const e = st.mode === 'focus' ? '🍅' : st.mode === 'short' ? '🌿' : '🌊';
+          document.title = `${e} ${m}:${s} — FocusNature`;
+        } else {
+          document.title = 'FocusNature — Invitado';
+        }
       }
-    });
-  }, 10);
-};
-
-const GUEST_EMOJI = {
-  ocean:'🌊', meadow:'🌿', mountain:'🏔️', forest:'🌲', desert:'🏜️',
-  city:'🌃', arctic:'❄️', space:'🚀', deep:'🌑', volcano:'🌋',
-  rain:'🌧️', japan:'🏯', swamp:'🌿', cave:'🐉', underarctic:'🐋',
-  savanna:'🌅', alps:'🏔', festival:'🎆', jungle:'🌺', mars:'🔭'
-};
-const GUEST_NAME = {
-  ocean:'Mar', meadow:'Prado', mountain:'Montaña', forest:'Bosque',
-  desert:'Desierto', city:'Ciudad', arctic:'Ártico', space:'Espacio',
-  deep:'Abisal', volcano:'Volcán', rain:'Lluvia', japan:'Japón',
-  swamp:'Ciénaga', cave:'Cueva', underarctic:'Ártico sb.',
-  savanna:'Sabana', alps:'Alpes', festival:'Festival',
-  jungle:'Selva', mars:'Marte'
-};
-
-window.guestPickTheme = (name) => {
-  window.setTheme(name);
-  const grid = document.getElementById('guest-theme-grid');
-  if (grid) grid.style.display = 'none';
-  const emoji = document.getElementById('guest-pill-emoji');
-  const label = document.getElementById('guest-pill-name');
-  if (emoji) emoji.textContent = GUEST_EMOJI[name] || '🌊';
-  if (label) label.textContent = GUEST_NAME[name] || name;
-};
-
-// Keyboard shortcuts
-document.addEventListener('keydown', e => {
-  if (['INPUT','TEXTAREA','BUTTON'].includes(e.target.tagName)) return;
-  if (e.metaKey || e.ctrlKey || e.altKey) return;
-  if (e.key === ' ') { e.preventDefault(); window.doToggle(); }
-  if (e.key.toLowerCase() === 'r') { e.preventDefault(); window.doReset(); }
-  if (e.key.toLowerCase() === 's') { e.preventDefault(); window.doSkip(); }
-});
-
-// Live tab title
-const _origRender = renderTimer;
-function renderTimerWithTitle() {
-  _origRender();
-  if (st.running) {
-    const m = String(Math.floor(st.secondsLeft/60)).padStart(2,'0');
-    const s = String(st.secondsLeft%60).padStart(2,'0');
-    const e = st.mode==='focus'?'🍅':st.mode==='short'?'🌿':'🌊';
-    document.title = `${e} ${m}:${s} — FocusNature`;
-  } else {
-    document.title = 'FocusNature — Invitado';
-  }
-}
-renderTimer = renderTimerWithTitle;
-</script>
-</body>
+      renderTimer = renderTimerWithTitle;
+    </script>
+  </body>
 </html>

@@ -42,36 +42,42 @@ const STATIC_ASSETS = [
 const NEVER_CACHE_PATHS = ['/app', '/'];
 
 // Instalación: pre-cachear assets locales de forma resiliente
-self.addEventListener('install', event => {
+self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(async cache => {
-      // Añadir cada asset individualmente para que un fallo no rompa todo
-      await Promise.allSettled(
-        STATIC_ASSETS.map(url =>
-          cache.add(url).catch(err => console.warn('[SW] No se pudo cachear:', url, err))
-        )
-      );
-    }).then(() => self.skipWaiting())
+    caches
+      .open(CACHE_NAME)
+      .then(async (cache) => {
+        // Añadir cada asset individualmente para que un fallo no rompa todo
+        await Promise.allSettled(
+          STATIC_ASSETS.map((url) =>
+            cache.add(url).catch((err) => console.warn('[SW] No se pudo cachear:', url, err))
+          )
+        );
+      })
+      .then(() => self.skipWaiting())
   );
 });
 
 // Activación: limpiar caches de versiones anteriores y notificar a los clientes
-self.addEventListener('activate', event => {
+self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(
-        keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))
-      ))
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)))
+      )
       .then(() => self.clients.claim())
       .then(async () => {
         // Notificar a todas las pestañas que hay una nueva versión activa
         const clients = await self.clients.matchAll({ type: 'window' });
-        clients.forEach(client => client.postMessage({ type: 'SW_UPDATED', version: CACHE_NAME }));
+        clients.forEach((client) =>
+          client.postMessage({ type: 'SW_UPDATED', version: CACHE_NAME })
+        );
       })
   );
 });
 
-self.addEventListener('fetch', event => {
+self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
   // 1. Nunca interceptar solicitudes a Appwrite ni externos (CDN, fuentes, etc.)
@@ -87,9 +93,7 @@ self.addEventListener('fetch', event => {
 
   // 4. Navegación (páginas HTML): network-first
   if (event.request.mode === 'navigate') {
-    event.respondWith(
-      fetch(event.request).catch(() => caches.match(event.request))
-    );
+    event.respondWith(fetch(event.request).catch(() => caches.match(event.request)));
     return;
   }
 
@@ -97,11 +101,11 @@ self.addEventListener('fetch', event => {
   //    Así siempre se intenta obtener la versión más reciente
   event.respondWith(
     fetch(event.request)
-      .then(response => {
+      .then((response) => {
         // Actualizar caché en background si la respuesta es válida
         if (response.ok && event.request.method === 'GET') {
           const clone = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
         }
         return response;
       })
@@ -110,7 +114,7 @@ self.addEventListener('fetch', event => {
 });
 
 // Mensajes desde la app
-self.addEventListener('message', event => {
+self.addEventListener('message', (event) => {
   if (event.data === 'CLEAR_CACHE') {
     caches.delete(CACHE_NAME).then(() => {
       if (event.ports[0]) event.ports[0].postMessage('CACHE_CLEARED');

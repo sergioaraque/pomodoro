@@ -7,23 +7,27 @@
 
 import { buildScene } from './ambient-scenes.js';
 
-let _ctx          = null;
-let _master       = null;
-let _scenes       = [];   // array de { theme, scene, gain }
-let _volume       = 0.4;
-let _active       = false;
-let _switchTimer  = null; // timeout pendiente en switchMix
+let _ctx = null;
+let _master = null;
+let _scenes = []; // array de { theme, scene, gain }
+let _volume = 0.4;
+let _active = false;
+let _switchTimer = null; // timeout pendiente en switchMix
 
 // ─── API pública ──────────────────────────────────────────────────────
 
-export function initAmbient() { /* AudioContext se crea en el primer gesto */ }
+export function initAmbient() {
+  /* AudioContext se crea en el primer gesto */
+}
 
 export function setVolume(v) {
   _volume = Math.max(0, Math.min(1, v));
   if (_master && _ctx) _master.gain.setTargetAtTime(_volume, _ctx.currentTime, 0.1);
 }
 
-export function isPlaying() { return _active; }
+export function isPlaying() {
+  return _active;
+}
 
 /** Backward-compat: inicia una única escena de tema. */
 export function startAmbient(theme) {
@@ -52,7 +56,7 @@ export function startMix(mixObj) {
 
 /** Ajusta el volumen de una escena individual dentro del mix activo. */
 export function setSceneVolume(theme, vol) {
-  const entry = _scenes.find(s => s.theme === theme);
+  const entry = _scenes.find((s) => s.theme === theme);
   if (entry && _ctx) entry.gain.gain.setTargetAtTime(vol, _ctx.currentTime, 0.1);
 }
 
@@ -61,28 +65,44 @@ export function setSceneVolume(theme, vol) {
  * el cambio de tema NO modifica el mix (el usuario lo controla).
  */
 export function switchAmbient(newTheme) {
-  if (_scenes.length > 1) return;   // mix activo: el tema no lo controla
-  if (!_active) { startAmbient(newTheme); return; }
+  if (_scenes.length > 1) return; // mix activo: el tema no lo controla
+  if (!_active) {
+    startAmbient(newTheme);
+    return;
+  }
   switchMix({ [newTheme]: 1.0 });
 }
 
 /** Cambia el mix completo con fade-out del anterior y fade-in del nuevo. */
 export function switchMix(newMixObj) {
   // Cancelar cualquier switchMix pendiente para evitar que se apilen osciladores
-  if (_switchTimer) { clearTimeout(_switchTimer); _switchTimer = null; }
-  if (!_active) { startMix(newMixObj); return; }
+  if (_switchTimer) {
+    clearTimeout(_switchTimer);
+    _switchTimer = null;
+  }
+  if (!_active) {
+    startMix(newMixObj);
+    return;
+  }
   _active = false;
   if (_master && _ctx) _master.gain.setTargetAtTime(0, _ctx.currentTime, 0.3);
   const oldScenes = _scenes;
   const oldMaster = _master;
-  _scenes = []; _master = null;
+  _scenes = [];
+  _master = null;
   _switchTimer = setTimeout(() => {
     _switchTimer = null;
-    oldScenes.forEach(s => {
-      try { s.scene.stop(); }    catch(e) {}
-      try { s.gain.disconnect(); } catch(e) {}
+    oldScenes.forEach((s) => {
+      try {
+        s.scene.stop();
+      } catch (e) {}
+      try {
+        s.gain.disconnect();
+      } catch (e) {}
     });
-    try { oldMaster?.disconnect(); } catch(e) {}
+    try {
+      oldMaster?.disconnect();
+    } catch (e) {}
     startMix(newMixObj);
   }, 900);
 }
@@ -93,15 +113,22 @@ export function stopAmbient() {
   _active = false;
   const scenes = _scenes;
   const master = _master;
-  _scenes = []; _master = null;
+  _scenes = [];
+  _master = null;
   if (master && _ctx) {
     master.gain.setTargetAtTime(0, _ctx.currentTime, 0.4);
     setTimeout(() => {
-      scenes.forEach(s => {
-        try { s.scene.stop(); }    catch(e) {}
-        try { s.gain.disconnect(); } catch(e) {}
+      scenes.forEach((s) => {
+        try {
+          s.scene.stop();
+        } catch (e) {}
+        try {
+          s.gain.disconnect();
+        } catch (e) {}
       });
-      try { master.disconnect(); } catch(e) {}
+      try {
+        master.disconnect();
+      } catch (e) {}
     }, 1500);
   }
 }
@@ -110,12 +137,21 @@ export function stopAmbient() {
 
 function _stopAll() {
   _active = false;
-  _scenes.forEach(s => {
-    try { s.scene.stop(); }    catch(e) {}
-    try { s.gain.disconnect(); } catch(e) {}
+  _scenes.forEach((s) => {
+    try {
+      s.scene.stop();
+    } catch (e) {}
+    try {
+      s.gain.disconnect();
+    } catch (e) {}
   });
-  if (_master) { try { _master.disconnect(); } catch(e) {} }
-  _scenes = []; _master = null;
+  if (_master) {
+    try {
+      _master.disconnect();
+    } catch (e) {}
+  }
+  _scenes = [];
+  _master = null;
 }
 
 function _ensureContext() {

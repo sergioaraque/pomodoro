@@ -17,7 +17,7 @@
 
 'use strict';
 
-const fs   = require('fs');
+const fs = require('fs');
 const path = require('path');
 
 // ── 1. Cargar .env ────────────────────────────────────────────────────
@@ -25,22 +25,25 @@ const envPath = path.join(__dirname, '.env');
 if (fs.existsSync(envPath)) {
   fs.readFileSync(envPath, 'utf8')
     .split('\n')
-    .forEach(line => {
+    .forEach((line) => {
       const trimmed = line.trim();
       if (!trimmed || trimmed.startsWith('#')) return;
       const eqIdx = trimmed.indexOf('=');
       if (eqIdx === -1) return;
       const key = trimmed.slice(0, eqIdx).trim();
-      const val = trimmed.slice(eqIdx + 1).trim().replace(/^["']|["']$/g, '');
+      const val = trimmed
+        .slice(eqIdx + 1)
+        .trim()
+        .replace(/^["']|["']$/g, '');
       if (key && !(key in process.env)) process.env[key] = val;
     });
 }
 
 // ── 2. Credenciales ───────────────────────────────────────────────────
-const APPWRITE_ENDPOINT    = (process.env.APPWRITE_ENDPOINT    || '').trim();
-const APPWRITE_PROJECT_ID  = (process.env.APPWRITE_PROJECT_ID  || '').trim();
+const APPWRITE_ENDPOINT = (process.env.APPWRITE_ENDPOINT || '').trim();
+const APPWRITE_PROJECT_ID = (process.env.APPWRITE_PROJECT_ID || '').trim();
 const APPWRITE_DATABASE_ID = (process.env.APPWRITE_DATABASE_ID || '').trim();
-const PORT                 = parseInt(process.env.PORT || '3000', 10);
+const PORT = parseInt(process.env.PORT || '3000', 10);
 
 if (!APPWRITE_ENDPOINT || !APPWRITE_PROJECT_ID || !APPWRITE_DATABASE_ID) {
   console.error('\n❌  Faltan las credenciales de Appwrite.');
@@ -72,8 +75,8 @@ function readHtml(filename) {
 function buildAppHtml() {
   const raw = readHtml('index.html');
   return raw
-    .replace(/%%APPWRITE_ENDPOINT%%/g,    APPWRITE_ENDPOINT)
-    .replace(/%%APPWRITE_PROJECT_ID%%/g,  APPWRITE_PROJECT_ID)
+    .replace(/%%APPWRITE_ENDPOINT%%/g, APPWRITE_ENDPOINT)
+    .replace(/%%APPWRITE_PROJECT_ID%%/g, APPWRITE_PROJECT_ID)
     .replace(/%%APPWRITE_DATABASE_ID%%/g, APPWRITE_DATABASE_ID);
 }
 
@@ -88,21 +91,22 @@ function send(res, html) {
 
 // ── 4. Express ────────────────────────────────────────────────────────
 const express = require('express');
-const app     = express();
+const app = express();
 
 // Middleware: security headers + no-cache en páginas dinámicas
 app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
-  res.setHeader('Content-Security-Policy',
+  res.setHeader(
+    'Content-Security-Policy',
     "default-src 'self'; " +
-    "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; " +
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
-    "font-src https://fonts.gstatic.com; " +
-    "connect-src 'self' https:; " +
-    "img-src 'self' data: https:; " +
-    "frame-src https://www.youtube.com https://youtube.com;"
+      "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; " +
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
+      'font-src https://fonts.gstatic.com; ' +
+      "connect-src 'self' https:; " +
+      "img-src 'self' data: https:; " +
+      'frame-src https://www.youtube.com https://youtube.com;'
   );
   if (req.path === '/app' || req.path === '/guest' || req.path === '/') {
     res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private, max-age=0');
@@ -115,42 +119,51 @@ app.use((req, res, next) => {
 
 // Sirve CSS/JS/assets con caché corta + revalidación por ETag
 // no-cache = "puedes cachear pero valida antes de usar" (rápido con 304, seguro con deploys)
-app.use(express.static(PUBLIC, {
-  index: false,
-  etag: true,
-  lastModified: true,
-  setHeaders: (res, filePath) => {
-    if (filePath.endsWith('.js')) {
-      res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
-    }
-    if (filePath.endsWith('.html') || filePath.endsWith('sw.js')) {
-      // sw.js nunca debe cachearse — el navegador debe poder detectar
-      // nuevas versiones en cada visita para activar el SW actualizado
-      res.setHeader('Cache-Control', 'no-store');
-    } else {
-      // Assets: permite caché de 1 hora pero siempre revalida con ETag
-      res.setHeader('Cache-Control', 'public, max-age=3600, must-revalidate');
-    }
-  },
-}));
+app.use(
+  express.static(PUBLIC, {
+    index: false,
+    etag: true,
+    lastModified: true,
+    setHeaders: (res, filePath) => {
+      if (filePath.endsWith('.js')) {
+        res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+      }
+      if (filePath.endsWith('.html') || filePath.endsWith('sw.js')) {
+        // sw.js nunca debe cachearse — el navegador debe poder detectar
+        // nuevas versiones en cada visita para activar el SW actualizado
+        res.setHeader('Cache-Control', 'no-store');
+      } else {
+        // Assets: permite caché de 1 hora pero siempre revalida con ETag
+        res.setHeader('Cache-Control', 'public, max-age=3600, must-revalidate');
+      }
+    },
+  })
+);
 
 // ── RUTAS ──────────────────────────────────────────────────────────────
 // Landing
 app.get('/', (_req, res) => {
-  try   { send(res, readHtml('landing.html')); }
-  catch { res.status(500).send('Error cargando la landing'); }
+  try {
+    send(res, readHtml('landing.html'));
+  } catch {
+    res.status(500).send('Error cargando la landing');
+  }
 });
 
 // Pomodoro invitado
 app.get('/guest', (_req, res) => {
-  try   { send(res, readHtml('guest.html')); }
-  catch { res.status(500).send('Error cargando el modo invitado'); }
+  try {
+    send(res, readHtml('guest.html'));
+  } catch {
+    res.status(500).send('Error cargando el modo invitado');
+  }
 });
 
 // App completa — con credenciales inyectadas
 app.get('/app', (_req, res) => {
-  try   { send(res, buildAppHtml()); }
-  catch (err) {
+  try {
+    send(res, buildAppHtml());
+  } catch (err) {
     console.error('Error sirviendo la app:', err.message);
     res.status(500).send('Error interno del servidor');
   }
@@ -169,8 +182,11 @@ app.get('/health', (_req, res) => {
 
 // Fallback: cualquier ruta desconocida → landing
 app.get('*', (_req, res) => {
-  try   { send(res, readHtml('landing.html')); }
-  catch { res.status(404).send('Página no encontrada'); }
+  try {
+    send(res, readHtml('landing.html'));
+  } catch {
+    res.status(404).send('Página no encontrada');
+  }
 });
 
 // ── ARRANQUE ───────────────────────────────────────────────────────────
